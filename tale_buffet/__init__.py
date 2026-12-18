@@ -7,4 +7,4 @@ in the larger story engine.
 
 # The one version number: pyproject.toml reads it, the startup banner,
 # `--version`, /api/ping and Settings › Data show it (docs/RELEASE.md §1).
-__version__ = "1.0.0-rc1"
+__version__ = "1.0.0"

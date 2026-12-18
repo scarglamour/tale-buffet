@@ -4,7 +4,7 @@ All notable changes to Tale Buffet are listed here. The format follows [Keep a C
 
 ## Unreleased
 
-## 1.0.0 — YYYY-MM-DD
+## 1.0.0 — 2026-12-18
 
 First public release.
 
