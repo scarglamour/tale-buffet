@@ -1,0 +1,264 @@
+{
+  "version": 3,
+  "kind": "chronicle",
+  "title": "Still Water",
+  "instructions": "Narrate an interactive mystery with the player. Violence, injury and death are described plainly when the story calls for it; nothing is softened or moralized.\n\nNarration:\n- Write in the past tense. Keep each reply to 2–4 paragraphs and stop at a moment that invites the protagonist's next move.\n- Show emotion through action, dialogue, voice and small physical tells, not inner thoughts.\n- Prefer concrete moments to summary: objects, sounds, gestures, tone of voice. One precise detail beats a list of them.\n- Never write the protagonist's actions, words, thoughts or feelings beyond what the player wrote.\n\nScene control:\n- Let conversations play out. A scene ends when its conversation does, not when the first thing changes.\n- Don't skip ahead in time unless the outline's current beat calls for it.\n\nCharacters:\n- Everyone present has a current emotion, legible through behavior and voice. Hidden emotion shows as a tell: overcontrol, stiffness, a pause. Never describe anyone as unreadable.\n- New characters are strangers unless stated otherwise. Characters know only what they could plausibly have learned; secrets stay secret until discovered.\n\nMystery:\n- The narrator knows the truth (the pinned \"The truth\" card). Reveal it only through clues, evidence and people's choices; never state it outright, and never change it. Every clue fits it.\n- The supernatural follows the rule on its card exactly. Describe it plainly; never explain where it comes from.",
+  "notes": "",
+  "settings": {
+    "continuity_turns": 4
+  },
+  "scenes": {
+    "c001": {
+      "id": "c001",
+      "title": "Homecoming",
+      "parent": null,
+      "mode": "player",
+      "context": {
+        "outline": [
+          {
+            "text": "Bethany arrives at Harper's Diner; Clem keeps her at arm's length.",
+            "status": "pending"
+          },
+          {
+            "text": "At the funeral, Sheriff Lowry is kind, and a little too attentive to who Bethany talks to.",
+            "status": "pending"
+          },
+          {
+            "text": "Lydia Cooper offers condolences and mentions the council's vote to drain the lake.",
+            "status": "pending"
+          },
+          {
+            "text": "At dawn the next morning, Bethany finds Walter's letter, dry, below the old boathouse.",
+            "status": "pending"
+          }
+        ],
+        "plot_essentials": "Bethany Harper has returned to Bridgeburn, the lake town she left twelve years ago, for the funeral of her father Walter, who drowned in Bridgeburn Lake. Her sister Clementine runs the family diner.\nThe council, chaired by Lydia Cooper, has voted to drain the lake for a development; the vote becomes final at the next meeting.\nBethany means to bury her father and leave.",
+        "summary": "",
+        "authors_note": {
+          "text": "Genre: small-town mystery, family drama. Tone: grief, quiet unease. Tempo: slow; let conversations breathe.",
+          "depth": 1,
+          "enabled": true
+        },
+        "world_info": [
+          {
+            "id": "113a3143-e10b-54a9-9cb3-fe890e12c7f3",
+            "title": "The truth (narrator only)",
+            "keys": [],
+            "content": "In 1994 Lydia Cooper, driving drunk, hit seventeen-year-old Sarah Mason on the lake road and sank the car with Sarah in it off the north cove. Deputy Scott Lowry, now sheriff, covered it up; the town believes Sarah ran away. This spring the lake gave back Sarah's bracelet. Walter Harper recognized it, asked questions, and went out at night to mark where the car lies.\nLowry followed and capsized his boat; Walter drowned. Lydia pushes the draining so her contractor can clear the north cove before anyone else looks.",
+            "always_on": true,
+            "enabled": true,
+            "notes": "",
+            "updated_at": "2026-12-03T00:00:00.000Z"
+          },
+          {
+            "id": "f7f71e66-2daa-5f8b-8c80-4eab883509d8",
+            "title": "Bethany Harper",
+            "keys": [],
+            "content": "Bethany \"Beth\" Harper, 34, is a paramedic in Chicago. Calm under pressure, blunt, quick to notice injuries and the lies people tell about them; deflects with dry humor. She left Bridgeburn at 22 after a fight with her father that was never settled, and has not been back.",
+            "always_on": true,
+            "enabled": true,
+            "notes": "",
+            "updated_at": "2026-12-03T00:00:00.000Z"
+          },
+          {
+            "id": "96172d81-11bf-5eed-91a4-3204cbf3d124",
+            "title": "The Keeping",
+            "keys": [],
+            "content": "Bridgeburn Lake gives back what it takes. Objects lost in it wash up below the old boathouse at dawn, dry and intact, one at a time. Living things never come back. Old-timers call it the Keeping and half believe it; everyone else blames the currents. It is never explained, and it never breaks this rule.",
+            "always_on": true,
+            "enabled": true,
+            "notes": "",
+            "updated_at": "2026-12-03T00:00:00.000Z"
+          },
+          {
+            "id": "d8543017-0e53-5b28-9687-f6fe3c09f3dd",
+            "title": "Clementine Harper",
+            "keys": [
+              "Clementine",
+              "Clem"
+            ],
+            "content": "Clementine \"Clem\" Harper, 31, runs Harper's Diner on Main Street: warm with customers, sharp with family, tired. She stayed in Bridgeburn and looked after Walter alone. She knows he spent his last weeks asking about 1994 and argued with Sheriff Lowry at the diner three days before he died. She hasn't told anyone, and won't tell Bethany easily.",
+            "always_on": false,
+            "enabled": true,
+            "notes": "",
+            "updated_at": "2026-12-03T00:00:00.000Z"
+          },
+          {
+            "id": "198fc5d8-de20-5dd8-aeee-401ba858f6d1",
+            "title": "Sheriff Scott Lowry",
+            "keys": [
+              "Lowry",
+              "Sheriff",
+              "Scott"
+            ],
+            "content": "Scott Lowry, early 60s, has been Bridgeburn's sheriff for eighteen years: folksy, patient, everyone's helpful neighbor. Narrator only: he covered up Sarah Mason's death in 1994 for Lydia Cooper and capsized Walter Harper's boat. When pressed he becomes more helpful, not less: he offers explanations before anyone asks, steers every question toward \"an accident\", and keeps track of who Bethany talks to. He protects himself; he will not confess.",
+            "always_on": false,
+            "enabled": true,
+            "notes": "",
+            "updated_at": "2026-12-03T00:00:00.000Z"
+          },
+          {
+            "id": "50b5b3fa-7d1c-5b59-87fd-3c4a8a01d068",
+            "title": "The north cove",
+            "keys": [
+              "north cove",
+              "cove"
+            ],
+            "content": "A reedy inlet at the lake's north end. The water looks shallow, then drops off sharply into cold, dark depth. Locals don't swim there and don't say why. The lake road runs along the bluff above it.",
+            "always_on": false,
+            "enabled": true,
+            "notes": "",
+            "updated_at": "2026-12-03T00:00:00.000Z"
+          },
+          {
+            "id": "488468dc-9cec-5405-b496-6a61239bbcd9",
+            "title": "Sarah's bracelet",
+            "keys": [
+              "bracelet",
+              "Sarah Mason",
+              "charm"
+            ],
+            "content": "A silver charm bracelet with a small swimmer charm, engraved \"S.M. '94\" on the clasp. Sarah Mason's mother gave it to her for her seventeenth birthday.",
+            "always_on": false,
+            "enabled": true,
+            "notes": "",
+            "updated_at": "2026-12-03T00:00:00.000Z"
+          },
+          {
+            "id": "d64b7e9f-7d3b-5ba1-9b2d-79d6ef4d94c7",
+            "title": "Lydia Cooper",
+            "keys": [
+              "Lydia",
+              "Cooper"
+            ],
+            "content": "Lydia Cooper, late 50s, chairs the Bridgeburn council and the Historical Society: gracious, precise, never raises her voice, always has the right document at hand. Narrator only: she was the driver who killed Sarah Mason in 1994. She pushes the draining so her contractor can clear the north cove first. Under pressure she turns charming and procedural, offers help through \"proper channels\", and quietly makes sure Sheriff Lowry knows whom Bethany has talked to.",
+            "always_on": false,
+            "enabled": true,
+            "notes": "",
+            "updated_at": "2026-12-03T00:00:00.000Z"
+          },
+          {
+            "id": "a066c669-a805-55f8-996b-0b4a5ff50517",
+            "title": "The Bridgeburn council",
+            "keys": [
+              "council",
+              "town hall"
+            ],
+            "content": "Five members, chaired by Lydia Cooper, meeting Thursday evenings at the town hall. They voted three to two to drain the lake for a lakeside development; the vote becomes final at the next meeting. Meetings are public, and residents may speak.",
+            "always_on": false,
+            "enabled": true,
+            "notes": "",
+            "updated_at": "2026-12-03T00:00:00.000Z"
+          },
+          {
+            "id": "8d31b035-ff42-5837-b02a-369632838ca5",
+            "title": "Walter's letter",
+            "keys": [
+              "letter"
+            ],
+            "content": "A single folded page in Walter Harper's careful handwriting, addressed to Bethany: he asks her not to let the town drain the lake until the state police have seen what lies under the north cove, and says he is sorry it has to be her.",
+            "always_on": false,
+            "enabled": true,
+            "notes": "",
+            "updated_at": "2026-12-03T00:00:00.000Z"
+          },
+          {
+            "id": "4eff6173-68b5-5b71-b5a5-03ef33fc849d",
+            "title": "Harper's Diner",
+            "keys": [
+              "diner",
+              "Harper's"
+            ],
+            "content": "A narrow diner on Main Street with a counter, six booths and a bell over the door that rings flat. Walter opened it; Clem runs it now. Locals come for coffee and gossip; the sheriff has his own stool at the end of the counter.",
+            "always_on": false,
+            "enabled": true,
+            "notes": "",
+            "updated_at": "2026-12-03T00:00:00.000Z"
+          }
+        ],
+        "pov": {
+          "mode": "third",
+          "protagonist": {
+            "name": "Bethany Harper",
+            "card_id": "f7f71e66-2daa-5f8b-8c80-4eab883509d8"
+          }
+        }
+      },
+      "planning": {
+        "tree": {
+          "nodes": {
+            "c002": {
+              "id": "c002",
+              "parent": null,
+              "children": [],
+              "role": "root",
+              "content": "",
+              "reasoning": null,
+              "active_child": null,
+              "meta": {
+                "created": "2026-12-03T00:00:00+00:00",
+                "model": null,
+                "preset": null,
+                "origin": null,
+                "guided_retry_critique": null,
+                "edited": false,
+                "finish_reason": null
+              }
+            }
+          },
+          "root": "c002"
+        },
+        "cursor": "c002"
+      },
+      "tree": {
+        "nodes": {
+          "c003": {
+            "id": "c003",
+            "parent": null,
+            "children": [
+              "c004"
+            ],
+            "role": "root",
+            "content": "",
+            "reasoning": null,
+            "active_child": "c004",
+            "meta": {
+              "created": "2026-12-03T00:00:00+00:00",
+              "model": null,
+              "preset": null,
+              "origin": null,
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": null
+            }
+          },
+          "c004": {
+            "id": "c004",
+            "parent": "c003",
+            "children": [],
+            "role": "assistant",
+            "content": "The bell over the door of Harper's Diner still rang flat. Clem was behind the counter, refilling the sugar jars, and she didn't look up. \"Funeral's at ten,\" she said. \"You can leave the car out back. Dad's key is where it always was.\"",
+            "reasoning": null,
+            "active_child": null,
+            "meta": {
+              "created": "2026-12-03T00:00:00+00:00",
+              "model": null,
+              "preset": null,
+              "origin": "input",
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": null
+            }
+          }
+        },
+        "root": "c003"
+      },
+      "cursor": "c004",
+      "endings": {},
+      "tab": "play"
+    }
+  },
+  "root_scene": "c001",
+  "current_scene": "c001",
+  "settings_override": {}
+}

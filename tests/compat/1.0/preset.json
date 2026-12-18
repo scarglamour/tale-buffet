@@ -1,0 +1,19 @@
+{
+  "id": "compat-mine",
+  "match": [
+    "compat-model"
+  ],
+  "notes": "A preset of the user's.",
+  "status": "verified",
+  "verified_on": "2026-12-04",
+  "sampling": {
+    "temperature": 0.7,
+    "min_p": 0.05
+  },
+  "reasoning": {
+    "supported": false
+  },
+  "text_mode": null,
+  "chat_mode": {},
+  "version": 1
+}

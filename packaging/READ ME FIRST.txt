@@ -1,0 +1,27 @@
+Tale Buffet {version}
+
+START
+Double-click "Tale Buffet.exe". A console window opens and the page opens in your browser.
+Close the console window to stop Tale Buffet.
+
+WINDOWS MAY WARN YOU
+This build is not code-signed, so Windows SmartScreen may say "Windows protected your PC".
+Click "More info", then "Run anyway". The release page explains how to check that this
+download is the one built from the public source.
+
+WHERE YOUR DATA IS
+Tales, chronicles, chats, settings and API keys are NOT stored in this folder.
+They are in your user profile: %APPDATA%\Tale Buffet
+(paste that into the Explorer address bar to open it).
+You can delete or replace this app folder (for example to update) without losing them.
+
+PORTABLE USE
+To keep everything next to the app instead (on a USB stick, say), create an empty folder
+named "data" beside Tale Buffet.exe before the first start. When you update a portable
+copy, move that data folder into the new version's folder.
+
+BACKUP
+Copy the data folder (above), or use the library export in the app.
+
+More: README and user guide at https://github.com/scarglamour/tale-buffet
+License: MIT (LICENSE.txt). Third-party licenses: THIRD_PARTY_NOTICES.txt.

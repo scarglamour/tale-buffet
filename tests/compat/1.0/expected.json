@@ -1,0 +1,460 @@
+{
+ "_note": "Frozen compatibility corpus of the 1.0 format baseline (SPEC section 4.5), made once by tools/make_compat_fixtures.py. Never regenerate or edit these files: every later Tale Buffet must load them. A new format baseline gets its own folder under tests/compat/.",
+ "baseline": "1.0",
+ "formats": {
+  "tale": 2,
+  "chat": 2,
+  "chronicle": 3,
+  "library": 3,
+  "settings": 1,
+  "data_folder": 1,
+  "package": 1,
+  "preset": 1,
+  "config": 1
+ },
+ "tale": {
+  "title": "Compat tale",
+  "turns": 64,
+  "nodes": 69,
+  "branches": {
+   "Main": 64,
+   "Across": 8
+  },
+  "forks": [
+   "Across"
+  ],
+  "active_branch": "Main",
+  "versions": [
+   2,
+   2,
+   2
+  ],
+  "cards": [
+   "Mara Quill",
+   "The river rule",
+   "Old map"
+  ],
+  "pinned": [
+   "The river rule"
+  ],
+  "disabled": [
+   "Old map"
+  ],
+  "instructions": "Write in past tense. Keep replies under 150 words.",
+  "plot_essentials": "Mara owes the ferry guild a debt.",
+  "summary": "Mara came back to the river town after five years away.",
+  "authors_note": {
+   "text": "[Tone: quiet, tense.]",
+   "depth": 2,
+   "enabled": true
+  },
+  "pov": {
+   "mode": "third",
+   "name": "Mara Quill",
+   "card": "Mara Quill"
+  },
+  "summaries": [
+   [
+    "Mara reached the dock; a stranger waited in the fog.",
+    true,
+    2,
+    true
+   ]
+  ],
+  "directions": [
+   "Describe the weather."
+  ],
+  "reasoning": [
+   "Open quietly."
+  ],
+  "scripts": [
+   [
+    "Turn counter",
+    "turn-counter-snapshot"
+   ]
+  ],
+  "script_turns": 64,
+  "script_cards": [
+   "Lantern"
+  ],
+  "script_state": {
+   "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0": {
+    "memory": {},
+    "inputs": 32,
+    "turns": 32
+   }
+  },
+  "import_pov_offer": true,
+  "settings_override": {
+   "connection": "local",
+   "model": "alpha-7b",
+   "context_size": 32768,
+   "max_output": 512
+  },
+  "branch_models": [
+   [
+    "Across",
+    "alpha-7b"
+   ],
+   [
+    "Main",
+    "alpha-7b"
+   ]
+  ],
+  "last": "The river rolled on (28)."
+ },
+ "chronicle": {
+  "title": "Compat chronicle",
+  "instructions": "Write in past tense.",
+  "notes": "Chronicle notes.",
+  "continuity_turns": 4,
+  "current": "Far shore",
+  "scenes": [
+   {
+    "title": "Scene 1",
+    "status": "finished",
+    "mode": "player",
+    "tab": "play",
+    "depth": 0,
+    "parent_version": null,
+    "turns": 4,
+    "planning": 2,
+    "endings": 1,
+    "ending_summaries": [
+     "At dusk Mara agreed to take Ilo across at dawn."
+    ],
+    "ending_versions": [
+     1
+    ],
+    "beats": [
+     [
+      "Mara opens the dock",
+      "pending"
+     ],
+     [
+      "A stranger arrives",
+      "pending"
+     ],
+     [
+      "They strike a bargain",
+      "pending"
+     ]
+    ],
+    "beat_marks": 2,
+    "plot_essentials": "Mara owes the ferry guild a debt.",
+    "summary": "The river town, late autumn.",
+    "pov": {
+     "mode": "second",
+     "name": "Mara Quill"
+    },
+    "cards": [
+     "Mara Quill",
+     "Ferry"
+    ],
+    "branches": [],
+    "start": 1
+   },
+   {
+    "title": "Dawn crossing",
+    "status": "finished",
+    "mode": "coauthor",
+    "tab": "play",
+    "depth": 1,
+    "parent_version": null,
+    "turns": 5,
+    "planning": 0,
+    "endings": 2,
+    "ending_summaries": [
+     "Mara turned back; Ilo was furious.",
+     "They crossed; the fog lifted."
+    ],
+    "ending_versions": [
+     0,
+     0
+    ],
+    "beats": [
+     [
+      "They cross",
+      "pending"
+     ],
+     [
+      "The fog lifts",
+      "pending"
+     ]
+    ],
+    "beat_marks": 1,
+    "plot_essentials": "Mara owes the ferry guild a debt.",
+    "summary": "The river town, late autumn.\n\n[Scene 1]\nMara agreed to take Ilo across at dawn.",
+    "pov": {
+     "mode": "second",
+     "name": "Mara Quill"
+    },
+    "cards": [
+     "Mara Quill",
+     "Ferry",
+     "Ilo"
+    ],
+    "branches": [
+     "Main",
+     "Turn back"
+    ],
+    "start": 1
+   },
+   {
+    "title": "Far shore",
+    "status": "planning",
+    "mode": "coauthor",
+    "tab": "plan",
+    "depth": 2,
+    "parent_version": null,
+    "turns": 0,
+    "planning": 0,
+    "endings": 0,
+    "ending_summaries": [],
+    "ending_versions": [],
+    "beats": [],
+    "beat_marks": 0,
+    "plot_essentials": "Mara owes the ferry guild a debt.",
+    "summary": "The river town, late autumn.\n\n[Scene 1]\nMara agreed to take Ilo across at dawn.\n\n[Dawn crossing]\nThey crossed; the fog lifted.",
+    "pov": {
+     "mode": "second",
+     "name": "Mara Quill"
+    },
+    "cards": [
+     "Mara Quill",
+     "Ferry",
+     "Ilo"
+    ],
+    "branches": [],
+    "start": null
+   },
+   {
+    "title": "Back at the dock",
+    "status": "planning",
+    "mode": "coauthor",
+    "tab": "plan",
+    "depth": 2,
+    "parent_version": null,
+    "turns": 0,
+    "planning": 0,
+    "endings": 0,
+    "ending_summaries": [],
+    "ending_versions": [],
+    "beats": [],
+    "beat_marks": 0,
+    "plot_essentials": "Mara owes the ferry guild a debt.",
+    "summary": "The river town, late autumn.\n\n[Scene 1]\nMara agreed to take Ilo across at dawn.\n\n[Dawn crossing]\nMara turned back; Ilo was furious.",
+    "pov": {
+     "mode": "second",
+     "name": "Mara Quill"
+    },
+    "cards": [
+     "Mara Quill",
+     "Ferry",
+     "Ilo"
+    ],
+    "branches": [],
+    "start": null
+   },
+   {
+    "title": "Dawn crossing (redone)",
+    "status": "planning",
+    "mode": "player",
+    "tab": "plan",
+    "depth": 1,
+    "parent_version": 1,
+    "turns": 0,
+    "planning": 0,
+    "endings": 0,
+    "ending_summaries": [],
+    "ending_versions": [],
+    "beats": [],
+    "beat_marks": 0,
+    "plot_essentials": "Mara owes the ferry guild a debt.",
+    "summary": "The river town, late autumn.\n\n[Scene 1]\nAt dusk Mara agreed to take Ilo across at dawn.",
+    "pov": {
+     "mode": "second",
+     "name": "Mara Quill"
+    },
+    "cards": [
+     "Mara Quill",
+     "Ferry"
+    ],
+    "branches": [],
+    "start": null
+   }
+  ]
+ },
+ "chats": {
+  "chat-plain.json": {
+   "title": "Who should my protagonist be?",
+   "turns": 2,
+   "role": null,
+   "attached": null,
+   "reference": {
+    "instructions": false,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": true,
+    "outline": true,
+    "authors_note": false,
+    "transcript_scope": "scene",
+    "planning": false
+   },
+   "last": "A ferry keeper is a good start."
+  },
+  "chat-tale.json": {
+   "title": "Why does Ilo want to cross?",
+   "turns": 2,
+   "role": null,
+   "attached": {
+    "kind": "tale",
+    "name": "Compat tale",
+    "scene": null
+   },
+   "reference": {
+    "instructions": false,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": true,
+    "outline": true,
+    "authors_note": false,
+    "transcript_scope": "scene",
+    "planning": false
+   },
+   "last": "Ilo wants to cross because he owes someone."
+  },
+  "chat-chronicle-fixed.json": {
+   "title": "What does the first scene set up?",
+   "turns": 2,
+   "role": null,
+   "attached": {
+    "kind": "chronicle",
+    "name": "Compat chronicle",
+    "scene": "3d1a21ef-9ae7-4498-9812-5ca289572a32"
+   },
+   "reference": {
+    "instructions": false,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": true,
+    "outline": true,
+    "authors_note": false,
+    "transcript_scope": "scene",
+    "planning": false
+   },
+   "last": "The first scene sets up the debt."
+  },
+  "chat-chronicle-following.json": {
+   "title": "Where are we now?",
+   "turns": 2,
+   "role": null,
+   "attached": {
+    "kind": "chronicle",
+    "name": "Compat chronicle",
+    "scene": null
+   },
+   "reference": {
+    "instructions": false,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": true,
+    "outline": true,
+    "authors_note": false,
+    "transcript_scope": "chain",
+    "planning": false
+   },
+   "last": "Far shore follows the crossing."
+  },
+  "chat-creator.json": {
+   "title": "Creator: Compat tale",
+   "turns": 2,
+   "role": "creator",
+   "attached": {
+    "kind": "tale",
+    "name": "Compat tale",
+    "scene": null
+   },
+   "reference": {
+    "instructions": true,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": false,
+    "outline": true,
+    "authors_note": true,
+    "transcript_scope": "scene",
+    "planning": false
+   },
+   "last": "Add a rival ferry keeper."
+  }
+ },
+ "settings": {
+  "new_tale_an_depth": 3,
+  "continuity_turns": 6,
+  "request.end_scene.thinking": "off",
+  "label_world_info": "World notes",
+  "log_keep_days": 14
+ },
+ "library": {
+  "tales": [
+   "Compat tale"
+  ],
+  "chronicles": [
+   "Compat chronicle"
+  ],
+  "chats": 5
+ },
+ "files": {
+  "tale": "tale.json",
+  "chronicle": "chronicle.json",
+  "library": "library.json",
+  "settings": "settings.json",
+  "preset": [
+   "preset.json",
+   "preset-edited.json"
+  ],
+  "config": "config.json",
+  "data_folder": "tale-buffet-data.json",
+  "chat": [
+   "chat-plain.json",
+   "chat-tale.json",
+   "chat-chronicle-fixed.json",
+   "chat-chronicle-following.json",
+   "chat-creator.json"
+  ],
+  "package": [
+   "package-builtin.json",
+   "package-git.json",
+   "package-local.json",
+   "package-snapshot.json"
+  ]
+ },
+ "presets": {
+  "edited": "gemma-4",
+  "mine": "compat-mine"
+ },
+ "package_ref": {
+  "id": "turn-counter-snapshot",
+  "commit": "009e28cf18f6",
+  "sha256": "009e28cf18f6cd9b42dd4bec466e6ed2f5f1753c6fa6b2e3c262b8825508c391",
+  "source": {
+   "type": "snapshot"
+  }
+ },
+ "config": {
+  "connections": [
+   "local",
+   "remote"
+  ]
+ }
+}

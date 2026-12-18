@@ -1,0 +1,60 @@
+{
+  "id": "wicked-tutu",
+  "match": [
+    "(?i)Wicked-Tutu-31B(-v2\\.0)?$"
+  ],
+  "notes": "Wicked-Tutu-31B and Wicked-Tutu-31B-v2.0: reasoning is disabled in these versions (Featherless, 2026-12-18), so there is no thinking toggle and no reasoning parsing; only Wicked-Tutu-31B-Final reasons (its own preset). Template: as the gemma-4 family preset. Chat Completions always sends enable_thinking: false, as these versions were tested.",
+  "sampling": {
+    "temperature": 1,
+    "top_p": 0.92,
+    "top_k": 64
+  },
+  "max_output": 4096,
+  "reasoning": {
+    "supported": false,
+    "can_disable": true,
+    "default_thinking": false,
+    "effort_param": null,
+    "effort_values": [],
+    "think_open": null,
+    "think_close": null,
+    "thinking_trigger_in_system": null,
+    "implicit_open": "never",
+    "strip_prefixes": []
+  },
+  "text_mode": {
+    "bos": "<bos>",
+    "system_open": "<|turn>system\n",
+    "system_close": "<turn|>\n",
+    "user_open": "<|turn>user\n",
+    "user_close": "<turn|>\n",
+    "assistant_open": "<|turn>model\n",
+    "assistant_close": "<turn|>\n",
+    "generation_prefix_thinking": "<|turn>model\n",
+    "generation_prefix_no_thinking": "<|turn>model\n<|channel>thought\n<channel|>",
+    "stop": [
+      "<turn|>",
+      "<|turn>user"
+    ]
+  },
+  "chat_mode": {
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "thinking_on": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      }
+    },
+    "thinking_off": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "prefill_thinking": null,
+    "prefill_no_thinking": null,
+    "system_think_trigger": false
+  }
+}

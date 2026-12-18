@@ -1,0 +1,60 @@
+{
+  "id": "gemma-4-styletune",
+  "match": [
+    "(?i)Gemma-4-(31B|26B-A4B)-StyleTune"
+  ],
+  "status": "model_card",
+  "notes": "Gemma-4 StyleTune (Gryphe). Card: temperature 1.0, min_p 0.10, and the DRY sampler, which Tale Buffet does not send (advanced samplers are a non-goal): set DRY in the backend where it supports it. For local GGUFs, check that the file has 834 tensors (the extra lm_head). Template and thinking: the gemma-4 family preset (see its notes), copied by tools/make_presets.py.",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1,
+    "top_k": 0,
+    "min_p": 0.1
+  },
+  "max_output": 4096,
+  "reasoning": {
+    "supported": true,
+    "can_disable": true,
+    "default_thinking": false,
+    "effort_param": null,
+    "effort_values": [],
+    "think_open": "<|channel>thought",
+    "think_close": "<channel|>",
+    "thinking_trigger_in_system": "<|think|>\n",
+    "implicit_open": "auto",
+    "strip_prefixes": [
+      "thought\n"
+    ]
+  },
+  "text_mode": {
+    "bos": "<bos>",
+    "system_open": "<|turn>system\n",
+    "system_close": "<turn|>\n",
+    "user_open": "<|turn>user\n",
+    "user_close": "<turn|>\n",
+    "assistant_open": "<|turn>model\n",
+    "assistant_close": "<turn|>\n",
+    "generation_prefix_thinking": "<|turn>model\n",
+    "generation_prefix_no_thinking": "<|turn>model\n<|channel>thought\n<channel|>",
+    "stop": [
+      "<turn|>",
+      "<|turn>user"
+    ]
+  },
+  "chat_mode": {
+    "extra_body": {},
+    "thinking_on": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      }
+    },
+    "thinking_off": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "prefill_thinking": null,
+    "prefill_no_thinking": null,
+    "system_think_trigger": false
+  }
+}

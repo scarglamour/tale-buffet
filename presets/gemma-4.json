@@ -1,0 +1,80 @@
+{
+  "id": "gemma-4",
+  "match": [
+    "(?i)gemma-?4",
+    "(?i)Artemis-31B",
+    "(?i)Split-Untied-31B",
+    "(?i)Split-31B",
+    "(?i)Glittering-Inferno-31B",
+    "(?i)Luminescent-Void-31B",
+    "(?i)Lunar-Trace-31B",
+    "(?i)Starless-Seraph-31B",
+    "(?i)Twilight-Embrace-31B",
+    "(?i)Aura-Prototype-26B-A4B",
+    "(?i)Pantheon-Reasoning-(31B|26B-A4B)",
+    "(?i)Equinox-31B",
+    "(?i)Erebus-RP-Engine-(31B|26B-A4B)",
+    "(?i)Schattenblume-31B",
+    "(?i)Versipellis-31B",
+    "(?i)Dark-Scarlett-v2\\.0-31B",
+    "(?i)Serenity-31B",
+    "(?i)Vesper-31B",
+    "(?i)Wicked-(Stuff|Tutu)",
+    "(?i)Glistening-Gem-31B",
+    "(?i)Boulesis-v2\\.1-26B-A4B",
+    "(?i)Scarlet-Shadow-31B",
+    "(?i)G4-31B-Musica"
+  ],
+  "notes": "Family preset for Gemma 4 31B / 26B-A4B and their finetunes and merges. Samplers are Google's defaults; a finetune whose card asks for others has its own preset, earlier in the match order. Model card (google/gemma-4-*-it): temperature 1.0, top_p 0.95, top_k 64. Thinking: in chat mode via chat_template_kwargs.enable_thinking (Featherless default off); in raw templates via <|think|> at the start of the system turn. Reasoning is <|channel>thought ... <channel|>; with thinking off the 26B/31B still get (and may emit) an empty thought channel. If the server strips the special tokens, a bare 'thought\\n' remnant is removed. Verified on Featherless (debug/chat-format, 2026-11-09): default off; enable_thinking=true adds <|think|>\\n to the system turn and drops the empty thought channel. The text-mode tags match.",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+  },
+  "max_output": 4096,
+  "reasoning": {
+    "supported": true,
+    "can_disable": true,
+    "default_thinking": false,
+    "effort_param": null,
+    "effort_values": [],
+    "think_open": "<|channel>thought",
+    "think_close": "<channel|>",
+    "thinking_trigger_in_system": "<|think|>\n",
+    "implicit_open": "auto",
+    "strip_prefixes": [
+      "thought\n"
+    ]
+  },
+  "text_mode": {
+    "bos": "<bos>",
+    "system_open": "<|turn>system\n",
+    "system_close": "<turn|>\n",
+    "user_open": "<|turn>user\n",
+    "user_close": "<turn|>\n",
+    "assistant_open": "<|turn>model\n",
+    "assistant_close": "<turn|>\n",
+    "generation_prefix_thinking": "<|turn>model\n",
+    "generation_prefix_no_thinking": "<|turn>model\n<|channel>thought\n<channel|>",
+    "stop": [
+      "<turn|>",
+      "<|turn>user"
+    ]
+  },
+  "chat_mode": {
+    "extra_body": {},
+    "thinking_on": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      }
+    },
+    "thinking_off": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "prefill_thinking": null,
+    "prefill_no_thinking": null,
+    "system_think_trigger": false
+  }
+}

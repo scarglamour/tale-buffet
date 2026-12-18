@@ -1,0 +1,854 @@
+{
+  "version": 3,
+  "kind": "chronicle",
+  "title": "Compat chronicle",
+  "instructions": "Write in past tense.",
+  "notes": "Chronicle notes.",
+  "settings": {
+    "continuity_turns": 4
+  },
+  "scenes": {
+    "3d1a21ef-9ae7-4498-9812-5ca289572a32": {
+      "id": "3d1a21ef-9ae7-4498-9812-5ca289572a32",
+      "title": "Scene 1",
+      "parent": null,
+      "mode": "player",
+      "context": {
+        "outline": [
+          {
+            "text": "Mara opens the dock",
+            "status": "pending"
+          },
+          {
+            "text": "A stranger arrives",
+            "status": "pending"
+          },
+          {
+            "text": "They strike a bargain",
+            "status": "pending"
+          }
+        ],
+        "plot_essentials": "Mara owes the ferry guild a debt.",
+        "summary": "The river town, late autumn.",
+        "authors_note": {
+          "text": "[Tone: quiet.]",
+          "depth": 1,
+          "enabled": true
+        },
+        "world_info": [
+          {
+            "id": "a2168705-58d2-4bd3-add3-7807a28182f3",
+            "title": "Mara Quill",
+            "keys": [
+              "Mara"
+            ],
+            "content": "Mara Quill, a ferry keeper.",
+            "always_on": false,
+            "enabled": true,
+            "notes": "",
+            "updated_at": "2026-12-05T02:43:04.125Z"
+          },
+          {
+            "id": "9726805d-38e3-401a-9a7e-60400a17ef51",
+            "title": "Ferry",
+            "keys": [
+              "ferry"
+            ],
+            "content": "A flat ferry on a rope.",
+            "always_on": true,
+            "enabled": true,
+            "notes": "",
+            "updated_at": "2026-12-05T02:43:04.125Z"
+          }
+        ],
+        "pov": {
+          "mode": "second",
+          "protagonist": {
+            "name": "Mara Quill",
+            "card_id": "a2168705-58d2-4bd3-add3-7807a28182f3"
+          }
+        }
+      },
+      "planning": {
+        "tree": {
+          "nodes": {
+            "5f7f4c98-64dd-4c6c-80cc-9fd23be69262": {
+              "id": "5f7f4c98-64dd-4c6c-80cc-9fd23be69262",
+              "parent": null,
+              "children": [
+                "3797c2e3-ca85-4dc2-95f6-198f622ffa03"
+              ],
+              "role": "root",
+              "content": "",
+              "reasoning": null,
+              "active_child": "3797c2e3-ca85-4dc2-95f6-198f622ffa03",
+              "meta": {
+                "created": "2026-12-05T02:43:04+00:00",
+                "model": null,
+                "preset": null,
+                "origin": null,
+                "guided_retry_critique": null,
+                "edited": false,
+                "finish_reason": null
+              }
+            },
+            "3797c2e3-ca85-4dc2-95f6-198f622ffa03": {
+              "id": "3797c2e3-ca85-4dc2-95f6-198f622ffa03",
+              "parent": "5f7f4c98-64dd-4c6c-80cc-9fd23be69262",
+              "children": [
+                "9c5c3843-186a-48a4-a319-68c50f4c4d93"
+              ],
+              "role": "user",
+              "content": "How should the first scene go?",
+              "reasoning": null,
+              "active_child": "9c5c3843-186a-48a4-a319-68c50f4c4d93",
+              "meta": {
+                "created": "2026-12-05T02:43:04+00:00",
+                "model": null,
+                "preset": null,
+                "origin": "input",
+                "guided_retry_critique": null,
+                "edited": false,
+                "finish_reason": null
+              }
+            },
+            "9c5c3843-186a-48a4-a319-68c50f4c4d93": {
+              "id": "9c5c3843-186a-48a4-a319-68c50f4c4d93",
+              "parent": "3797c2e3-ca85-4dc2-95f6-198f622ffa03",
+              "children": [],
+              "role": "assistant",
+              "content": "Start at the dock. Then the stranger. Then the bargain.",
+              "reasoning": null,
+              "active_child": null,
+              "meta": {
+                "created": "2026-12-05T02:43:04+00:00",
+                "model": "alpha-7b",
+                "preset": null,
+                "origin": "generation",
+                "guided_retry_critique": null,
+                "edited": false,
+                "finish_reason": "stop"
+              }
+            }
+          },
+          "root": "5f7f4c98-64dd-4c6c-80cc-9fd23be69262"
+        },
+        "cursor": "9c5c3843-186a-48a4-a319-68c50f4c4d93"
+      },
+      "tree": {
+        "nodes": {
+          "bccf48dd-a084-45ca-9eee-cc5a90e3cc00": {
+            "id": "bccf48dd-a084-45ca-9eee-cc5a90e3cc00",
+            "parent": null,
+            "children": [
+              "4d562c89-d5ff-4258-aa07-04170241b03b"
+            ],
+            "role": "root",
+            "content": "",
+            "reasoning": null,
+            "active_child": "4d562c89-d5ff-4258-aa07-04170241b03b",
+            "meta": {
+              "created": "2026-12-05T02:43:04+00:00",
+              "model": null,
+              "preset": null,
+              "origin": null,
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": null
+            }
+          },
+          "4d562c89-d5ff-4258-aa07-04170241b03b": {
+            "id": "4d562c89-d5ff-4258-aa07-04170241b03b",
+            "parent": "bccf48dd-a084-45ca-9eee-cc5a90e3cc00",
+            "children": [
+              "29dcc917-b6da-456d-bd5f-29f2b36259da"
+            ],
+            "role": "user",
+            "content": "Mara opened the dock.",
+            "reasoning": null,
+            "active_child": "29dcc917-b6da-456d-bd5f-29f2b36259da",
+            "meta": {
+              "created": "2026-12-05T02:43:04+00:00",
+              "model": null,
+              "preset": null,
+              "origin": "input",
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": null
+            }
+          },
+          "29dcc917-b6da-456d-bd5f-29f2b36259da": {
+            "id": "29dcc917-b6da-456d-bd5f-29f2b36259da",
+            "parent": "4d562c89-d5ff-4258-aa07-04170241b03b",
+            "children": [
+              "0941e37c-acc7-46bc-ba22-c03f55f7543c"
+            ],
+            "role": "assistant",
+            "content": "The dock creaked under her boots.",
+            "reasoning": null,
+            "active_child": "0941e37c-acc7-46bc-ba22-c03f55f7543c",
+            "meta": {
+              "created": "2026-12-05T02:43:04+00:00",
+              "model": "alpha-7b",
+              "preset": null,
+              "origin": "generation",
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": "stop",
+              "beats": [
+                {
+                  "text": "Mara opens the dock",
+                  "status": "done"
+                },
+                {
+                  "text": "A stranger arrives",
+                  "status": "pending"
+                },
+                {
+                  "text": "They strike a bargain",
+                  "status": "pending"
+                }
+              ]
+            }
+          },
+          "0941e37c-acc7-46bc-ba22-c03f55f7543c": {
+            "id": "0941e37c-acc7-46bc-ba22-c03f55f7543c",
+            "parent": "29dcc917-b6da-456d-bd5f-29f2b36259da",
+            "children": [
+              "0dbb3b2b-adc7-4378-890f-69e9ea714150"
+            ],
+            "role": "user",
+            "content": "She looked up.",
+            "reasoning": null,
+            "active_child": "0dbb3b2b-adc7-4378-890f-69e9ea714150",
+            "meta": {
+              "created": "2026-12-05T02:43:04+00:00",
+              "model": null,
+              "preset": null,
+              "origin": "input",
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": null
+            }
+          },
+          "0dbb3b2b-adc7-4378-890f-69e9ea714150": {
+            "id": "0dbb3b2b-adc7-4378-890f-69e9ea714150",
+            "parent": "0941e37c-acc7-46bc-ba22-c03f55f7543c",
+            "children": [],
+            "role": "assistant",
+            "content": "A man in a grey coat waited.",
+            "reasoning": null,
+            "active_child": null,
+            "meta": {
+              "created": "2026-12-05T02:43:04+00:00",
+              "model": "alpha-7b",
+              "preset": null,
+              "origin": "generation",
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": "stop",
+              "beats": [
+                {
+                  "text": "Mara opens the dock",
+                  "status": "done"
+                },
+                {
+                  "text": "A stranger arrives",
+                  "status": "done"
+                },
+                {
+                  "text": "They strike a bargain",
+                  "status": "pending"
+                }
+              ]
+            }
+          }
+        },
+        "root": "bccf48dd-a084-45ca-9eee-cc5a90e3cc00"
+      },
+      "cursor": "0dbb3b2b-adc7-4378-890f-69e9ea714150",
+      "endings": {
+        "0dbb3b2b-adc7-4378-890f-69e9ea714150": {
+          "summary": "At dusk Mara agreed to take Ilo across at dawn.",
+          "wi_suggestions": "",
+          "created": "2026-12-05T02:43:04+00:00",
+          "beats": [
+            {
+              "text": "Mara opens the dock",
+              "status": "done"
+            },
+            {
+              "text": "A stranger arrives",
+              "status": "done"
+            },
+            {
+              "text": "They strike a bargain",
+              "status": "pending"
+            }
+          ],
+          "versions": [
+            {
+              "summary": "Mara agreed to take Ilo across at dawn.",
+              "wi_suggestions": "",
+              "created": "2026-12-05T02:43:04+00:00",
+              "wi_edits": [
+                {
+                  "kind": "new",
+                  "title": "Ilo",
+                  "keys": [
+                    "Ilo"
+                  ],
+                  "content": "A stranger who paid in old coins."
+                }
+              ],
+              "beats": [
+                {
+                  "text": "Mara opens the dock",
+                  "status": "done"
+                },
+                {
+                  "text": "A stranger arrives",
+                  "status": "done"
+                },
+                {
+                  "text": "They strike a bargain",
+                  "status": "pending"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "tab": "play",
+      "start": {
+        "delta": {},
+        "turn": 1,
+        "created": "2026-12-05T02:43:04+00:00"
+      }
+    },
+    "5c11baa0-00b7-43f3-b1b9-121afc75ef1b": {
+      "id": "5c11baa0-00b7-43f3-b1b9-121afc75ef1b",
+      "title": "Dawn crossing",
+      "parent": {
+        "scene": "3d1a21ef-9ae7-4498-9812-5ca289572a32",
+        "leaf": "0dbb3b2b-adc7-4378-890f-69e9ea714150"
+      },
+      "mode": "coauthor",
+      "context_delta": {
+        "set": [
+          {
+            "path": [
+              "outline"
+            ],
+            "value": [
+              {
+                "text": "They cross",
+                "status": "pending"
+              },
+              {
+                "text": "The fog lifts",
+                "status": "pending"
+              }
+            ]
+          },
+          {
+            "path": [
+              "summary"
+            ],
+            "value": "The river town, late autumn.\n\n[Scene 1]\nMara agreed to take Ilo across at dawn."
+          },
+          {
+            "path": [
+              "world_info",
+              "c17872d8-9ede-4d9f-ac5e-bbd5586fde92"
+            ],
+            "value": {
+              "id": "c17872d8-9ede-4d9f-ac5e-bbd5586fde92",
+              "title": "Ilo",
+              "keys": [
+                "Ilo"
+              ],
+              "content": "A stranger who paid in old coins.",
+              "always_on": false,
+              "enabled": true,
+              "notes": "",
+              "updated_at": "2026-12-05T02:43:04.140Z"
+            }
+          }
+        ]
+      },
+      "planning": {
+        "tree": {
+          "nodes": {
+            "23148c68-7d73-483d-bb8e-ea2d40870071": {
+              "id": "23148c68-7d73-483d-bb8e-ea2d40870071",
+              "parent": null,
+              "children": [],
+              "role": "root",
+              "content": "",
+              "reasoning": null,
+              "active_child": null,
+              "meta": {
+                "created": "2026-12-05T02:43:04+00:00",
+                "model": null,
+                "preset": null,
+                "origin": null,
+                "guided_retry_critique": null,
+                "edited": false,
+                "finish_reason": null
+              }
+            }
+          },
+          "root": "23148c68-7d73-483d-bb8e-ea2d40870071"
+        },
+        "cursor": "23148c68-7d73-483d-bb8e-ea2d40870071"
+      },
+      "tree": {
+        "nodes": {
+          "f1aaeb6d-318d-4071-806f-181a17b870c9": {
+            "id": "f1aaeb6d-318d-4071-806f-181a17b870c9",
+            "parent": null,
+            "children": [
+              "eb8cfc15-f30f-4bad-ac73-e4fd42466aa0"
+            ],
+            "role": "root",
+            "content": "",
+            "reasoning": null,
+            "active_child": "eb8cfc15-f30f-4bad-ac73-e4fd42466aa0",
+            "meta": {
+              "created": "2026-12-05T02:43:04+00:00",
+              "model": null,
+              "preset": null,
+              "origin": null,
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": null
+            }
+          },
+          "eb8cfc15-f30f-4bad-ac73-e4fd42466aa0": {
+            "id": "eb8cfc15-f30f-4bad-ac73-e4fd42466aa0",
+            "parent": "f1aaeb6d-318d-4071-806f-181a17b870c9",
+            "children": [
+              "a2ea8da3-7a42-45b3-8b34-85063b7b15f9"
+            ],
+            "role": "user",
+            "content": "They pushed off.",
+            "reasoning": null,
+            "active_child": "a2ea8da3-7a42-45b3-8b34-85063b7b15f9",
+            "meta": {
+              "created": "2026-12-05T02:43:04+00:00",
+              "model": null,
+              "preset": null,
+              "origin": "input",
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": null
+            }
+          },
+          "a2ea8da3-7a42-45b3-8b34-85063b7b15f9": {
+            "id": "a2ea8da3-7a42-45b3-8b34-85063b7b15f9",
+            "parent": "eb8cfc15-f30f-4bad-ac73-e4fd42466aa0",
+            "children": [
+              "3c4c3fda-e059-4fdb-9629-998b9c8cf001"
+            ],
+            "role": "assistant",
+            "content": "The rope hummed as they crossed.",
+            "reasoning": null,
+            "active_child": "3c4c3fda-e059-4fdb-9629-998b9c8cf001",
+            "meta": {
+              "created": "2026-12-05T02:43:04+00:00",
+              "model": "alpha-7b",
+              "preset": null,
+              "origin": "generation",
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": "stop"
+            }
+          },
+          "3c4c3fda-e059-4fdb-9629-998b9c8cf001": {
+            "id": "3c4c3fda-e059-4fdb-9629-998b9c8cf001",
+            "parent": "a2ea8da3-7a42-45b3-8b34-85063b7b15f9",
+            "children": [
+              "89442130-acd7-477f-bba1-a71af6fca138"
+            ],
+            "role": "assistant",
+            "content": "Halfway over, the fog lifted.",
+            "reasoning": null,
+            "active_child": "89442130-acd7-477f-bba1-a71af6fca138",
+            "meta": {
+              "created": "2026-12-05T02:43:04+00:00",
+              "model": "alpha-7b",
+              "preset": null,
+              "origin": "generation",
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": "stop",
+              "beats": [
+                {
+                  "text": "They cross",
+                  "status": "done"
+                },
+                {
+                  "text": "The fog lifts",
+                  "status": "pending"
+                }
+              ]
+            }
+          },
+          "89442130-acd7-477f-bba1-a71af6fca138": {
+            "id": "89442130-acd7-477f-bba1-a71af6fca138",
+            "parent": "3c4c3fda-e059-4fdb-9629-998b9c8cf001",
+            "children": [
+              "328739da-7a6b-46c7-a77c-4c4868c70daf"
+            ],
+            "role": "user",
+            "content": "Mara changed her mind.",
+            "reasoning": null,
+            "active_child": "328739da-7a6b-46c7-a77c-4c4868c70daf",
+            "meta": {
+              "created": "2026-12-05T02:43:04+00:00",
+              "model": null,
+              "preset": null,
+              "origin": "input",
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": null
+            }
+          },
+          "328739da-7a6b-46c7-a77c-4c4868c70daf": {
+            "id": "328739da-7a6b-46c7-a77c-4c4868c70daf",
+            "parent": "89442130-acd7-477f-bba1-a71af6fca138",
+            "children": [],
+            "role": "assistant",
+            "content": "Mara turned the ferry around.",
+            "reasoning": null,
+            "active_child": null,
+            "meta": {
+              "created": "2026-12-05T02:43:04+00:00",
+              "model": "alpha-7b",
+              "preset": null,
+              "origin": "generation",
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": "stop"
+            }
+          }
+        },
+        "root": "f1aaeb6d-318d-4071-806f-181a17b870c9",
+        "branches": [
+          {
+            "id": "5903c919-a7b5-4873-8666-12adf4299469",
+            "name": "Main",
+            "head": "3c4c3fda-e059-4fdb-9629-998b9c8cf001",
+            "settings": {
+              "preset": null,
+              "connection": "local",
+              "model": "alpha-7b",
+              "mode": null,
+              "context_size": 32768,
+              "max_output": 512,
+              "thinking": null,
+              "effort": null
+            }
+          },
+          {
+            "id": "fd14cd05-78b6-4928-b1e8-d1f5b9cc97fa",
+            "name": "Turn back",
+            "head": "328739da-7a6b-46c7-a77c-4c4868c70daf",
+            "fork": "3c4c3fda-e059-4fdb-9629-998b9c8cf001",
+            "settings": {
+              "preset": null,
+              "connection": "local",
+              "model": "alpha-7b",
+              "mode": null,
+              "context_size": 32768,
+              "max_output": 512,
+              "thinking": null,
+              "effort": null
+            }
+          }
+        ],
+        "active_branch": "fd14cd05-78b6-4928-b1e8-d1f5b9cc97fa"
+      },
+      "cursor": "328739da-7a6b-46c7-a77c-4c4868c70daf",
+      "endings": {
+        "3c4c3fda-e059-4fdb-9629-998b9c8cf001": {
+          "summary": "They crossed; the fog lifted.",
+          "wi_suggestions": "",
+          "created": "2026-12-05T02:43:04+00:00",
+          "beats": [
+            {
+              "text": "They cross",
+              "status": "done"
+            },
+            {
+              "text": "The fog lifts",
+              "status": "pending"
+            }
+          ]
+        },
+        "328739da-7a6b-46c7-a77c-4c4868c70daf": {
+          "summary": "Mara turned back; Ilo was furious.",
+          "wi_suggestions": "",
+          "created": "2026-12-05T02:43:04+00:00",
+          "beats": [
+            {
+              "text": "They cross",
+              "status": "done"
+            },
+            {
+              "text": "The fog lifts",
+              "status": "pending"
+            }
+          ]
+        }
+      },
+      "tab": "play",
+      "start": {
+        "delta": {},
+        "turn": 1,
+        "created": "2026-12-05T02:43:04+00:00"
+      }
+    },
+    "a197b7d0-b2dc-446d-a843-bd2190ee5f06": {
+      "id": "a197b7d0-b2dc-446d-a843-bd2190ee5f06",
+      "title": "Far shore",
+      "parent": {
+        "scene": "5c11baa0-00b7-43f3-b1b9-121afc75ef1b",
+        "leaf": "3c4c3fda-e059-4fdb-9629-998b9c8cf001"
+      },
+      "mode": "coauthor",
+      "context_delta": {
+        "set": [
+          {
+            "path": [
+              "outline"
+            ],
+            "value": []
+          },
+          {
+            "path": [
+              "summary"
+            ],
+            "value": "The river town, late autumn.\n\n[Scene 1]\nMara agreed to take Ilo across at dawn.\n\n[Dawn crossing]\nThey crossed; the fog lifted."
+          }
+        ]
+      },
+      "planning": {
+        "tree": {
+          "nodes": {
+            "12437311-d325-4d06-8bc3-b2083037ac67": {
+              "id": "12437311-d325-4d06-8bc3-b2083037ac67",
+              "parent": null,
+              "children": [],
+              "role": "root",
+              "content": "",
+              "reasoning": null,
+              "active_child": null,
+              "meta": {
+                "created": "2026-12-05T02:43:04+00:00",
+                "model": null,
+                "preset": null,
+                "origin": null,
+                "guided_retry_critique": null,
+                "edited": false,
+                "finish_reason": null
+              }
+            }
+          },
+          "root": "12437311-d325-4d06-8bc3-b2083037ac67"
+        },
+        "cursor": "12437311-d325-4d06-8bc3-b2083037ac67"
+      },
+      "tree": {
+        "nodes": {
+          "4ccdd346-e23b-4436-85ac-1b0903a0d517": {
+            "id": "4ccdd346-e23b-4436-85ac-1b0903a0d517",
+            "parent": null,
+            "children": [],
+            "role": "root",
+            "content": "",
+            "reasoning": null,
+            "active_child": null,
+            "meta": {
+              "created": "2026-12-05T02:43:04+00:00",
+              "model": null,
+              "preset": null,
+              "origin": null,
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": null
+            }
+          }
+        },
+        "root": "4ccdd346-e23b-4436-85ac-1b0903a0d517"
+      },
+      "cursor": "4ccdd346-e23b-4436-85ac-1b0903a0d517",
+      "endings": {},
+      "tab": "plan"
+    },
+    "0a912741-944d-4466-a803-880029bdb780": {
+      "id": "0a912741-944d-4466-a803-880029bdb780",
+      "title": "Back at the dock",
+      "parent": {
+        "scene": "5c11baa0-00b7-43f3-b1b9-121afc75ef1b",
+        "leaf": "328739da-7a6b-46c7-a77c-4c4868c70daf"
+      },
+      "mode": "coauthor",
+      "context_delta": {
+        "set": [
+          {
+            "path": [
+              "outline"
+            ],
+            "value": []
+          },
+          {
+            "path": [
+              "summary"
+            ],
+            "value": "The river town, late autumn.\n\n[Scene 1]\nMara agreed to take Ilo across at dawn.\n\n[Dawn crossing]\nMara turned back; Ilo was furious."
+          }
+        ]
+      },
+      "planning": {
+        "tree": {
+          "nodes": {
+            "a62d3c76-5221-48df-b648-cdad9526c2de": {
+              "id": "a62d3c76-5221-48df-b648-cdad9526c2de",
+              "parent": null,
+              "children": [],
+              "role": "root",
+              "content": "",
+              "reasoning": null,
+              "active_child": null,
+              "meta": {
+                "created": "2026-12-05T02:43:04+00:00",
+                "model": null,
+                "preset": null,
+                "origin": null,
+                "guided_retry_critique": null,
+                "edited": false,
+                "finish_reason": null
+              }
+            }
+          },
+          "root": "a62d3c76-5221-48df-b648-cdad9526c2de"
+        },
+        "cursor": "a62d3c76-5221-48df-b648-cdad9526c2de"
+      },
+      "tree": {
+        "nodes": {
+          "07057dca-7ed9-4244-89cf-f97b00016d49": {
+            "id": "07057dca-7ed9-4244-89cf-f97b00016d49",
+            "parent": null,
+            "children": [],
+            "role": "root",
+            "content": "",
+            "reasoning": null,
+            "active_child": null,
+            "meta": {
+              "created": "2026-12-05T02:43:04+00:00",
+              "model": null,
+              "preset": null,
+              "origin": null,
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": null
+            }
+          }
+        },
+        "root": "07057dca-7ed9-4244-89cf-f97b00016d49"
+      },
+      "cursor": "07057dca-7ed9-4244-89cf-f97b00016d49",
+      "endings": {},
+      "tab": "plan"
+    },
+    "3d8dab2e-f713-4531-87bc-2be8b3b4b9fa": {
+      "id": "3d8dab2e-f713-4531-87bc-2be8b3b4b9fa",
+      "title": "Dawn crossing (redone)",
+      "parent": {
+        "scene": "3d1a21ef-9ae7-4498-9812-5ca289572a32",
+        "leaf": "0dbb3b2b-adc7-4378-890f-69e9ea714150",
+        "version": 1
+      },
+      "mode": "player",
+      "context_delta": {
+        "set": [
+          {
+            "path": [
+              "outline"
+            ],
+            "value": []
+          },
+          {
+            "path": [
+              "summary"
+            ],
+            "value": "The river town, late autumn.\n\n[Scene 1]\nAt dusk Mara agreed to take Ilo across at dawn."
+          }
+        ]
+      },
+      "planning": {
+        "tree": {
+          "nodes": {
+            "5503d173-148b-44df-b51c-d41b2413f1a4": {
+              "id": "5503d173-148b-44df-b51c-d41b2413f1a4",
+              "parent": null,
+              "children": [],
+              "role": "root",
+              "content": "",
+              "reasoning": null,
+              "active_child": null,
+              "meta": {
+                "created": "2026-12-05T02:43:04+00:00",
+                "model": null,
+                "preset": null,
+                "origin": null,
+                "guided_retry_critique": null,
+                "edited": false,
+                "finish_reason": null
+              }
+            }
+          },
+          "root": "5503d173-148b-44df-b51c-d41b2413f1a4"
+        },
+        "cursor": "5503d173-148b-44df-b51c-d41b2413f1a4"
+      },
+      "tree": {
+        "nodes": {
+          "15575a8a-cf79-4b59-ace7-7135be603e57": {
+            "id": "15575a8a-cf79-4b59-ace7-7135be603e57",
+            "parent": null,
+            "children": [],
+            "role": "root",
+            "content": "",
+            "reasoning": null,
+            "active_child": null,
+            "meta": {
+              "created": "2026-12-05T02:43:04+00:00",
+              "model": null,
+              "preset": null,
+              "origin": null,
+              "guided_retry_critique": null,
+              "edited": false,
+              "finish_reason": null
+            }
+          }
+        },
+        "root": "15575a8a-cf79-4b59-ace7-7135be603e57"
+      },
+      "cursor": "15575a8a-cf79-4b59-ace7-7135be603e57",
+      "endings": {},
+      "tab": "plan"
+    }
+  },
+  "root_scene": "3d1a21ef-9ae7-4498-9812-5ca289572a32",
+  "current_scene": "a197b7d0-b2dc-446d-a843-bd2190ee5f06",
+  "settings_override": {
+    "connection": "local",
+    "model": "alpha-7b",
+    "context_size": 32768,
+    "max_output": 512
+  }
+}

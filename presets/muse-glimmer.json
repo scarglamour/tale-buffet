@@ -1,0 +1,42 @@
+{
+  "id": "muse-glimmer",
+  "match": [
+    "(?i)muse-?glimmer",
+    "(?i)Gleam-30B"
+  ],
+  "status": "model_card",
+  "notes": "Muse Glimmer 30B (Meta) and finetunes (Gleam-30B: ConicCat's DPO finetune for roleplay and writing). Card: temperature 1.0, top_p 0.95, top_k 64. Reasoning strength low / medium / high / xhigh (template argument reasoning_strength, default high; the card also describes setting it in the system prompt as 'Reasoning strength: <value>'). Whether thinking can be switched off is not on the card. On Featherless (raw stream, 2026-12-17) the output reads to=self<thinking>assistant to=user<reply>, with no special tokens left: those two markers are the thinking tags here. Chat mode only until the template tokens are known.",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64
+  },
+  "max_output": 4096,
+  "reasoning": {
+    "supported": true,
+    "can_disable": false,
+    "default_thinking": true,
+    "effort_param": "chat_template_kwargs.reasoning_strength",
+    "effort_values": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "default_effort": "high",
+    "think_open": "to=self",
+    "think_close": "assistant to=user",
+    "thinking_trigger_in_system": null,
+    "implicit_open": "auto",
+    "strip_prefixes": []
+  },
+  "text_mode": null,
+  "chat_mode": {
+    "extra_body": {},
+    "thinking_on": {},
+    "thinking_off": {},
+    "can_disable_thinking": false,
+    "prefill_thinking": null,
+    "prefill_no_thinking": null
+  }
+}

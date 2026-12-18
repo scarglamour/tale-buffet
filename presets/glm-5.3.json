@@ -1,0 +1,65 @@
+{
+  "id": "glm-5.3",
+  "match": [
+    "(?i)glm-?5\\.[23]"
+  ],
+  "notes": "GLM-5.3 and GLM-5.2 (zai-org). GLM-5.2 is assumed to share 5.3's template and effort levels (its card names only 'max'); verified for 5.3 only. generation_config: temperature 1.0, top_p 0.95 (tune only one of the two). reasoning_effort low / high / max is a chat-template variable (Max when not sent; default_effort high since 2026-11-26: at Max it can think through all of max output on long requests such as Propose updates, while high thinks a few hundred characters); in text mode it is the 'Reasoning Effort: …' system block rendered by text_mode.effort_header. Thinking cannot be turned off in chat mode (the checkbox is locked on there): the official template has no switch, and Featherless ignores enable_thinking as of 2026-11-21 (it disabled thinking on 2026-11-09). Text mode turns it off by prefilling an empty <think></think>; output quality in that mode is unverified. clear_thinking=true as the card recommends for chat (Featherless defaults to true, the official template to false). Text mode verified 2026-11-21 against the official template and Featherless debug/chat-format; Featherless /completions took raw prompts that day, but that endpoint is no longer officially supported, so re-check if Resume misbehaves.",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95
+  },
+  "max_output": 8192,
+  "max_output_no_thinking": 8192,
+  "reasoning": {
+    "supported": true,
+    "can_disable": true,
+    "effort_param": "chat_template_kwargs.reasoning_effort",
+    "effort_values": [
+      "low",
+      "high",
+      "max"
+    ],
+    "think_open": "<think>",
+    "think_close": "</think>",
+    "thinking_trigger_in_system": null,
+    "implicit_open": "auto",
+    "strip_prefixes": [],
+    "default_thinking": true,
+    "default_effort": "high"
+  },
+  "text_mode": {
+    "bos": "[gMASK]<sop>",
+    "effort_header": "<|system|>Reasoning Effort: {effort}",
+    "effort_labels": {
+      "low": "Low",
+      "high": "High",
+      "max": "Max"
+    },
+    "effort_default": "max",
+    "system_open": "<|system|>",
+    "system_close": "",
+    "user_open": "<|user|>",
+    "user_close": "",
+    "assistant_open": "<|assistant|><think></think>",
+    "assistant_close": "",
+    "generation_prefix_thinking": "<|assistant|><think>",
+    "generation_prefix_no_thinking": "<|assistant|><think></think>",
+    "stop": [
+      "<|user|>",
+      "<|observation|>",
+      "<|endoftext|>"
+    ]
+  },
+  "chat_mode": {
+    "extra_body": {
+      "chat_template_kwargs": {
+        "clear_thinking": true
+      }
+    },
+    "thinking_on": {},
+    "thinking_off": {},
+    "can_disable_thinking": false,
+    "prefill_thinking": null,
+    "prefill_no_thinking": null
+  }
+}

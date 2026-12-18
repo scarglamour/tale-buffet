@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "connections": [
+    {
+      "id": "local",
+      "name": "Local",
+      "base_url": "http://localhost:5001/v1",
+      "api_key_env": null,
+      "mode": "chat",
+      "supports_prefill": "unknown",
+      "thinking_style": "template_kwargs",
+      "text_mode_allowed": true
+    },
+    {
+      "id": "remote",
+      "name": "Remote",
+      "base_url": "https://example.invalid/v1",
+      "api_key_env": "REMOTE_API_KEY",
+      "mode": "chat",
+      "supports_prefill": "unknown",
+      "thinking_style": "openrouter",
+      "text_mode_allowed": false
+    }
+  ]
+}

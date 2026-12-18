@@ -1,0 +1,93 @@
+{
+  "version": 2,
+  "kind": "chat",
+  "title": "Why does Ilo want to cross?",
+  "system_prompt": "You are a helpful creative-writing assistant. Answer questions, brainstorm, and draft story material on request. Be concrete and specific. When reference material from a story is provided, it is established fact: stay consistent with it. When asked to invent or suggest something (a backstory, a secret, a name, a scene), invent freely within those facts. Only when asked what the story itself establishes, say plainly if something is not established there.",
+  "attached": {
+    "kind": "tale",
+    "name": "Compat tale",
+    "scene": null
+  },
+  "reference": {
+    "instructions": false,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": true,
+    "outline": true,
+    "authors_note": false,
+    "transcript_scope": "scene",
+    "planning": false
+  },
+  "tree": {
+    "nodes": {
+      "83ed19cc-a50a-43ec-b86d-07edadedb161": {
+        "id": "83ed19cc-a50a-43ec-b86d-07edadedb161",
+        "parent": null,
+        "children": [
+          "e252dc87-572f-426e-8475-ac056f17c7ea"
+        ],
+        "role": "root",
+        "content": "",
+        "reasoning": null,
+        "active_child": "e252dc87-572f-426e-8475-ac056f17c7ea",
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": null,
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+        }
+      },
+      "e252dc87-572f-426e-8475-ac056f17c7ea": {
+        "id": "e252dc87-572f-426e-8475-ac056f17c7ea",
+        "parent": "83ed19cc-a50a-43ec-b86d-07edadedb161",
+        "children": [
+          "31d2ce08-3732-4220-be3b-a6437b046e41"
+        ],
+        "role": "user",
+        "content": "Why does Ilo want to cross?",
+        "reasoning": null,
+        "active_child": "31d2ce08-3732-4220-be3b-a6437b046e41",
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": "input",
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+        }
+      },
+      "31d2ce08-3732-4220-be3b-a6437b046e41": {
+        "id": "31d2ce08-3732-4220-be3b-a6437b046e41",
+        "parent": "e252dc87-572f-426e-8475-ac056f17c7ea",
+        "children": [],
+        "role": "assistant",
+        "content": "Ilo wants to cross because he owes someone.",
+        "reasoning": null,
+        "active_child": null,
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": "alpha-7b",
+          "preset": null,
+          "origin": "generation",
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": "stop"
+        }
+      }
+    },
+    "root": "83ed19cc-a50a-43ec-b86d-07edadedb161"
+  },
+  "cursor": "31d2ce08-3732-4220-be3b-a6437b046e41",
+  "settings_override": {
+    "connection": "local",
+    "model": "alpha-7b",
+    "context_size": 32768,
+    "max_output": 512
+  }
+}

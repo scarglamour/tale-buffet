@@ -1,0 +1,61 @@
+{
+  "id": "artemis-v1.2",
+  "match": [
+    "(?i)Artemis-31B-v1.2"
+  ],
+  "status": "model_card",
+  "notes": "Artemis-31B-v1.2. Samplers: temperature 1.1, min_p 0.045, repetition penalty 1.02. Template and thinking: the gemma-4 family preset (see its notes), copied by tools/make_presets.py.",
+  "sampling": {
+    "temperature": 1.1,
+    "top_p": 1,
+    "top_k": 0,
+    "min_p": 0.045,
+    "repetition_penalty": 1.02
+  },
+  "max_output": 4096,
+  "reasoning": {
+    "supported": true,
+    "can_disable": true,
+    "default_thinking": false,
+    "effort_param": null,
+    "effort_values": [],
+    "think_open": "<|channel>thought",
+    "think_close": "<channel|>",
+    "thinking_trigger_in_system": "<|think|>\n",
+    "implicit_open": "auto",
+    "strip_prefixes": [
+      "thought\n"
+    ]
+  },
+  "text_mode": {
+    "bos": "<bos>",
+    "system_open": "<|turn>system\n",
+    "system_close": "<turn|>\n",
+    "user_open": "<|turn>user\n",
+    "user_close": "<turn|>\n",
+    "assistant_open": "<|turn>model\n",
+    "assistant_close": "<turn|>\n",
+    "generation_prefix_thinking": "<|turn>model\n",
+    "generation_prefix_no_thinking": "<|turn>model\n<|channel>thought\n<channel|>",
+    "stop": [
+      "<turn|>",
+      "<|turn>user"
+    ]
+  },
+  "chat_mode": {
+    "extra_body": {},
+    "thinking_on": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      }
+    },
+    "thinking_off": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "prefill_thinking": null,
+    "prefill_no_thinking": null,
+    "system_think_trigger": false
+  }
+}

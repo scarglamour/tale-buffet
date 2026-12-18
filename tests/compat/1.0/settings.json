@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "values": {
+    "new_tale_an_depth": 3,
+    "continuity_turns": 6,
+    "request.end_scene.thinking": "off",
+    "label_world_info": "World notes",
+    "log_keep_days": 14
+  }
+}

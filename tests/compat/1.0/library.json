@@ -1,0 +1,3696 @@
+{
+ "format": "tale-buffet-library",
+ "version": 3,
+ "exported": "2026-12-05T02:43:04+00:00",
+ "tales": {
+  "Compat tale": {
+   "version": 2,
+   "kind": "tale",
+   "title": "Compat tale",
+   "context": {
+    "instructions": "Write in past tense. Keep replies under 150 words.",
+    "plot_essentials": "Mara owes the ferry guild a debt.",
+    "summary": "Mara came back to the river town after five years away.",
+    "authors_note": {
+     "text": "[Tone: quiet, tense.]",
+     "depth": 2,
+     "enabled": true
+    },
+    "world_info": [
+     {
+      "id": "939ed138-1f00-498b-9e43-b79154a775e2",
+      "title": "Mara Quill",
+      "keys": [
+       "Mara"
+      ],
+      "content": "Mara Quill, 29, a ferry keeper. Careful, dry humour.",
+      "always_on": false,
+      "enabled": true,
+      "notes": "",
+      "updated_at": "2026-12-05T02:43:03.894Z"
+     },
+     {
+      "id": "a5fdfada-2311-4301-b1d1-0430537dbe78",
+      "title": "The river rule",
+      "keys": [],
+      "content": "No one crosses the river after dark.",
+      "always_on": true,
+      "enabled": true,
+      "notes": "",
+      "updated_at": "2026-12-05T02:43:03.894Z"
+     },
+     {
+      "id": "425f9762-cc42-40d3-a3c0-d9cb6b5f22ea",
+      "title": "Old map",
+      "keys": [
+       "map"
+      ],
+      "content": "A map of the river before the flood.",
+      "always_on": false,
+      "enabled": false,
+      "notes": "kept for later",
+      "updated_at": "2026-12-05T02:43:03.894Z"
+     }
+    ],
+    "notes": "Tale notes for the user only.",
+    "pov": {
+     "mode": "third",
+     "protagonist": {
+      "name": "Mara Quill",
+      "card_id": "939ed138-1f00-498b-9e43-b79154a775e2"
+     }
+    }
+   },
+   "tree": {
+    "nodes": {
+     "38db1108-80be-436b-8f90-6a6bc2fa3a71": {
+      "id": "38db1108-80be-436b-8f90-6a6bc2fa3a71",
+      "parent": null,
+      "children": [
+       "d7893b63-496b-49e6-a73b-1b30eff7168b"
+      ],
+      "role": "root",
+      "content": "",
+      "reasoning": null,
+      "active_child": "d7893b63-496b-49e6-a73b-1b30eff7168b",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": null,
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      }
+     },
+     "d7893b63-496b-49e6-a73b-1b30eff7168b": {
+      "id": "d7893b63-496b-49e6-a73b-1b30eff7168b",
+      "parent": "38db1108-80be-436b-8f90-6a6bc2fa3a71",
+      "children": [
+       "e0b240a7-a0be-4e6c-9c7e-ed8aba8217d7",
+       "770f5fbc-ac3b-47c3-b480-e82813d3652d"
+      ],
+      "role": "user",
+      "content": "Mara walked down to the dock.",
+      "reasoning": null,
+      "active_child": "770f5fbc-ac3b-47c3-b480-e82813d3652d",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script": {
+       "states": {
+        "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0": {
+         "memory": {},
+         "inputs": 1
+        }
+       },
+       "cards": {}
+      }
+     },
+     "e0b240a7-a0be-4e6c-9c7e-ed8aba8217d7": {
+      "id": "e0b240a7-a0be-4e6c-9c7e-ed8aba8217d7",
+      "parent": "d7893b63-496b-49e6-a73b-1b30eff7168b",
+      "children": [],
+      "role": "assistant",
+      "content": "The ferry bell rang once.",
+      "reasoning": "Open quietly.",
+      "active_child": null,
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 1
+        }
+       ]
+      }
+     },
+     "770f5fbc-ac3b-47c3-b480-e82813d3652d": {
+      "id": "770f5fbc-ac3b-47c3-b480-e82813d3652d",
+      "parent": "d7893b63-496b-49e6-a73b-1b30eff7168b",
+      "children": [
+       "2f6b1647-8bf6-4216-97f5-6c6f7679de7e"
+      ],
+      "role": "assistant",
+      "content": "A stranger waited by the rope.",
+      "reasoning": null,
+      "active_child": "2f6b1647-8bf6-4216-97f5-6c6f7679de7e",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "retry",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 1
+        }
+       ]
+      }
+     },
+     "2f6b1647-8bf6-4216-97f5-6c6f7679de7e": {
+      "id": "2f6b1647-8bf6-4216-97f5-6c6f7679de7e",
+      "parent": "770f5fbc-ac3b-47c3-b480-e82813d3652d",
+      "children": [
+       "cd6a63e5-c186-4676-a5d4-b843c3297fb0"
+      ],
+      "role": "user",
+      "content": "She looked across the river.",
+      "reasoning": null,
+      "active_child": "cd6a63e5-c186-4676-a5d4-b843c3297fb0",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 2
+        }
+       ]
+      }
+     },
+     "cd6a63e5-c186-4676-a5d4-b843c3297fb0": {
+      "id": "cd6a63e5-c186-4676-a5d4-b843c3297fb0",
+      "parent": "2f6b1647-8bf6-4216-97f5-6c6f7679de7e",
+      "children": [
+       "56415203-4f71-40e7-9ca5-c6370d4707be",
+       "57c81114-3c21-4bcb-baca-98702bbe640b"
+      ],
+      "role": "assistant",
+      "content": "Fog rolled over the water.",
+      "reasoning": null,
+      "active_child": "56415203-4f71-40e7-9ca5-c6370d4707be",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop",
+       "direction": "Describe the weather.",
+       "summary": {
+        "text": "Mara reached the dock; a stranger waited in the fog.",
+        "first": "d7893b63-496b-49e6-a73b-1b30eff7168b",
+        "wi_edits": [
+         {
+          "kind": "new",
+          "title": "Ilo",
+          "keys": [
+           "Ilo"
+          ],
+          "content": "Ilo, a stranger who wants to cross.",
+          "card_id": "aef6e98b-8e74-4a89-ba7e-f414531954fe",
+          "before": null,
+          "updated_at": "2026-12-05T02:43:03.924Z"
+         },
+         {
+          "kind": "changed",
+          "title": "The river rule",
+          "keys": [],
+          "content": "No one crosses the river after dark, except for a price.",
+          "card_id": "a5fdfada-2311-4301-b1d1-0430537dbe78",
+          "before": {
+           "title": "The river rule",
+           "keys": [],
+           "content": "No one crosses the river after dark.",
+           "enabled": true
+          },
+          "updated_at": "2026-12-05T02:43:03.924Z"
+         }
+        ],
+        "created": "2026-12-05T02:43:03+00:00",
+        "layer": true,
+        "plot_essentials": {
+         "before": "Mara owes the ferry guild a debt.",
+         "after": "Mara owes the ferry guild a debt. A stranger wants to cross."
+        }
+       }
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 2
+        }
+       ]
+      }
+     },
+     "56415203-4f71-40e7-9ca5-c6370d4707be": {
+      "id": "56415203-4f71-40e7-9ca5-c6370d4707be",
+      "parent": "cd6a63e5-c186-4676-a5d4-b843c3297fb0",
+      "children": [
+       "6013e0d3-1b35-4628-8627-663fd0808d04"
+      ],
+      "role": "user",
+      "content": "Mara asked who was there.",
+      "reasoning": null,
+      "active_child": "6013e0d3-1b35-4628-8627-663fd0808d04",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 3
+        }
+       ]
+      }
+     },
+     "6013e0d3-1b35-4628-8627-663fd0808d04": {
+      "id": "6013e0d3-1b35-4628-8627-663fd0808d04",
+      "parent": "56415203-4f71-40e7-9ca5-c6370d4707be",
+      "children": [
+       "c28d9d50-d17c-4460-957e-8be2743ce242",
+       "c21f9950-3337-42bc-bc8e-f2327ebc2cb2"
+      ],
+      "role": "assistant",
+      "content": "The stranger asked for a crossing.",
+      "reasoning": null,
+      "active_child": "c28d9d50-d17c-4460-957e-8be2743ce242",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 3
+        },
+        {
+         "path": [
+          "cards",
+          "s-mx9t5enh-1-m12h62"
+         ],
+         "value": {
+          "id": "s-mx9t5enh-1-m12h62",
+          "title": "Lantern",
+          "keys": [
+           "lantern"
+          ],
+          "content": "A brass lantern that never goes out.",
+          "always_on": false,
+          "enabled": true,
+          "notes": "",
+          "type": "item",
+          "updated_at": "2026-12-05T02:43:03.917Z"
+         }
+        }
+       ]
+      }
+     },
+     "c28d9d50-d17c-4460-957e-8be2743ce242": {
+      "id": "c28d9d50-d17c-4460-957e-8be2743ce242",
+      "parent": "6013e0d3-1b35-4628-8627-663fd0808d04",
+      "children": [
+       "9a9a9bec-4c02-4361-a0a8-1139fc4bb09f"
+      ],
+      "role": "user",
+      "content": "She waited.",
+      "reasoning": null,
+      "active_child": "9a9a9bec-4c02-4361-a0a8-1139fc4bb09f",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 4
+        }
+       ]
+      }
+     },
+     "9a9a9bec-4c02-4361-a0a8-1139fc4bb09f": {
+      "id": "9a9a9bec-4c02-4361-a0a8-1139fc4bb09f",
+      "parent": "c28d9d50-d17c-4460-957e-8be2743ce242",
+      "children": [
+       "6183d74a-7439-47c1-b712-8aadcbdd6167"
+      ],
+      "role": "assistant",
+      "content": "He said his name was Ilo.",
+      "reasoning": null,
+      "active_child": "6183d74a-7439-47c1-b712-8aadcbdd6167",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 4
+        }
+       ]
+      }
+     },
+     "57c81114-3c21-4bcb-baca-98702bbe640b": {
+      "id": "57c81114-3c21-4bcb-baca-98702bbe640b",
+      "parent": "cd6a63e5-c186-4676-a5d4-b843c3297fb0",
+      "children": [],
+      "role": "user",
+      "content": "Mara called out into the fog.",
+      "reasoning": null,
+      "active_child": null,
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      }
+     },
+     "c21f9950-3337-42bc-bc8e-f2327ebc2cb2": {
+      "id": "c21f9950-3337-42bc-bc8e-f2327ebc2cb2",
+      "parent": "6013e0d3-1b35-4628-8627-663fd0808d04",
+      "children": [
+       "35122ee8-09d9-487f-a396-880606704c88"
+      ],
+      "role": "user",
+      "content": "Mara untied the rope.",
+      "reasoning": null,
+      "active_child": "35122ee8-09d9-487f-a396-880606704c88",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 4
+        }
+       ]
+      }
+     },
+     "35122ee8-09d9-487f-a396-880606704c88": {
+      "id": "35122ee8-09d9-487f-a396-880606704c88",
+      "parent": "c21f9950-3337-42bc-bc8e-f2327ebc2cb2",
+      "children": [],
+      "role": "assistant",
+      "content": "They pushed off into the dark.",
+      "reasoning": null,
+      "active_child": null,
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 4
+        }
+       ]
+      }
+     },
+     "6183d74a-7439-47c1-b712-8aadcbdd6167": {
+      "id": "6183d74a-7439-47c1-b712-8aadcbdd6167",
+      "parent": "9a9a9bec-4c02-4361-a0a8-1139fc4bb09f",
+      "children": [
+       "779a35bf-a1be-4571-8bc7-196c8d6805c9"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (1).",
+      "reasoning": null,
+      "active_child": "779a35bf-a1be-4571-8bc7-196c8d6805c9",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 5
+        }
+       ]
+      }
+     },
+     "779a35bf-a1be-4571-8bc7-196c8d6805c9": {
+      "id": "779a35bf-a1be-4571-8bc7-196c8d6805c9",
+      "parent": "6183d74a-7439-47c1-b712-8aadcbdd6167",
+      "children": [
+       "73d9d0ff-f70e-4dd1-a772-eafa6a24f7a2"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (1).",
+      "reasoning": null,
+      "active_child": "73d9d0ff-f70e-4dd1-a772-eafa6a24f7a2",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 5
+        }
+       ]
+      }
+     },
+     "73d9d0ff-f70e-4dd1-a772-eafa6a24f7a2": {
+      "id": "73d9d0ff-f70e-4dd1-a772-eafa6a24f7a2",
+      "parent": "779a35bf-a1be-4571-8bc7-196c8d6805c9",
+      "children": [
+       "0882074f-6830-41f3-9658-318b1f8c2d72"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (2).",
+      "reasoning": null,
+      "active_child": "0882074f-6830-41f3-9658-318b1f8c2d72",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 6
+        }
+       ]
+      }
+     },
+     "0882074f-6830-41f3-9658-318b1f8c2d72": {
+      "id": "0882074f-6830-41f3-9658-318b1f8c2d72",
+      "parent": "73d9d0ff-f70e-4dd1-a772-eafa6a24f7a2",
+      "children": [
+       "2d284586-ea2e-43d5-bd59-8ccbf06fb0e2"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (2).",
+      "reasoning": null,
+      "active_child": "2d284586-ea2e-43d5-bd59-8ccbf06fb0e2",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 6
+        }
+       ]
+      }
+     },
+     "2d284586-ea2e-43d5-bd59-8ccbf06fb0e2": {
+      "id": "2d284586-ea2e-43d5-bd59-8ccbf06fb0e2",
+      "parent": "0882074f-6830-41f3-9658-318b1f8c2d72",
+      "children": [
+       "6d07b974-6431-455d-b689-5ff7e8538e51"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (3).",
+      "reasoning": null,
+      "active_child": "6d07b974-6431-455d-b689-5ff7e8538e51",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 7
+        }
+       ]
+      }
+     },
+     "6d07b974-6431-455d-b689-5ff7e8538e51": {
+      "id": "6d07b974-6431-455d-b689-5ff7e8538e51",
+      "parent": "2d284586-ea2e-43d5-bd59-8ccbf06fb0e2",
+      "children": [
+       "1a105adb-1f05-4a58-9e92-a18e7d7adfe8"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (3).",
+      "reasoning": null,
+      "active_child": "1a105adb-1f05-4a58-9e92-a18e7d7adfe8",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 7
+        }
+       ]
+      }
+     },
+     "1a105adb-1f05-4a58-9e92-a18e7d7adfe8": {
+      "id": "1a105adb-1f05-4a58-9e92-a18e7d7adfe8",
+      "parent": "6d07b974-6431-455d-b689-5ff7e8538e51",
+      "children": [
+       "13efc616-88e6-4c77-b185-c38544f3c4e6"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (4).",
+      "reasoning": null,
+      "active_child": "13efc616-88e6-4c77-b185-c38544f3c4e6",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 8
+        }
+       ]
+      }
+     },
+     "13efc616-88e6-4c77-b185-c38544f3c4e6": {
+      "id": "13efc616-88e6-4c77-b185-c38544f3c4e6",
+      "parent": "1a105adb-1f05-4a58-9e92-a18e7d7adfe8",
+      "children": [
+       "59f614b1-0ace-4dde-9f60-f1e3745ef6b5"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (4).",
+      "reasoning": null,
+      "active_child": "59f614b1-0ace-4dde-9f60-f1e3745ef6b5",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 8
+        }
+       ]
+      }
+     },
+     "59f614b1-0ace-4dde-9f60-f1e3745ef6b5": {
+      "id": "59f614b1-0ace-4dde-9f60-f1e3745ef6b5",
+      "parent": "13efc616-88e6-4c77-b185-c38544f3c4e6",
+      "children": [
+       "01a44af8-ed8c-45be-9cee-8bd00d767bb6"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (5).",
+      "reasoning": null,
+      "active_child": "01a44af8-ed8c-45be-9cee-8bd00d767bb6",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 9
+        }
+       ]
+      }
+     },
+     "01a44af8-ed8c-45be-9cee-8bd00d767bb6": {
+      "id": "01a44af8-ed8c-45be-9cee-8bd00d767bb6",
+      "parent": "59f614b1-0ace-4dde-9f60-f1e3745ef6b5",
+      "children": [
+       "ebcc40ca-61f6-48c7-98da-0ac52b21d401"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (5).",
+      "reasoning": null,
+      "active_child": "ebcc40ca-61f6-48c7-98da-0ac52b21d401",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 9
+        }
+       ]
+      }
+     },
+     "ebcc40ca-61f6-48c7-98da-0ac52b21d401": {
+      "id": "ebcc40ca-61f6-48c7-98da-0ac52b21d401",
+      "parent": "01a44af8-ed8c-45be-9cee-8bd00d767bb6",
+      "children": [
+       "6c9777d9-8fec-4ef2-bb06-78c90fe7c39e"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (6).",
+      "reasoning": null,
+      "active_child": "6c9777d9-8fec-4ef2-bb06-78c90fe7c39e",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 10
+        }
+       ]
+      }
+     },
+     "6c9777d9-8fec-4ef2-bb06-78c90fe7c39e": {
+      "id": "6c9777d9-8fec-4ef2-bb06-78c90fe7c39e",
+      "parent": "ebcc40ca-61f6-48c7-98da-0ac52b21d401",
+      "children": [
+       "4af0e4fe-79b8-48c4-a43a-1d6e7c402602"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (6).",
+      "reasoning": null,
+      "active_child": "4af0e4fe-79b8-48c4-a43a-1d6e7c402602",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 10
+        }
+       ]
+      }
+     },
+     "4af0e4fe-79b8-48c4-a43a-1d6e7c402602": {
+      "id": "4af0e4fe-79b8-48c4-a43a-1d6e7c402602",
+      "parent": "6c9777d9-8fec-4ef2-bb06-78c90fe7c39e",
+      "children": [
+       "1e4d34d9-4e9f-4615-a732-5a971525e65d"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (7).",
+      "reasoning": null,
+      "active_child": "1e4d34d9-4e9f-4615-a732-5a971525e65d",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 11
+        }
+       ]
+      }
+     },
+     "1e4d34d9-4e9f-4615-a732-5a971525e65d": {
+      "id": "1e4d34d9-4e9f-4615-a732-5a971525e65d",
+      "parent": "4af0e4fe-79b8-48c4-a43a-1d6e7c402602",
+      "children": [
+       "5cf2430b-0acc-4175-b331-e18a7571d8a4"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (7).",
+      "reasoning": null,
+      "active_child": "5cf2430b-0acc-4175-b331-e18a7571d8a4",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 11
+        }
+       ]
+      }
+     },
+     "5cf2430b-0acc-4175-b331-e18a7571d8a4": {
+      "id": "5cf2430b-0acc-4175-b331-e18a7571d8a4",
+      "parent": "1e4d34d9-4e9f-4615-a732-5a971525e65d",
+      "children": [
+       "28a85dcd-500f-4222-a54f-936339c3fc66"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (8).",
+      "reasoning": null,
+      "active_child": "28a85dcd-500f-4222-a54f-936339c3fc66",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 12
+        }
+       ]
+      }
+     },
+     "28a85dcd-500f-4222-a54f-936339c3fc66": {
+      "id": "28a85dcd-500f-4222-a54f-936339c3fc66",
+      "parent": "5cf2430b-0acc-4175-b331-e18a7571d8a4",
+      "children": [
+       "3d7fa012-cc7a-48aa-b8aa-349ecca01af2"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (8).",
+      "reasoning": null,
+      "active_child": "3d7fa012-cc7a-48aa-b8aa-349ecca01af2",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 12
+        }
+       ]
+      }
+     },
+     "3d7fa012-cc7a-48aa-b8aa-349ecca01af2": {
+      "id": "3d7fa012-cc7a-48aa-b8aa-349ecca01af2",
+      "parent": "28a85dcd-500f-4222-a54f-936339c3fc66",
+      "children": [
+       "04be54d3-06d3-4e9c-90be-87646e6ebd8b"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (9).",
+      "reasoning": null,
+      "active_child": "04be54d3-06d3-4e9c-90be-87646e6ebd8b",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 13
+        }
+       ]
+      }
+     },
+     "04be54d3-06d3-4e9c-90be-87646e6ebd8b": {
+      "id": "04be54d3-06d3-4e9c-90be-87646e6ebd8b",
+      "parent": "3d7fa012-cc7a-48aa-b8aa-349ecca01af2",
+      "children": [
+       "05fd3a3e-d268-4c1a-bc74-2a7bd6ae6cf8"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (9).",
+      "reasoning": null,
+      "active_child": "05fd3a3e-d268-4c1a-bc74-2a7bd6ae6cf8",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 13
+        }
+       ]
+      }
+     },
+     "05fd3a3e-d268-4c1a-bc74-2a7bd6ae6cf8": {
+      "id": "05fd3a3e-d268-4c1a-bc74-2a7bd6ae6cf8",
+      "parent": "04be54d3-06d3-4e9c-90be-87646e6ebd8b",
+      "children": [
+       "7eb43227-2762-4280-a1a0-cdd97567dcaa"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (10).",
+      "reasoning": null,
+      "active_child": "7eb43227-2762-4280-a1a0-cdd97567dcaa",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 14
+        }
+       ]
+      }
+     },
+     "7eb43227-2762-4280-a1a0-cdd97567dcaa": {
+      "id": "7eb43227-2762-4280-a1a0-cdd97567dcaa",
+      "parent": "05fd3a3e-d268-4c1a-bc74-2a7bd6ae6cf8",
+      "children": [
+       "32d6e068-de8b-4f41-ac5a-b51d08459956"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (10).",
+      "reasoning": null,
+      "active_child": "32d6e068-de8b-4f41-ac5a-b51d08459956",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 14
+        }
+       ]
+      }
+     },
+     "32d6e068-de8b-4f41-ac5a-b51d08459956": {
+      "id": "32d6e068-de8b-4f41-ac5a-b51d08459956",
+      "parent": "7eb43227-2762-4280-a1a0-cdd97567dcaa",
+      "children": [
+       "d1ac9d61-0b7b-453e-8ce3-662711ad12b0"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (11).",
+      "reasoning": null,
+      "active_child": "d1ac9d61-0b7b-453e-8ce3-662711ad12b0",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 15
+        }
+       ]
+      }
+     },
+     "d1ac9d61-0b7b-453e-8ce3-662711ad12b0": {
+      "id": "d1ac9d61-0b7b-453e-8ce3-662711ad12b0",
+      "parent": "32d6e068-de8b-4f41-ac5a-b51d08459956",
+      "children": [
+       "8b137980-70b8-4f6f-b087-6b915514447e"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (11).",
+      "reasoning": null,
+      "active_child": "8b137980-70b8-4f6f-b087-6b915514447e",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 15
+        }
+       ]
+      }
+     },
+     "8b137980-70b8-4f6f-b087-6b915514447e": {
+      "id": "8b137980-70b8-4f6f-b087-6b915514447e",
+      "parent": "d1ac9d61-0b7b-453e-8ce3-662711ad12b0",
+      "children": [
+       "76da37d0-ae75-43bf-8f30-29ec6819dbd4"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (12).",
+      "reasoning": null,
+      "active_child": "76da37d0-ae75-43bf-8f30-29ec6819dbd4",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 16
+        }
+       ]
+      }
+     },
+     "76da37d0-ae75-43bf-8f30-29ec6819dbd4": {
+      "id": "76da37d0-ae75-43bf-8f30-29ec6819dbd4",
+      "parent": "8b137980-70b8-4f6f-b087-6b915514447e",
+      "children": [
+       "7534f68e-2b26-436f-9053-bb970d51af16"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (12).",
+      "reasoning": null,
+      "active_child": "7534f68e-2b26-436f-9053-bb970d51af16",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 16
+        }
+       ]
+      }
+     },
+     "7534f68e-2b26-436f-9053-bb970d51af16": {
+      "id": "7534f68e-2b26-436f-9053-bb970d51af16",
+      "parent": "76da37d0-ae75-43bf-8f30-29ec6819dbd4",
+      "children": [
+       "8cba6799-2d41-4850-b5a8-ea73d3184e78"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (13).",
+      "reasoning": null,
+      "active_child": "8cba6799-2d41-4850-b5a8-ea73d3184e78",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 17
+        }
+       ]
+      }
+     },
+     "8cba6799-2d41-4850-b5a8-ea73d3184e78": {
+      "id": "8cba6799-2d41-4850-b5a8-ea73d3184e78",
+      "parent": "7534f68e-2b26-436f-9053-bb970d51af16",
+      "children": [
+       "3be06c62-34e0-4c3f-8df8-8d5cf3d9bcb6"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (13).",
+      "reasoning": null,
+      "active_child": "3be06c62-34e0-4c3f-8df8-8d5cf3d9bcb6",
+      "meta": {
+       "created": "2026-12-05T02:43:03+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 17
+        }
+       ]
+      }
+     },
+     "3be06c62-34e0-4c3f-8df8-8d5cf3d9bcb6": {
+      "id": "3be06c62-34e0-4c3f-8df8-8d5cf3d9bcb6",
+      "parent": "8cba6799-2d41-4850-b5a8-ea73d3184e78",
+      "children": [
+       "3d961777-de62-48a0-92ce-baadfc7a40fb"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (14).",
+      "reasoning": null,
+      "active_child": "3d961777-de62-48a0-92ce-baadfc7a40fb",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 18
+        }
+       ]
+      }
+     },
+     "3d961777-de62-48a0-92ce-baadfc7a40fb": {
+      "id": "3d961777-de62-48a0-92ce-baadfc7a40fb",
+      "parent": "3be06c62-34e0-4c3f-8df8-8d5cf3d9bcb6",
+      "children": [
+       "c88e11c7-e60c-4e4d-afae-7b67d61dc460"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (14).",
+      "reasoning": null,
+      "active_child": "c88e11c7-e60c-4e4d-afae-7b67d61dc460",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 18
+        }
+       ]
+      }
+     },
+     "c88e11c7-e60c-4e4d-afae-7b67d61dc460": {
+      "id": "c88e11c7-e60c-4e4d-afae-7b67d61dc460",
+      "parent": "3d961777-de62-48a0-92ce-baadfc7a40fb",
+      "children": [
+       "2a45f393-69ec-4706-9c8d-53391a6e9ab7"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (15).",
+      "reasoning": null,
+      "active_child": "2a45f393-69ec-4706-9c8d-53391a6e9ab7",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 19
+        }
+       ]
+      }
+     },
+     "2a45f393-69ec-4706-9c8d-53391a6e9ab7": {
+      "id": "2a45f393-69ec-4706-9c8d-53391a6e9ab7",
+      "parent": "c88e11c7-e60c-4e4d-afae-7b67d61dc460",
+      "children": [
+       "fbc95e84-6c1d-48c1-97d1-0125ff2a6e7f"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (15).",
+      "reasoning": null,
+      "active_child": "fbc95e84-6c1d-48c1-97d1-0125ff2a6e7f",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 19
+        }
+       ]
+      }
+     },
+     "fbc95e84-6c1d-48c1-97d1-0125ff2a6e7f": {
+      "id": "fbc95e84-6c1d-48c1-97d1-0125ff2a6e7f",
+      "parent": "2a45f393-69ec-4706-9c8d-53391a6e9ab7",
+      "children": [
+       "aecabf50-9a0f-4084-a4b8-643694a42e57"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (16).",
+      "reasoning": null,
+      "active_child": "aecabf50-9a0f-4084-a4b8-643694a42e57",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 20
+        }
+       ]
+      }
+     },
+     "aecabf50-9a0f-4084-a4b8-643694a42e57": {
+      "id": "aecabf50-9a0f-4084-a4b8-643694a42e57",
+      "parent": "fbc95e84-6c1d-48c1-97d1-0125ff2a6e7f",
+      "children": [
+       "25ef9933-4cbd-46c4-ae84-680fa0ca80f8"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (16).",
+      "reasoning": null,
+      "active_child": "25ef9933-4cbd-46c4-ae84-680fa0ca80f8",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 20
+        }
+       ]
+      }
+     },
+     "25ef9933-4cbd-46c4-ae84-680fa0ca80f8": {
+      "id": "25ef9933-4cbd-46c4-ae84-680fa0ca80f8",
+      "parent": "aecabf50-9a0f-4084-a4b8-643694a42e57",
+      "children": [
+       "ab5eca92-3624-4822-9a35-d52838e58242"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (17).",
+      "reasoning": null,
+      "active_child": "ab5eca92-3624-4822-9a35-d52838e58242",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 21
+        }
+       ]
+      }
+     },
+     "ab5eca92-3624-4822-9a35-d52838e58242": {
+      "id": "ab5eca92-3624-4822-9a35-d52838e58242",
+      "parent": "25ef9933-4cbd-46c4-ae84-680fa0ca80f8",
+      "children": [
+       "bbd9da32-4849-4186-bfa0-e27df7037f24"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (17).",
+      "reasoning": null,
+      "active_child": "bbd9da32-4849-4186-bfa0-e27df7037f24",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 21
+        }
+       ]
+      }
+     },
+     "bbd9da32-4849-4186-bfa0-e27df7037f24": {
+      "id": "bbd9da32-4849-4186-bfa0-e27df7037f24",
+      "parent": "ab5eca92-3624-4822-9a35-d52838e58242",
+      "children": [
+       "2e87f787-7c4b-4ff7-a928-9501d7005b2a"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (18).",
+      "reasoning": null,
+      "active_child": "2e87f787-7c4b-4ff7-a928-9501d7005b2a",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 22
+        }
+       ]
+      }
+     },
+     "2e87f787-7c4b-4ff7-a928-9501d7005b2a": {
+      "id": "2e87f787-7c4b-4ff7-a928-9501d7005b2a",
+      "parent": "bbd9da32-4849-4186-bfa0-e27df7037f24",
+      "children": [
+       "98e5b977-7217-4019-a3d1-8d48eb523afb"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (18).",
+      "reasoning": null,
+      "active_child": "98e5b977-7217-4019-a3d1-8d48eb523afb",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 22
+        }
+       ]
+      }
+     },
+     "98e5b977-7217-4019-a3d1-8d48eb523afb": {
+      "id": "98e5b977-7217-4019-a3d1-8d48eb523afb",
+      "parent": "2e87f787-7c4b-4ff7-a928-9501d7005b2a",
+      "children": [
+       "3fe1f237-7d2e-4277-a442-ccef9a41add4"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (19).",
+      "reasoning": null,
+      "active_child": "3fe1f237-7d2e-4277-a442-ccef9a41add4",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 23
+        }
+       ]
+      }
+     },
+     "3fe1f237-7d2e-4277-a442-ccef9a41add4": {
+      "id": "3fe1f237-7d2e-4277-a442-ccef9a41add4",
+      "parent": "98e5b977-7217-4019-a3d1-8d48eb523afb",
+      "children": [
+       "9da3abb5-e5c2-4259-915b-389b28d3cbd9"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (19).",
+      "reasoning": null,
+      "active_child": "9da3abb5-e5c2-4259-915b-389b28d3cbd9",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 23
+        }
+       ]
+      }
+     },
+     "9da3abb5-e5c2-4259-915b-389b28d3cbd9": {
+      "id": "9da3abb5-e5c2-4259-915b-389b28d3cbd9",
+      "parent": "3fe1f237-7d2e-4277-a442-ccef9a41add4",
+      "children": [
+       "3fbdc572-8b50-4203-b376-bc2b5d2ead72"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (20).",
+      "reasoning": null,
+      "active_child": "3fbdc572-8b50-4203-b376-bc2b5d2ead72",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 24
+        }
+       ]
+      }
+     },
+     "3fbdc572-8b50-4203-b376-bc2b5d2ead72": {
+      "id": "3fbdc572-8b50-4203-b376-bc2b5d2ead72",
+      "parent": "9da3abb5-e5c2-4259-915b-389b28d3cbd9",
+      "children": [
+       "f0d5b38a-1020-497d-b8a6-f7adfab22572"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (20).",
+      "reasoning": null,
+      "active_child": "f0d5b38a-1020-497d-b8a6-f7adfab22572",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 24
+        }
+       ]
+      }
+     },
+     "f0d5b38a-1020-497d-b8a6-f7adfab22572": {
+      "id": "f0d5b38a-1020-497d-b8a6-f7adfab22572",
+      "parent": "3fbdc572-8b50-4203-b376-bc2b5d2ead72",
+      "children": [
+       "998f9fc8-49b3-4923-b0c0-210f889e7e0d"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (21).",
+      "reasoning": null,
+      "active_child": "998f9fc8-49b3-4923-b0c0-210f889e7e0d",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 25
+        }
+       ]
+      }
+     },
+     "998f9fc8-49b3-4923-b0c0-210f889e7e0d": {
+      "id": "998f9fc8-49b3-4923-b0c0-210f889e7e0d",
+      "parent": "f0d5b38a-1020-497d-b8a6-f7adfab22572",
+      "children": [
+       "22a3b679-2d1b-4120-9de1-a98481187348"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (21).",
+      "reasoning": null,
+      "active_child": "22a3b679-2d1b-4120-9de1-a98481187348",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 25
+        }
+       ]
+      }
+     },
+     "22a3b679-2d1b-4120-9de1-a98481187348": {
+      "id": "22a3b679-2d1b-4120-9de1-a98481187348",
+      "parent": "998f9fc8-49b3-4923-b0c0-210f889e7e0d",
+      "children": [
+       "782119d5-3a17-4cc4-b56a-fbc91a3a34d7"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (22).",
+      "reasoning": null,
+      "active_child": "782119d5-3a17-4cc4-b56a-fbc91a3a34d7",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script": {
+       "states": {
+        "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0": {
+         "memory": {},
+         "inputs": 26,
+         "turns": 25
+        }
+       },
+       "cards": {
+        "s-mx9t5enh-1-m12h62": {
+         "id": "s-mx9t5enh-1-m12h62",
+         "title": "Lantern",
+         "keys": [
+          "lantern"
+         ],
+         "content": "A brass lantern that never goes out.",
+         "always_on": false,
+         "enabled": true,
+         "notes": "",
+         "type": "item",
+         "updated_at": "2026-12-05T02:43:03.917Z"
+        }
+       }
+      }
+     },
+     "782119d5-3a17-4cc4-b56a-fbc91a3a34d7": {
+      "id": "782119d5-3a17-4cc4-b56a-fbc91a3a34d7",
+      "parent": "22a3b679-2d1b-4120-9de1-a98481187348",
+      "children": [
+       "d893712d-71d6-4782-85fb-98f07fb15896"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (22).",
+      "reasoning": null,
+      "active_child": "d893712d-71d6-4782-85fb-98f07fb15896",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 26
+        }
+       ]
+      }
+     },
+     "d893712d-71d6-4782-85fb-98f07fb15896": {
+      "id": "d893712d-71d6-4782-85fb-98f07fb15896",
+      "parent": "782119d5-3a17-4cc4-b56a-fbc91a3a34d7",
+      "children": [
+       "eddcbe1d-ecec-4090-88d7-782444d0ae2a"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (23).",
+      "reasoning": null,
+      "active_child": "eddcbe1d-ecec-4090-88d7-782444d0ae2a",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 27
+        }
+       ]
+      }
+     },
+     "eddcbe1d-ecec-4090-88d7-782444d0ae2a": {
+      "id": "eddcbe1d-ecec-4090-88d7-782444d0ae2a",
+      "parent": "d893712d-71d6-4782-85fb-98f07fb15896",
+      "children": [
+       "f0009efa-608e-4294-b84e-699d8c67117b"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (23).",
+      "reasoning": null,
+      "active_child": "f0009efa-608e-4294-b84e-699d8c67117b",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 27
+        }
+       ]
+      }
+     },
+     "f0009efa-608e-4294-b84e-699d8c67117b": {
+      "id": "f0009efa-608e-4294-b84e-699d8c67117b",
+      "parent": "eddcbe1d-ecec-4090-88d7-782444d0ae2a",
+      "children": [
+       "dc684dcd-a760-4f7f-b7ec-8c482290549f"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (24).",
+      "reasoning": null,
+      "active_child": "dc684dcd-a760-4f7f-b7ec-8c482290549f",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 28
+        }
+       ]
+      }
+     },
+     "dc684dcd-a760-4f7f-b7ec-8c482290549f": {
+      "id": "dc684dcd-a760-4f7f-b7ec-8c482290549f",
+      "parent": "f0009efa-608e-4294-b84e-699d8c67117b",
+      "children": [
+       "0abeaefd-7439-4fa7-b55a-82b7cd926d1b"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (24).",
+      "reasoning": null,
+      "active_child": "0abeaefd-7439-4fa7-b55a-82b7cd926d1b",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 28
+        }
+       ]
+      }
+     },
+     "0abeaefd-7439-4fa7-b55a-82b7cd926d1b": {
+      "id": "0abeaefd-7439-4fa7-b55a-82b7cd926d1b",
+      "parent": "dc684dcd-a760-4f7f-b7ec-8c482290549f",
+      "children": [
+       "5f76aa4b-16e4-47b3-b4b6-ca59db8ff1ed"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (25).",
+      "reasoning": null,
+      "active_child": "5f76aa4b-16e4-47b3-b4b6-ca59db8ff1ed",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 29
+        }
+       ]
+      }
+     },
+     "5f76aa4b-16e4-47b3-b4b6-ca59db8ff1ed": {
+      "id": "5f76aa4b-16e4-47b3-b4b6-ca59db8ff1ed",
+      "parent": "0abeaefd-7439-4fa7-b55a-82b7cd926d1b",
+      "children": [
+       "95301f69-a39e-4c49-99ff-06ddf7aeb5af"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (25).",
+      "reasoning": null,
+      "active_child": "95301f69-a39e-4c49-99ff-06ddf7aeb5af",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 29
+        }
+       ]
+      }
+     },
+     "95301f69-a39e-4c49-99ff-06ddf7aeb5af": {
+      "id": "95301f69-a39e-4c49-99ff-06ddf7aeb5af",
+      "parent": "5f76aa4b-16e4-47b3-b4b6-ca59db8ff1ed",
+      "children": [
+       "5030f343-d532-4b28-9a93-2efdc667ea1a"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (26).",
+      "reasoning": null,
+      "active_child": "5030f343-d532-4b28-9a93-2efdc667ea1a",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 30
+        }
+       ]
+      }
+     },
+     "5030f343-d532-4b28-9a93-2efdc667ea1a": {
+      "id": "5030f343-d532-4b28-9a93-2efdc667ea1a",
+      "parent": "95301f69-a39e-4c49-99ff-06ddf7aeb5af",
+      "children": [
+       "d83536c6-92d2-437a-a60b-abaf744ea1c9"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (26).",
+      "reasoning": null,
+      "active_child": "d83536c6-92d2-437a-a60b-abaf744ea1c9",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 30
+        }
+       ]
+      }
+     },
+     "d83536c6-92d2-437a-a60b-abaf744ea1c9": {
+      "id": "d83536c6-92d2-437a-a60b-abaf744ea1c9",
+      "parent": "5030f343-d532-4b28-9a93-2efdc667ea1a",
+      "children": [
+       "b85e86b7-673f-4357-9715-676891fa47b4"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (27).",
+      "reasoning": null,
+      "active_child": "b85e86b7-673f-4357-9715-676891fa47b4",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 31
+        }
+       ]
+      }
+     },
+     "b85e86b7-673f-4357-9715-676891fa47b4": {
+      "id": "b85e86b7-673f-4357-9715-676891fa47b4",
+      "parent": "d83536c6-92d2-437a-a60b-abaf744ea1c9",
+      "children": [
+       "428334d7-f94b-42e0-8407-bef198d44006"
+      ],
+      "role": "assistant",
+      "content": "The river rolled on (27).",
+      "reasoning": null,
+      "active_child": "428334d7-f94b-42e0-8407-bef198d44006",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 31
+        }
+       ]
+      }
+     },
+     "428334d7-f94b-42e0-8407-bef198d44006": {
+      "id": "428334d7-f94b-42e0-8407-bef198d44006",
+      "parent": "b85e86b7-673f-4357-9715-676891fa47b4",
+      "children": [
+       "48952c2e-ee0c-4a10-9579-d9da6ce05d23"
+      ],
+      "role": "user",
+      "content": "Mara watched the water (28).",
+      "reasoning": null,
+      "active_child": "48952c2e-ee0c-4a10-9579-d9da6ce05d23",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "inputs"
+         ],
+         "value": 32
+        }
+       ]
+      }
+     },
+     "48952c2e-ee0c-4a10-9579-d9da6ce05d23": {
+      "id": "48952c2e-ee0c-4a10-9579-d9da6ce05d23",
+      "parent": "428334d7-f94b-42e0-8407-bef198d44006",
+      "children": [],
+      "role": "assistant",
+      "content": "The river rolled on (28).",
+      "reasoning": null,
+      "active_child": null,
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      },
+      "script_delta": {
+       "set": [
+        {
+         "path": [
+          "states",
+          "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+          "turns"
+         ],
+         "value": 32
+        }
+       ]
+      }
+     }
+    },
+    "root": "38db1108-80be-436b-8f90-6a6bc2fa3a71",
+    "branches": [
+     {
+      "id": "9929271d-84e3-4d29-bad2-f73500324e03",
+      "name": "Main",
+      "head": "48952c2e-ee0c-4a10-9579-d9da6ce05d23",
+      "settings": {
+       "preset": null,
+       "connection": "local",
+       "model": "alpha-7b",
+       "mode": null,
+       "context_size": 32768,
+       "max_output": 512,
+       "thinking": null,
+       "effort": null
+      }
+     },
+     {
+      "id": "1f95e3e4-ab97-44ec-8045-936a0f24bdbb",
+      "name": "Across",
+      "head": "35122ee8-09d9-487f-a396-880606704c88",
+      "fork": "6013e0d3-1b35-4628-8627-663fd0808d04",
+      "settings": {
+       "preset": null,
+       "connection": "local",
+       "model": "alpha-7b",
+       "mode": null,
+       "context_size": 32768,
+       "max_output": 512,
+       "thinking": null,
+       "effort": null
+      }
+     }
+    ],
+    "active_branch": "9929271d-84e3-4d29-bad2-f73500324e03"
+   },
+   "cursor": "48952c2e-ee0c-4a10-9579-d9da6ce05d23",
+   "settings_override": {
+    "connection": "local",
+    "model": "alpha-7b",
+    "context_size": 32768,
+    "max_output": 512
+   },
+   "scripts": {
+    "enabled": true,
+    "items": [
+     {
+      "id": "a18ed9ad-b236-4e43-ba6a-3a3d77368ef0",
+      "name": "Turn counter",
+      "enabled": true,
+      "package": {
+       "id": "turn-counter-snapshot",
+       "commit": "009e28cf18f6",
+       "sha256": "009e28cf18f6cd9b42dd4bec466e6ed2f5f1753c6fa6b2e3c262b8825508c391",
+       "source": {
+        "type": "snapshot"
+       }
+      }
+     }
+    ]
+   },
+   "import_pov_offer": true
+  }
+ },
+ "chats": {
+  "chat-20261204-214304-175": {
+   "version": 2,
+   "kind": "chat",
+   "title": "Who should my protagonist be?",
+   "system_prompt": "You are a helpful creative-writing assistant. Answer questions, brainstorm, and draft story material on request. Be concrete and specific. When reference material from a story is provided, it is established fact: stay consistent with it. When asked to invent or suggest something (a backstory, a secret, a name, a scene), invent freely within those facts. Only when asked what the story itself establishes, say plainly if something is not established there.",
+   "attached": null,
+   "reference": {
+    "instructions": false,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": true,
+    "outline": true,
+    "authors_note": false,
+    "transcript_scope": "scene",
+    "planning": false
+   },
+   "tree": {
+    "nodes": {
+     "e8c4e81b-6c11-4b2e-8015-f5c1ed057def": {
+      "id": "e8c4e81b-6c11-4b2e-8015-f5c1ed057def",
+      "parent": null,
+      "children": [
+       "a122b058-b3f7-48d5-a54e-38011c188cf1"
+      ],
+      "role": "root",
+      "content": "",
+      "reasoning": null,
+      "active_child": "a122b058-b3f7-48d5-a54e-38011c188cf1",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": null,
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      }
+     },
+     "a122b058-b3f7-48d5-a54e-38011c188cf1": {
+      "id": "a122b058-b3f7-48d5-a54e-38011c188cf1",
+      "parent": "e8c4e81b-6c11-4b2e-8015-f5c1ed057def",
+      "children": [
+       "d19a4931-a95f-40b4-8fe4-1c54990f8c97"
+      ],
+      "role": "user",
+      "content": "Who should my protagonist be?",
+      "reasoning": null,
+      "active_child": "d19a4931-a95f-40b4-8fe4-1c54990f8c97",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      }
+     },
+     "d19a4931-a95f-40b4-8fe4-1c54990f8c97": {
+      "id": "d19a4931-a95f-40b4-8fe4-1c54990f8c97",
+      "parent": "a122b058-b3f7-48d5-a54e-38011c188cf1",
+      "children": [],
+      "role": "assistant",
+      "content": "A ferry keeper is a good start.",
+      "reasoning": null,
+      "active_child": null,
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      }
+     }
+    },
+    "root": "e8c4e81b-6c11-4b2e-8015-f5c1ed057def"
+   },
+   "cursor": "d19a4931-a95f-40b4-8fe4-1c54990f8c97",
+   "settings_override": {
+    "connection": "local",
+    "model": "alpha-7b",
+    "context_size": 32768,
+    "max_output": 512
+   }
+  },
+  "chat-20261204-214304-180": {
+   "version": 2,
+   "kind": "chat",
+   "title": "Why does Ilo want to cross?",
+   "system_prompt": "You are a helpful creative-writing assistant. Answer questions, brainstorm, and draft story material on request. Be concrete and specific. When reference material from a story is provided, it is established fact: stay consistent with it. When asked to invent or suggest something (a backstory, a secret, a name, a scene), invent freely within those facts. Only when asked what the story itself establishes, say plainly if something is not established there.",
+   "attached": {
+    "kind": "tale",
+    "name": "Compat tale",
+    "scene": null
+   },
+   "reference": {
+    "instructions": false,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": true,
+    "outline": true,
+    "authors_note": false,
+    "transcript_scope": "scene",
+    "planning": false
+   },
+   "tree": {
+    "nodes": {
+     "83ed19cc-a50a-43ec-b86d-07edadedb161": {
+      "id": "83ed19cc-a50a-43ec-b86d-07edadedb161",
+      "parent": null,
+      "children": [
+       "e252dc87-572f-426e-8475-ac056f17c7ea"
+      ],
+      "role": "root",
+      "content": "",
+      "reasoning": null,
+      "active_child": "e252dc87-572f-426e-8475-ac056f17c7ea",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": null,
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      }
+     },
+     "e252dc87-572f-426e-8475-ac056f17c7ea": {
+      "id": "e252dc87-572f-426e-8475-ac056f17c7ea",
+      "parent": "83ed19cc-a50a-43ec-b86d-07edadedb161",
+      "children": [
+       "31d2ce08-3732-4220-be3b-a6437b046e41"
+      ],
+      "role": "user",
+      "content": "Why does Ilo want to cross?",
+      "reasoning": null,
+      "active_child": "31d2ce08-3732-4220-be3b-a6437b046e41",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      }
+     },
+     "31d2ce08-3732-4220-be3b-a6437b046e41": {
+      "id": "31d2ce08-3732-4220-be3b-a6437b046e41",
+      "parent": "e252dc87-572f-426e-8475-ac056f17c7ea",
+      "children": [],
+      "role": "assistant",
+      "content": "Ilo wants to cross because he owes someone.",
+      "reasoning": null,
+      "active_child": null,
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      }
+     }
+    },
+    "root": "83ed19cc-a50a-43ec-b86d-07edadedb161"
+   },
+   "cursor": "31d2ce08-3732-4220-be3b-a6437b046e41",
+   "settings_override": {
+    "connection": "local",
+    "model": "alpha-7b",
+    "context_size": 32768,
+    "max_output": 512
+   }
+  },
+  "chat-20261204-214304-185": {
+   "version": 2,
+   "kind": "chat",
+   "title": "What does the first scene set up?",
+   "system_prompt": "You are a helpful creative-writing assistant. Answer questions, brainstorm, and draft story material on request. Be concrete and specific. When reference material from a story is provided, it is established fact: stay consistent with it. When asked to invent or suggest something (a backstory, a secret, a name, a scene), invent freely within those facts. Only when asked what the story itself establishes, say plainly if something is not established there.",
+   "attached": {
+    "kind": "chronicle",
+    "name": "Compat chronicle",
+    "scene": "3d1a21ef-9ae7-4498-9812-5ca289572a32"
+   },
+   "reference": {
+    "instructions": false,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": true,
+    "outline": true,
+    "authors_note": false,
+    "transcript_scope": "scene",
+    "planning": false
+   },
+   "tree": {
+    "nodes": {
+     "17b3d993-09b4-4424-8cf9-4a06a2699939": {
+      "id": "17b3d993-09b4-4424-8cf9-4a06a2699939",
+      "parent": null,
+      "children": [
+       "70e43f2e-a773-45b7-af21-ee7af37b3a44"
+      ],
+      "role": "root",
+      "content": "",
+      "reasoning": null,
+      "active_child": "70e43f2e-a773-45b7-af21-ee7af37b3a44",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": null,
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      }
+     },
+     "70e43f2e-a773-45b7-af21-ee7af37b3a44": {
+      "id": "70e43f2e-a773-45b7-af21-ee7af37b3a44",
+      "parent": "17b3d993-09b4-4424-8cf9-4a06a2699939",
+      "children": [
+       "1ba40e8e-76a2-4fb2-8183-8da406b2f472"
+      ],
+      "role": "user",
+      "content": "What does the first scene set up?",
+      "reasoning": null,
+      "active_child": "1ba40e8e-76a2-4fb2-8183-8da406b2f472",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      }
+     },
+     "1ba40e8e-76a2-4fb2-8183-8da406b2f472": {
+      "id": "1ba40e8e-76a2-4fb2-8183-8da406b2f472",
+      "parent": "70e43f2e-a773-45b7-af21-ee7af37b3a44",
+      "children": [],
+      "role": "assistant",
+      "content": "The first scene sets up the debt.",
+      "reasoning": null,
+      "active_child": null,
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      }
+     }
+    },
+    "root": "17b3d993-09b4-4424-8cf9-4a06a2699939"
+   },
+   "cursor": "1ba40e8e-76a2-4fb2-8183-8da406b2f472",
+   "settings_override": {
+    "connection": "local",
+    "model": "alpha-7b",
+    "context_size": 32768,
+    "max_output": 512
+   }
+  },
+  "chat-20261204-214304-190": {
+   "version": 2,
+   "kind": "chat",
+   "title": "Where are we now?",
+   "system_prompt": "You are a helpful creative-writing assistant. Answer questions, brainstorm, and draft story material on request. Be concrete and specific. When reference material from a story is provided, it is established fact: stay consistent with it. When asked to invent or suggest something (a backstory, a secret, a name, a scene), invent freely within those facts. Only when asked what the story itself establishes, say plainly if something is not established there.",
+   "attached": {
+    "kind": "chronicle",
+    "name": "Compat chronicle",
+    "scene": null
+   },
+   "reference": {
+    "instructions": false,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": true,
+    "outline": true,
+    "authors_note": false,
+    "transcript_scope": "chain",
+    "planning": false
+   },
+   "tree": {
+    "nodes": {
+     "2e7a1fec-0da2-463b-8149-87f9d7740aad": {
+      "id": "2e7a1fec-0da2-463b-8149-87f9d7740aad",
+      "parent": null,
+      "children": [
+       "30a7cce8-f52c-4b9c-96d9-9f5e46ad1982"
+      ],
+      "role": "root",
+      "content": "",
+      "reasoning": null,
+      "active_child": "30a7cce8-f52c-4b9c-96d9-9f5e46ad1982",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": null,
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      }
+     },
+     "30a7cce8-f52c-4b9c-96d9-9f5e46ad1982": {
+      "id": "30a7cce8-f52c-4b9c-96d9-9f5e46ad1982",
+      "parent": "2e7a1fec-0da2-463b-8149-87f9d7740aad",
+      "children": [
+       "74bc8911-2593-417d-9cda-ed2baa321bc5"
+      ],
+      "role": "user",
+      "content": "Where are we now?",
+      "reasoning": null,
+      "active_child": "74bc8911-2593-417d-9cda-ed2baa321bc5",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      }
+     },
+     "74bc8911-2593-417d-9cda-ed2baa321bc5": {
+      "id": "74bc8911-2593-417d-9cda-ed2baa321bc5",
+      "parent": "30a7cce8-f52c-4b9c-96d9-9f5e46ad1982",
+      "children": [],
+      "role": "assistant",
+      "content": "Far shore follows the crossing.",
+      "reasoning": null,
+      "active_child": null,
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      }
+     }
+    },
+    "root": "2e7a1fec-0da2-463b-8149-87f9d7740aad"
+   },
+   "cursor": "74bc8911-2593-417d-9cda-ed2baa321bc5",
+   "settings_override": {
+    "connection": "local",
+    "model": "alpha-7b",
+    "context_size": 32768,
+    "max_output": 512
+   }
+  },
+  "chat-20261204-214304-197": {
+   "version": 2,
+   "kind": "chat",
+   "title": "Creator: Compat tale",
+   "system_prompt": "You help the user set up an interactive story in Tale Buffet. The field guide below is the authority on what goes where: follow it, and point to it when you explain a choice. Ask a few questions at a time; draft concrete text when the user is ready. Write every field POV-neutral, in the third person, about the protagonist by name. When a story has a mystery or a secret, make sure the truth is decided and written down (principle 6). You never change the story yourself: when the user wants the drafts applied, they press Propose changes.",
+   "attached": {
+    "kind": "tale",
+    "name": "Compat tale",
+    "scene": null
+   },
+   "reference": {
+    "instructions": true,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": false,
+    "outline": true,
+    "authors_note": true,
+    "transcript_scope": "scene",
+    "planning": false
+   },
+   "tree": {
+    "nodes": {
+     "2a578dd5-bd3f-454c-99f5-f97e5f8d0b2d": {
+      "id": "2a578dd5-bd3f-454c-99f5-f97e5f8d0b2d",
+      "parent": null,
+      "children": [
+       "9e47796d-c0f8-4a19-9e77-f2bbbaf5ecdf"
+      ],
+      "role": "root",
+      "content": "",
+      "reasoning": null,
+      "active_child": "9e47796d-c0f8-4a19-9e77-f2bbbaf5ecdf",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": null,
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      }
+     },
+     "9e47796d-c0f8-4a19-9e77-f2bbbaf5ecdf": {
+      "id": "9e47796d-c0f8-4a19-9e77-f2bbbaf5ecdf",
+      "parent": "2a578dd5-bd3f-454c-99f5-f97e5f8d0b2d",
+      "children": [
+       "08a4dde9-bb21-404f-9e89-d1582bd14b1e"
+      ],
+      "role": "user",
+      "content": "What would make this tale better?",
+      "reasoning": null,
+      "active_child": "08a4dde9-bb21-404f-9e89-d1582bd14b1e",
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": null,
+       "preset": null,
+       "origin": "input",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": null
+      }
+     },
+     "08a4dde9-bb21-404f-9e89-d1582bd14b1e": {
+      "id": "08a4dde9-bb21-404f-9e89-d1582bd14b1e",
+      "parent": "9e47796d-c0f8-4a19-9e77-f2bbbaf5ecdf",
+      "children": [],
+      "role": "assistant",
+      "content": "Add a rival ferry keeper.",
+      "reasoning": null,
+      "active_child": null,
+      "meta": {
+       "created": "2026-12-05T02:43:04+00:00",
+       "model": "alpha-7b",
+       "preset": null,
+       "origin": "generation",
+       "guided_retry_critique": null,
+       "edited": false,
+       "finish_reason": "stop"
+      }
+     }
+    },
+    "root": "2a578dd5-bd3f-454c-99f5-f97e5f8d0b2d"
+   },
+   "cursor": "08a4dde9-bb21-404f-9e89-d1582bd14b1e",
+   "settings_override": {
+    "connection": "local",
+    "model": "alpha-7b",
+    "context_size": 32768,
+    "max_output": 512
+   },
+   "role": "creator"
+  }
+ },
+ "chronicles": {
+  "Compat chronicle": {
+   "version": 3,
+   "kind": "chronicle",
+   "title": "Compat chronicle",
+   "instructions": "Write in past tense.",
+   "notes": "Chronicle notes.",
+   "settings": {
+    "continuity_turns": 4
+   },
+   "scenes": {
+    "3d1a21ef-9ae7-4498-9812-5ca289572a32": {
+     "id": "3d1a21ef-9ae7-4498-9812-5ca289572a32",
+     "title": "Scene 1",
+     "parent": null,
+     "mode": "player",
+     "context": {
+      "outline": [
+       {
+        "text": "Mara opens the dock",
+        "status": "pending"
+       },
+       {
+        "text": "A stranger arrives",
+        "status": "pending"
+       },
+       {
+        "text": "They strike a bargain",
+        "status": "pending"
+       }
+      ],
+      "plot_essentials": "Mara owes the ferry guild a debt.",
+      "summary": "The river town, late autumn.",
+      "authors_note": {
+       "text": "[Tone: quiet.]",
+       "depth": 1,
+       "enabled": true
+      },
+      "world_info": [
+       {
+        "id": "a2168705-58d2-4bd3-add3-7807a28182f3",
+        "title": "Mara Quill",
+        "keys": [
+         "Mara"
+        ],
+        "content": "Mara Quill, a ferry keeper.",
+        "always_on": false,
+        "enabled": true,
+        "notes": "",
+        "updated_at": "2026-12-05T02:43:04.125Z"
+       },
+       {
+        "id": "9726805d-38e3-401a-9a7e-60400a17ef51",
+        "title": "Ferry",
+        "keys": [
+         "ferry"
+        ],
+        "content": "A flat ferry on a rope.",
+        "always_on": true,
+        "enabled": true,
+        "notes": "",
+        "updated_at": "2026-12-05T02:43:04.125Z"
+       }
+      ],
+      "pov": {
+       "mode": "second",
+       "protagonist": {
+        "name": "Mara Quill",
+        "card_id": "a2168705-58d2-4bd3-add3-7807a28182f3"
+       }
+      }
+     },
+     "planning": {
+      "tree": {
+       "nodes": {
+        "5f7f4c98-64dd-4c6c-80cc-9fd23be69262": {
+         "id": "5f7f4c98-64dd-4c6c-80cc-9fd23be69262",
+         "parent": null,
+         "children": [
+          "3797c2e3-ca85-4dc2-95f6-198f622ffa03"
+         ],
+         "role": "root",
+         "content": "",
+         "reasoning": null,
+         "active_child": "3797c2e3-ca85-4dc2-95f6-198f622ffa03",
+         "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": null,
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+         }
+        },
+        "3797c2e3-ca85-4dc2-95f6-198f622ffa03": {
+         "id": "3797c2e3-ca85-4dc2-95f6-198f622ffa03",
+         "parent": "5f7f4c98-64dd-4c6c-80cc-9fd23be69262",
+         "children": [
+          "9c5c3843-186a-48a4-a319-68c50f4c4d93"
+         ],
+         "role": "user",
+         "content": "How should the first scene go?",
+         "reasoning": null,
+         "active_child": "9c5c3843-186a-48a4-a319-68c50f4c4d93",
+         "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": "input",
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+         }
+        },
+        "9c5c3843-186a-48a4-a319-68c50f4c4d93": {
+         "id": "9c5c3843-186a-48a4-a319-68c50f4c4d93",
+         "parent": "3797c2e3-ca85-4dc2-95f6-198f622ffa03",
+         "children": [],
+         "role": "assistant",
+         "content": "Start at the dock. Then the stranger. Then the bargain.",
+         "reasoning": null,
+         "active_child": null,
+         "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": "alpha-7b",
+          "preset": null,
+          "origin": "generation",
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": "stop"
+         }
+        }
+       },
+       "root": "5f7f4c98-64dd-4c6c-80cc-9fd23be69262"
+      },
+      "cursor": "9c5c3843-186a-48a4-a319-68c50f4c4d93"
+     },
+     "tree": {
+      "nodes": {
+       "bccf48dd-a084-45ca-9eee-cc5a90e3cc00": {
+        "id": "bccf48dd-a084-45ca-9eee-cc5a90e3cc00",
+        "parent": null,
+        "children": [
+         "4d562c89-d5ff-4258-aa07-04170241b03b"
+        ],
+        "role": "root",
+        "content": "",
+        "reasoning": null,
+        "active_child": "4d562c89-d5ff-4258-aa07-04170241b03b",
+        "meta": {
+         "created": "2026-12-05T02:43:04+00:00",
+         "model": null,
+         "preset": null,
+         "origin": null,
+         "guided_retry_critique": null,
+         "edited": false,
+         "finish_reason": null
+        }
+       },
+       "4d562c89-d5ff-4258-aa07-04170241b03b": {
+        "id": "4d562c89-d5ff-4258-aa07-04170241b03b",
+        "parent": "bccf48dd-a084-45ca-9eee-cc5a90e3cc00",
+        "children": [
+         "29dcc917-b6da-456d-bd5f-29f2b36259da"
+        ],
+        "role": "user",
+        "content": "Mara opened the dock.",
+        "reasoning": null,
+        "active_child": "29dcc917-b6da-456d-bd5f-29f2b36259da",
+        "meta": {
+         "created": "2026-12-05T02:43:04+00:00",
+         "model": null,
+         "preset": null,
+         "origin": "input",
+         "guided_retry_critique": null,
+         "edited": false,
+         "finish_reason": null
+        }
+       },
+       "29dcc917-b6da-456d-bd5f-29f2b36259da": {
+        "id": "29dcc917-b6da-456d-bd5f-29f2b36259da",
+        "parent": "4d562c89-d5ff-4258-aa07-04170241b03b",
+        "children": [
+         "0941e37c-acc7-46bc-ba22-c03f55f7543c"
+        ],
+        "role": "assistant",
+        "content": "The dock creaked under her boots.",
+        "reasoning": null,
+        "active_child": "0941e37c-acc7-46bc-ba22-c03f55f7543c",
+        "meta": {
+         "created": "2026-12-05T02:43:04+00:00",
+         "model": "alpha-7b",
+         "preset": null,
+         "origin": "generation",
+         "guided_retry_critique": null,
+         "edited": false,
+         "finish_reason": "stop",
+         "beats": [
+          {
+           "text": "Mara opens the dock",
+           "status": "done"
+          },
+          {
+           "text": "A stranger arrives",
+           "status": "pending"
+          },
+          {
+           "text": "They strike a bargain",
+           "status": "pending"
+          }
+         ]
+        }
+       },
+       "0941e37c-acc7-46bc-ba22-c03f55f7543c": {
+        "id": "0941e37c-acc7-46bc-ba22-c03f55f7543c",
+        "parent": "29dcc917-b6da-456d-bd5f-29f2b36259da",
+        "children": [
+         "0dbb3b2b-adc7-4378-890f-69e9ea714150"
+        ],
+        "role": "user",
+        "content": "She looked up.",
+        "reasoning": null,
+        "active_child": "0dbb3b2b-adc7-4378-890f-69e9ea714150",
+        "meta": {
+         "created": "2026-12-05T02:43:04+00:00",
+         "model": null,
+         "preset": null,
+         "origin": "input",
+         "guided_retry_critique": null,
+         "edited": false,
+         "finish_reason": null
+        }
+       },
+       "0dbb3b2b-adc7-4378-890f-69e9ea714150": {
+        "id": "0dbb3b2b-adc7-4378-890f-69e9ea714150",
+        "parent": "0941e37c-acc7-46bc-ba22-c03f55f7543c",
+        "children": [],
+        "role": "assistant",
+        "content": "A man in a grey coat waited.",
+        "reasoning": null,
+        "active_child": null,
+        "meta": {
+         "created": "2026-12-05T02:43:04+00:00",
+         "model": "alpha-7b",
+         "preset": null,
+         "origin": "generation",
+         "guided_retry_critique": null,
+         "edited": false,
+         "finish_reason": "stop",
+         "beats": [
+          {
+           "text": "Mara opens the dock",
+           "status": "done"
+          },
+          {
+           "text": "A stranger arrives",
+           "status": "done"
+          },
+          {
+           "text": "They strike a bargain",
+           "status": "pending"
+          }
+         ]
+        }
+       }
+      },
+      "root": "bccf48dd-a084-45ca-9eee-cc5a90e3cc00"
+     },
+     "cursor": "0dbb3b2b-adc7-4378-890f-69e9ea714150",
+     "endings": {
+      "0dbb3b2b-adc7-4378-890f-69e9ea714150": {
+       "summary": "At dusk Mara agreed to take Ilo across at dawn.",
+       "wi_suggestions": "",
+       "created": "2026-12-05T02:43:04+00:00",
+       "beats": [
+        {
+         "text": "Mara opens the dock",
+         "status": "done"
+        },
+        {
+         "text": "A stranger arrives",
+         "status": "done"
+        },
+        {
+         "text": "They strike a bargain",
+         "status": "pending"
+        }
+       ],
+       "versions": [
+        {
+         "summary": "Mara agreed to take Ilo across at dawn.",
+         "wi_suggestions": "",
+         "created": "2026-12-05T02:43:04+00:00",
+         "wi_edits": [
+          {
+           "kind": "new",
+           "title": "Ilo",
+           "keys": [
+            "Ilo"
+           ],
+           "content": "A stranger who paid in old coins."
+          }
+         ],
+         "beats": [
+          {
+           "text": "Mara opens the dock",
+           "status": "done"
+          },
+          {
+           "text": "A stranger arrives",
+           "status": "done"
+          },
+          {
+           "text": "They strike a bargain",
+           "status": "pending"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "tab": "play",
+     "start": {
+      "delta": {},
+      "turn": 1,
+      "created": "2026-12-05T02:43:04+00:00"
+     }
+    },
+    "5c11baa0-00b7-43f3-b1b9-121afc75ef1b": {
+     "id": "5c11baa0-00b7-43f3-b1b9-121afc75ef1b",
+     "title": "Dawn crossing",
+     "parent": {
+      "scene": "3d1a21ef-9ae7-4498-9812-5ca289572a32",
+      "leaf": "0dbb3b2b-adc7-4378-890f-69e9ea714150"
+     },
+     "mode": "coauthor",
+     "context_delta": {
+      "set": [
+       {
+        "path": [
+         "outline"
+        ],
+        "value": [
+         {
+          "text": "They cross",
+          "status": "pending"
+         },
+         {
+          "text": "The fog lifts",
+          "status": "pending"
+         }
+        ]
+       },
+       {
+        "path": [
+         "summary"
+        ],
+        "value": "The river town, late autumn.\n\n[Scene 1]\nMara agreed to take Ilo across at dawn."
+       },
+       {
+        "path": [
+         "world_info",
+         "c17872d8-9ede-4d9f-ac5e-bbd5586fde92"
+        ],
+        "value": {
+         "id": "c17872d8-9ede-4d9f-ac5e-bbd5586fde92",
+         "title": "Ilo",
+         "keys": [
+          "Ilo"
+         ],
+         "content": "A stranger who paid in old coins.",
+         "always_on": false,
+         "enabled": true,
+         "notes": "",
+         "updated_at": "2026-12-05T02:43:04.140Z"
+        }
+       }
+      ]
+     },
+     "planning": {
+      "tree": {
+       "nodes": {
+        "23148c68-7d73-483d-bb8e-ea2d40870071": {
+         "id": "23148c68-7d73-483d-bb8e-ea2d40870071",
+         "parent": null,
+         "children": [],
+         "role": "root",
+         "content": "",
+         "reasoning": null,
+         "active_child": null,
+         "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": null,
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+         }
+        }
+       },
+       "root": "23148c68-7d73-483d-bb8e-ea2d40870071"
+      },
+      "cursor": "23148c68-7d73-483d-bb8e-ea2d40870071"
+     },
+     "tree": {
+      "nodes": {
+       "f1aaeb6d-318d-4071-806f-181a17b870c9": {
+        "id": "f1aaeb6d-318d-4071-806f-181a17b870c9",
+        "parent": null,
+        "children": [
+         "eb8cfc15-f30f-4bad-ac73-e4fd42466aa0"
+        ],
+        "role": "root",
+        "content": "",
+        "reasoning": null,
+        "active_child": "eb8cfc15-f30f-4bad-ac73-e4fd42466aa0",
+        "meta": {
+         "created": "2026-12-05T02:43:04+00:00",
+         "model": null,
+         "preset": null,
+         "origin": null,
+         "guided_retry_critique": null,
+         "edited": false,
+         "finish_reason": null
+        }
+       },
+       "eb8cfc15-f30f-4bad-ac73-e4fd42466aa0": {
+        "id": "eb8cfc15-f30f-4bad-ac73-e4fd42466aa0",
+        "parent": "f1aaeb6d-318d-4071-806f-181a17b870c9",
+        "children": [
+         "a2ea8da3-7a42-45b3-8b34-85063b7b15f9"
+        ],
+        "role": "user",
+        "content": "They pushed off.",
+        "reasoning": null,
+        "active_child": "a2ea8da3-7a42-45b3-8b34-85063b7b15f9",
+        "meta": {
+         "created": "2026-12-05T02:43:04+00:00",
+         "model": null,
+         "preset": null,
+         "origin": "input",
+         "guided_retry_critique": null,
+         "edited": false,
+         "finish_reason": null
+        }
+       },
+       "a2ea8da3-7a42-45b3-8b34-85063b7b15f9": {
+        "id": "a2ea8da3-7a42-45b3-8b34-85063b7b15f9",
+        "parent": "eb8cfc15-f30f-4bad-ac73-e4fd42466aa0",
+        "children": [
+         "3c4c3fda-e059-4fdb-9629-998b9c8cf001"
+        ],
+        "role": "assistant",
+        "content": "The rope hummed as they crossed.",
+        "reasoning": null,
+        "active_child": "3c4c3fda-e059-4fdb-9629-998b9c8cf001",
+        "meta": {
+         "created": "2026-12-05T02:43:04+00:00",
+         "model": "alpha-7b",
+         "preset": null,
+         "origin": "generation",
+         "guided_retry_critique": null,
+         "edited": false,
+         "finish_reason": "stop"
+        }
+       },
+       "3c4c3fda-e059-4fdb-9629-998b9c8cf001": {
+        "id": "3c4c3fda-e059-4fdb-9629-998b9c8cf001",
+        "parent": "a2ea8da3-7a42-45b3-8b34-85063b7b15f9",
+        "children": [
+         "89442130-acd7-477f-bba1-a71af6fca138"
+        ],
+        "role": "assistant",
+        "content": "Halfway over, the fog lifted.",
+        "reasoning": null,
+        "active_child": "89442130-acd7-477f-bba1-a71af6fca138",
+        "meta": {
+         "created": "2026-12-05T02:43:04+00:00",
+         "model": "alpha-7b",
+         "preset": null,
+         "origin": "generation",
+         "guided_retry_critique": null,
+         "edited": false,
+         "finish_reason": "stop",
+         "beats": [
+          {
+           "text": "They cross",
+           "status": "done"
+          },
+          {
+           "text": "The fog lifts",
+           "status": "pending"
+          }
+         ]
+        }
+       },
+       "89442130-acd7-477f-bba1-a71af6fca138": {
+        "id": "89442130-acd7-477f-bba1-a71af6fca138",
+        "parent": "3c4c3fda-e059-4fdb-9629-998b9c8cf001",
+        "children": [
+         "328739da-7a6b-46c7-a77c-4c4868c70daf"
+        ],
+        "role": "user",
+        "content": "Mara changed her mind.",
+        "reasoning": null,
+        "active_child": "328739da-7a6b-46c7-a77c-4c4868c70daf",
+        "meta": {
+         "created": "2026-12-05T02:43:04+00:00",
+         "model": null,
+         "preset": null,
+         "origin": "input",
+         "guided_retry_critique": null,
+         "edited": false,
+         "finish_reason": null
+        }
+       },
+       "328739da-7a6b-46c7-a77c-4c4868c70daf": {
+        "id": "328739da-7a6b-46c7-a77c-4c4868c70daf",
+        "parent": "89442130-acd7-477f-bba1-a71af6fca138",
+        "children": [],
+        "role": "assistant",
+        "content": "Mara turned the ferry around.",
+        "reasoning": null,
+        "active_child": null,
+        "meta": {
+         "created": "2026-12-05T02:43:04+00:00",
+         "model": "alpha-7b",
+         "preset": null,
+         "origin": "generation",
+         "guided_retry_critique": null,
+         "edited": false,
+         "finish_reason": "stop"
+        }
+       }
+      },
+      "root": "f1aaeb6d-318d-4071-806f-181a17b870c9",
+      "branches": [
+       {
+        "id": "5903c919-a7b5-4873-8666-12adf4299469",
+        "name": "Main",
+        "head": "3c4c3fda-e059-4fdb-9629-998b9c8cf001",
+        "settings": {
+         "preset": null,
+         "connection": "local",
+         "model": "alpha-7b",
+         "mode": null,
+         "context_size": 32768,
+         "max_output": 512,
+         "thinking": null,
+         "effort": null
+        }
+       },
+       {
+        "id": "fd14cd05-78b6-4928-b1e8-d1f5b9cc97fa",
+        "name": "Turn back",
+        "head": "328739da-7a6b-46c7-a77c-4c4868c70daf",
+        "fork": "3c4c3fda-e059-4fdb-9629-998b9c8cf001",
+        "settings": {
+         "preset": null,
+         "connection": "local",
+         "model": "alpha-7b",
+         "mode": null,
+         "context_size": 32768,
+         "max_output": 512,
+         "thinking": null,
+         "effort": null
+        }
+       }
+      ],
+      "active_branch": "fd14cd05-78b6-4928-b1e8-d1f5b9cc97fa"
+     },
+     "cursor": "328739da-7a6b-46c7-a77c-4c4868c70daf",
+     "endings": {
+      "3c4c3fda-e059-4fdb-9629-998b9c8cf001": {
+       "summary": "They crossed; the fog lifted.",
+       "wi_suggestions": "",
+       "created": "2026-12-05T02:43:04+00:00",
+       "beats": [
+        {
+         "text": "They cross",
+         "status": "done"
+        },
+        {
+         "text": "The fog lifts",
+         "status": "pending"
+        }
+       ]
+      },
+      "328739da-7a6b-46c7-a77c-4c4868c70daf": {
+       "summary": "Mara turned back; Ilo was furious.",
+       "wi_suggestions": "",
+       "created": "2026-12-05T02:43:04+00:00",
+       "beats": [
+        {
+         "text": "They cross",
+         "status": "done"
+        },
+        {
+         "text": "The fog lifts",
+         "status": "pending"
+        }
+       ]
+      }
+     },
+     "tab": "play",
+     "start": {
+      "delta": {},
+      "turn": 1,
+      "created": "2026-12-05T02:43:04+00:00"
+     }
+    },
+    "a197b7d0-b2dc-446d-a843-bd2190ee5f06": {
+     "id": "a197b7d0-b2dc-446d-a843-bd2190ee5f06",
+     "title": "Far shore",
+     "parent": {
+      "scene": "5c11baa0-00b7-43f3-b1b9-121afc75ef1b",
+      "leaf": "3c4c3fda-e059-4fdb-9629-998b9c8cf001"
+     },
+     "mode": "coauthor",
+     "context_delta": {
+      "set": [
+       {
+        "path": [
+         "outline"
+        ],
+        "value": []
+       },
+       {
+        "path": [
+         "summary"
+        ],
+        "value": "The river town, late autumn.\n\n[Scene 1]\nMara agreed to take Ilo across at dawn.\n\n[Dawn crossing]\nThey crossed; the fog lifted."
+       }
+      ]
+     },
+     "planning": {
+      "tree": {
+       "nodes": {
+        "12437311-d325-4d06-8bc3-b2083037ac67": {
+         "id": "12437311-d325-4d06-8bc3-b2083037ac67",
+         "parent": null,
+         "children": [],
+         "role": "root",
+         "content": "",
+         "reasoning": null,
+         "active_child": null,
+         "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": null,
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+         }
+        }
+       },
+       "root": "12437311-d325-4d06-8bc3-b2083037ac67"
+      },
+      "cursor": "12437311-d325-4d06-8bc3-b2083037ac67"
+     },
+     "tree": {
+      "nodes": {
+       "4ccdd346-e23b-4436-85ac-1b0903a0d517": {
+        "id": "4ccdd346-e23b-4436-85ac-1b0903a0d517",
+        "parent": null,
+        "children": [],
+        "role": "root",
+        "content": "",
+        "reasoning": null,
+        "active_child": null,
+        "meta": {
+         "created": "2026-12-05T02:43:04+00:00",
+         "model": null,
+         "preset": null,
+         "origin": null,
+         "guided_retry_critique": null,
+         "edited": false,
+         "finish_reason": null
+        }
+       }
+      },
+      "root": "4ccdd346-e23b-4436-85ac-1b0903a0d517"
+     },
+     "cursor": "4ccdd346-e23b-4436-85ac-1b0903a0d517",
+     "endings": {},
+     "tab": "plan"
+    },
+    "0a912741-944d-4466-a803-880029bdb780": {
+     "id": "0a912741-944d-4466-a803-880029bdb780",
+     "title": "Back at the dock",
+     "parent": {
+      "scene": "5c11baa0-00b7-43f3-b1b9-121afc75ef1b",
+      "leaf": "328739da-7a6b-46c7-a77c-4c4868c70daf"
+     },
+     "mode": "coauthor",
+     "context_delta": {
+      "set": [
+       {
+        "path": [
+         "outline"
+        ],
+        "value": []
+       },
+       {
+        "path": [
+         "summary"
+        ],
+        "value": "The river town, late autumn.\n\n[Scene 1]\nMara agreed to take Ilo across at dawn.\n\n[Dawn crossing]\nMara turned back; Ilo was furious."
+       }
+      ]
+     },
+     "planning": {
+      "tree": {
+       "nodes": {
+        "a62d3c76-5221-48df-b648-cdad9526c2de": {
+         "id": "a62d3c76-5221-48df-b648-cdad9526c2de",
+         "parent": null,
+         "children": [],
+         "role": "root",
+         "content": "",
+         "reasoning": null,
+         "active_child": null,
+         "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": null,
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+         }
+        }
+       },
+       "root": "a62d3c76-5221-48df-b648-cdad9526c2de"
+      },
+      "cursor": "a62d3c76-5221-48df-b648-cdad9526c2de"
+     },
+     "tree": {
+      "nodes": {
+       "07057dca-7ed9-4244-89cf-f97b00016d49": {
+        "id": "07057dca-7ed9-4244-89cf-f97b00016d49",
+        "parent": null,
+        "children": [],
+        "role": "root",
+        "content": "",
+        "reasoning": null,
+        "active_child": null,
+        "meta": {
+         "created": "2026-12-05T02:43:04+00:00",
+         "model": null,
+         "preset": null,
+         "origin": null,
+         "guided_retry_critique": null,
+         "edited": false,
+         "finish_reason": null
+        }
+       }
+      },
+      "root": "07057dca-7ed9-4244-89cf-f97b00016d49"
+     },
+     "cursor": "07057dca-7ed9-4244-89cf-f97b00016d49",
+     "endings": {},
+     "tab": "plan"
+    },
+    "3d8dab2e-f713-4531-87bc-2be8b3b4b9fa": {
+     "id": "3d8dab2e-f713-4531-87bc-2be8b3b4b9fa",
+     "title": "Dawn crossing (redone)",
+     "parent": {
+      "scene": "3d1a21ef-9ae7-4498-9812-5ca289572a32",
+      "leaf": "0dbb3b2b-adc7-4378-890f-69e9ea714150",
+      "version": 1
+     },
+     "mode": "player",
+     "context_delta": {
+      "set": [
+       {
+        "path": [
+         "outline"
+        ],
+        "value": []
+       },
+       {
+        "path": [
+         "summary"
+        ],
+        "value": "The river town, late autumn.\n\n[Scene 1]\nAt dusk Mara agreed to take Ilo across at dawn."
+       }
+      ]
+     },
+     "planning": {
+      "tree": {
+       "nodes": {
+        "5503d173-148b-44df-b51c-d41b2413f1a4": {
+         "id": "5503d173-148b-44df-b51c-d41b2413f1a4",
+         "parent": null,
+         "children": [],
+         "role": "root",
+         "content": "",
+         "reasoning": null,
+         "active_child": null,
+         "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": null,
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+         }
+        }
+       },
+       "root": "5503d173-148b-44df-b51c-d41b2413f1a4"
+      },
+      "cursor": "5503d173-148b-44df-b51c-d41b2413f1a4"
+     },
+     "tree": {
+      "nodes": {
+       "15575a8a-cf79-4b59-ace7-7135be603e57": {
+        "id": "15575a8a-cf79-4b59-ace7-7135be603e57",
+        "parent": null,
+        "children": [],
+        "role": "root",
+        "content": "",
+        "reasoning": null,
+        "active_child": null,
+        "meta": {
+         "created": "2026-12-05T02:43:04+00:00",
+         "model": null,
+         "preset": null,
+         "origin": null,
+         "guided_retry_critique": null,
+         "edited": false,
+         "finish_reason": null
+        }
+       }
+      },
+      "root": "15575a8a-cf79-4b59-ace7-7135be603e57"
+     },
+     "cursor": "15575a8a-cf79-4b59-ace7-7135be603e57",
+     "endings": {},
+     "tab": "plan"
+    }
+   },
+   "root_scene": "3d1a21ef-9ae7-4498-9812-5ca289572a32",
+   "current_scene": "a197b7d0-b2dc-446d-a843-bd2190ee5f06",
+   "settings_override": {
+    "connection": "local",
+    "model": "alpha-7b",
+    "context_size": 32768,
+    "max_output": 512
+   }
+  }
+ }
+}

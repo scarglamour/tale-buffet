@@ -1,0 +1,60 @@
+{
+  "id": "split-untied",
+  "match": [
+    "(?i)Split-Untied"
+  ],
+  "notes": "Split Untied 31B, Gemma 4 StyleSwap Merge. Temperature 1.0; Min-P 0.03; Top-K / Top-P off / 1.0; Repetition penalty off; DRY multiplier 0.8; Thinking. Put <|think|> at the start of the system prompt, or let your front-end handle the Gemma 4 template.",
+  "sampling": {
+    "temperature": 1,
+    "top_p": 1,
+    "top_k": 0,
+    "min_p": 0.03,
+    "repetition_penalty": 1
+  },
+  "max_output": 4096,
+  "reasoning": {
+    "supported": true,
+    "can_disable": true,
+    "default_thinking": false,
+    "effort_param": null,
+    "effort_values": [],
+    "think_open": "<|channel>thought",
+    "think_close": "<channel|>",
+    "thinking_trigger_in_system": "<|think|>\n",
+    "implicit_open": "auto",
+    "strip_prefixes": [
+      "thought\n"
+    ]
+  },
+  "text_mode": {
+    "bos": "<bos>",
+    "system_open": "<|turn>system\n",
+    "system_close": "<turn|>\n",
+    "user_open": "<|turn>user\n",
+    "user_close": "<turn|>\n",
+    "assistant_open": "<|turn>model\n",
+    "assistant_close": "<turn|>\n",
+    "generation_prefix_thinking": "<|turn>model\n",
+    "generation_prefix_no_thinking": "<|turn>model\n<|channel>thought\n<channel|>",
+    "stop": [
+      "<turn|>",
+      "<|turn>user"
+    ]
+  },
+  "chat_mode": {
+    "extra_body": {},
+    "thinking_on": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      }
+    },
+    "thinking_off": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "prefill_thinking": null,
+    "prefill_no_thinking": null,
+    "system_think_trigger": false
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "inner-self-scarglamour",
+  "name": "Inner Self",
+  "source": {
+    "type": "git",
+    "url": "https://github.com/scarglamour/Inner-Self",
+    "ref": "tale-buffet-fixes",
+    "commit": "76cf6d0c8c2080a706f90450630c0ae5b532b9e5"
+  },
+  "hooks": {
+    "library": {
+      "file": "src/library.js"
+    },
+    "input": {
+      "file": "src/input.js"
+    },
+    "context": {
+      "file": "src/context.js"
+    },
+    "output": {
+      "file": "src/output.js"
+    }
+  },
+  "sha256": "5dd837603e73721c83378e855c77fa4aa3b2362bd9c6c1cdd144cdafb0ecad45",
+  "installed": "2026-12-05T01:33:26+00:00",
+  "upstream": "https://github.com/LewdLeah/Inner-Self",
+  "author": "scarglamour"
+}

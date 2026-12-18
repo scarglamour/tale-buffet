@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tale Buffet</title>
+  <script>
+    // The theme and text sizes before the first paint (section 13): the cached Theme setting
+    // (system / light / dark); app.js applies the saved setting on every state.
+    (function () {
+      var choice = "system";
+      try { choice = localStorage.getItem("theme") || "system"; } catch (e) { /* storage unavailable */ }
+      var dark = choice === "dark" || (choice !== "light" && !!window.matchMedia
+        && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      // The cached Text size settings (section 21): points added to the UI's and the story's sizes.
+      var sizes = [["--fs-ui-plus", "uiTextSize"], ["--fs-story-plus", "storyTextSize"]];
+      for (var i = 0; i < sizes.length; i++) {
+        var v = "0";
+        try { v = localStorage.getItem(sizes[i][1]) || "0"; } catch (e) { /* storage unavailable */ }
+        if (v === "1" || v === "2") document.documentElement.style.setProperty(sizes[i][0], v + "pt");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="topbar-row" id="topbar-main">
+      <button id="nav-toggle" class="icon-btn" aria-label="Hide Tale selection panel (Ctrl+[)" title="Hide Tale selection panel (Ctrl+[)"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor"/><path d="M5.5 2.5v11" stroke="currentColor"/><path class="rail" d="M2 3h3.5v10H2z"/></svg></button>
+      <span id="view-switch" class="segmented" title="Tales: your stories. Chronicles: stories told in scenes, each planned, played and ended with a summary. Chats: a plain assistant chat, optionally about a tale.">
+        <button data-view="story">Tales</button><button data-view="chronicle">Chronicles</button><button data-view="chat">Chats</button>
+      </span>
+      <span id="tale-bar" class="doc-bar">
+        <input id="title" placeholder="Tale title" spellcheck="false" title="Tale title">
+        <span class="menu-anchor"><button id="tale-doc-more" class="icon-btn doc-more" title="Duplicate, Convert to chronicle, Export" aria-label="Tale menu" aria-haspopup="menu">⋯</button>
+          <div id="tale-doc-menu" class="menu dropdown" role="menu" hidden>
+            <button id="tale-duplicate" title="Make a copy of this tale under a new title and open the copy">Duplicate</button>
+            <button id="tale-convert" title="Make a chronicle from a copy of this tale: the whole story becomes its Scene 1 (Player mode). The tale stays as it is.">Convert to chronicle…</button>
+            <hr class="menu-sep">
+            <div class="menu-head">Export</div>
+            <button id="tale-export" data-act="file" title="Download this tale as a file (a backup, or to share it). Import… in the left panel opens it again.">Tale Buffet file</button>
+            <button data-act="lite" title="The current path of the story as a save to open in KoboldAI Lite, with Memory, the Author's Note and Lore (as Lite's World Info)">KoboldAI Lite save…</button>
+            <button data-act="cards" title="The Lore at the current turn, as a file to import into an AI Dungeon scenario (Story Cards › Import)">AI Dungeon story cards…</button>
+            <hr class="menu-sep analysis-only">
+            <button id="tale-export-text" class="analysis-only" title="The story (or part of it) as a compact Markdown file to attach to a chat about it: not a save file">Export for discussion…</button>
+          </div></span>
+        <span id="file-status" class="muted doc-status"></span>
+        <button id="tale-save" class="danger" title="Saving failed: try again" hidden>Retry save</button>
+      </span>
+      <span id="chronicle-bar" class="doc-bar" hidden>
+        <input id="chronicle-title" placeholder="Chronicle title" spellcheck="false" title="Chronicle title (the file is named after it)">
+        <span class="menu-anchor"><button id="chronicle-doc-more" class="icon-btn doc-more" title="Duplicate, Export" aria-label="Chronicle menu" aria-haspopup="menu">⋯</button>
+          <div id="chronicle-doc-menu" class="menu dropdown" role="menu" hidden>
+            <button id="chronicle-duplicate" title="Make a copy of this chronicle under a new title and open the copy">Duplicate</button>
+            <hr class="menu-sep">
+            <div class="menu-head">Export</div>
+            <button id="chronicle-export" data-act="file" title="Download this chronicle as a file (a backup, or to share it). Import… in the left panel opens it again.">Tale Buffet file</button>
+            <button data-act="cards" title="This scene's Lore at its current turn, as a file to import into an AI Dungeon scenario (Story Cards › Import)">AI Dungeon story cards (this scene)…</button>
+            <hr class="menu-sep analysis-only">
+            <button id="chronicle-export-text" class="analysis-only" title="The chronicle (the scenes up to this one, or this scene) as a compact Markdown file to attach to a chat about it: not a save file">Export for discussion…</button>
+          </div></span>
+        <span id="chronicle-status" class="muted doc-status"></span>
+      </span>
+      <span id="chat-bar" class="doc-bar" hidden>
+        <input id="chat-title" placeholder="Chat title" spellcheck="false" title="Chat title (set from the first message)">
+        <span id="chat-status" class="muted doc-status"></span>
+      </span>
+      <span class="spacer"></span>
+      <span class="menu-anchor" id="model-anchor">
+        <button id="model-chip" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="model-popover"><span id="chip-conn" class="muted"></span><span id="chip-model"></span><span id="chip-ctx" class="muted"></span><span id="chip-warn" class="warn-text" hidden>⚠</span></button>
+        <div id="model-popover" role="dialog" aria-label="Model settings" hidden>
+          <div class="pop-grid">
+            <label for="connection">Connection</label>
+            <div class="pop-stack"><div class="pop-row"><select id="connection"></select></div>
+              <div id="conn-key-missing" class="warn-text field-note" hidden><span id="conn-key-missing-text"></span>
+                <button id="conn-key-add" type="button">Add API key…</button></div></div>
+            <label for="api-mode" title="Who turns the story into the model's prompt format.&#10;Server: the app sends a list of messages (Chat Completions API) and the server applies the model's official template. Safest default.&#10;App: the app writes the raw prompt itself with the preset's template (Text Completions API). Shows the exact text the model sees; needs a preset with a text template.&#10;The story and the buttons work the same either way. Resume always uses the app template when the preset has one.">Template</label>
+            <div class="pop-row"><select id="api-mode" title="Who turns the story into the model's prompt format.&#10;Server: the app sends a list of messages (Chat Completions API) and the server applies the model's official template. Safest default.&#10;App: the app writes the raw prompt itself with the preset's template (Text Completions API). Shows the exact text the model sees; needs a preset with a text template.&#10;The story and the buttons work the same either way. Resume always uses the app template when the preset has one."><option value="chat">Server (Chat API)</option><option value="text">App (Text API)</option></select></div>
+            <label for="model">Model</label>
+            <div class="pop-row model-field">
+              <input id="model" list="model-list" placeholder="search models…" autocomplete="off" spellcheck="false">
+              <datalist id="model-list"></datalist>
+              <button id="refresh-models" title="Reload the model list">↻</button>
+              <span id="model-count" class="muted"></span>
+              <span id="model-unlisted" class="warn-text" hidden>⚠</span>
+            </div>
+            <label for="preset-override" title="Model preset: samplers, template and thinking control. Auto picks the first preset whose pattern matches the model; another choice applies to this tale (or chat) only.">Preset</label>
+            <div class="pop-row"><select id="preset-override" title="Model preset: samplers, template and thinking control. Auto picks the first preset whose pattern matches the model; another choice applies to this tale (or chat) only."></select>
+              <span id="preset-info" class="muted"></span></div>
+            <span id="thinking-label" class="pop-label">Thinking</span>
+            <div id="thinking-group" class="pop-row">
+              <label id="thinking-field" title="Ask the model to reason before replying (preset-controlled)"><input type="checkbox" id="thinking"> on</label>
+              <label id="effort-field">effort <select id="effort"></select></label>
+              <span id="thinking-warn" class="warn-text" hidden>⚠ still reasons (Chat API)</span>
+            </div>
+            <label for="context-size" title="The model's context window in tokens (the prompt and the reply together)">Context</label>
+            <div class="pop-stack"><span class="combo"><input id="context-size" inputmode="numeric" autocomplete="off" spellcheck="false"><select id="context-pick" title="Common sizes (multiples of 8192)"></select></span>
+              <span id="context-over" class="warn-text field-note" hidden></span></div>
+            <label for="max-tokens" title="The longest reply, in tokens (with thinking on, the reasoning counts too)">Max output</label>
+            <div class="pop-row"><span class="combo"><input id="max-tokens" inputmode="numeric" autocomplete="off" spellcheck="false"><select id="max-pick" title="Common sizes (powers of 2)"></select></span></div>
+          </div>
+        </div>
+      </span>
+      <span class="menu-anchor" id="meter-anchor">
+        <button id="meter" class="meter" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="meter-popover"><span id="meter-bar"><span id="meter-fill"></span></span> <span id="meter-text"></span> <span id="meter-over" class="warn-text" hidden>⚠</span></button>
+        <div id="meter-popover" role="dialog" aria-label="What fills the context" hidden>
+          <div class="bd-head"><b>What fills the context</b> <span class="muted" id="bd-sub"></span></div>
+          <div id="bd-error" class="warn-text" hidden></div>
+          <div id="bd-rows"></div>
+          <div class="bd-actions">
+            <button id="bd-summarize" hidden>Summarize…</button>
+            <span class="spacer"></span>
+            <button id="bd-inspector" title="The last request and response, for troubleshooting (Esc closes)">Open Inspector</button>
+          </div>
+        </div>
+      </span>
+      <button id="guide-open" title="Field guide: what goes into each field, with examples">?</button>
+      <button id="settings-open" title="Settings: defaults for new tales, chronicles and chats, one-off requests, prompt texts, connections and model presets">⚙ Settings</button>
+      <button id="side-toggle" class="icon-btn" aria-label="Hide Tale details (Ctrl+])" title="Hide Tale details (Ctrl+])"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor"/><path d="M10.5 2.5v11" stroke="currentColor"/><path class="rail" d="M10.5 3H14v10h-3.5z"/></svg></button>
+    </div>
+  </header>
+
+  <div id="layout">
+    <nav id="chat-list" hidden>
+      <h4>Chats</h4>
+      <div class="nav-actions">
+        <button id="chat-new" title="Start a new chat (choose a story for it in the chat settings on the right; delete chats with ✕ in the list)">+ New</button>
+      </div>
+      <div id="chat-items"></div>
+    </nav>
+    <nav id="story-nav">
+      <section id="nav-tales">
+        <h4>Tales</h4>
+        <div class="nav-actions">
+          <span class="split-btn"><button id="tale-new" title="Start a new, empty tale">+ New</button><button id="tale-new-more" class="caret" title="Other ways to start a tale" aria-haspopup="menu">▾</button></span>
+          <button id="import-btn" title="Open a tale as a new tale: a Tale Buffet tale file, a KoboldAI Lite save (.json) or an AI Dungeon export. Getting an AI Dungeon export: see the field guide.">Import…</button>
+          <span class="help-i" data-help="aid_export" tabindex="0" role="button" aria-label="Getting an AI Dungeon export">ⓘ</span>
+          <input id="import-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <div id="tale-new-menu" class="menu" role="menu" hidden>
+          <button data-act="creator" title="An empty tale and a Creator chat about it: a conversation with the field guide that proposes the fields and cards">With the Creator…</button>
+          <button data-act="sample" title="A copy of the sample tale Still Water (the field guide's example story)">Open sample…</button>
+        </div>
+        <div id="tale-list" class="nav-list"></div>
+      </section>
+      <section id="nav-branches">
+        <h4>Branches</h4>
+        <div id="branch-list" class="nav-list"></div>
+        <div class="nav-actions">
+          <button id="branch-new" title="Keep this version of the story as it is and start a new branch from the current point (it becomes the active one)">+ New branch</button>
+        </div>
+      </section>
+    </nav>
+    <nav id="chronicle-nav" hidden>
+      <section id="nav-chronicles">
+        <h4>Chronicles</h4>
+        <div class="nav-actions">
+          <span class="split-btn"><button id="chronicle-new" title="Start a new chronicle: its first scene opens in Plan">+ New</button><button id="chronicle-new-more" class="caret" title="Other ways to start a chronicle" aria-haspopup="menu">▾</button></span>
+          <button id="chronicle-import" title="Import a chronicle file (from Export). Nothing is overwritten.">Import…</button>
+          <input id="chronicle-import-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <div id="chronicle-new-menu" class="menu" role="menu" hidden>
+          <button data-act="creator" title="An empty chronicle and a Creator chat about its Scene 1: a conversation with the field guide that proposes the fields, the outline and cards">With the Creator…</button>
+          <button data-act="sample" title="A copy of the sample chronicle Still Water (the field guide's example story)">Open sample…</button>
+        </div>
+        <div id="chronicle-list" class="nav-list"></div>
+      </section>
+      <section id="nav-scenes">
+        <h4>Scenes</h4>
+        <div id="scene-list" class="nav-list"></div>
+      </section>
+      <section id="nav-scene-branches" hidden>
+        <h4>Branches <span class="muted">(this scene)</span></h4>
+        <div id="scene-branch-list" class="nav-list"></div>
+        <div class="nav-actions">
+          <button id="scene-branch-new" title="Keep this version of the scene as it is and start a new branch from the current point (it becomes the active one). Branches end with the scene: a next scene starts without any.">+ New branch</button>
+        </div>
+      </section>
+    </nav>
+    <main id="story-column">
+      <div id="scene-bar" hidden>
+        <div id="scene-head" class="scene-row">
+          <b id="scene-name"></b>
+          <span class="segmented" id="scene-tabs">
+            <button data-tab="plan" title="Plan the scene with the model: a conversation beside the story (its outline, Plot Essentials, Author's Note)">Plan</button><button data-tab="play" title="Play the scene: the story itself">Play</button>
+          </span>
+          <span id="scene-status" class="muted"></span>
+        </div>
+      </div>
+      <div id="scroll">
+        <div id="scene-intro" hidden>
+          <details id="scene-start">
+            <summary>How the previous scene ended <span class="muted" id="scene-start-from"></span></summary>
+            <div class="field-head"><b>Summary</b> <span class="muted">(now at the end of this scene's opening summary)</span></div>
+            <pre id="scene-start-summary"></pre>
+            <div id="scene-start-edits-box">
+              <div class="field-head"><b>Lore changes applied</b> <span class="muted">(to this scene's Lore)</span></div>
+              <pre id="scene-start-edits"></pre>
+            </div>
+            <div id="scene-start-wi-box">
+              <div class="field-head"><b>Lore suggestions</b> <span class="muted">(make the changes by hand in Lore)</span></div>
+              <pre id="scene-start-wi"></pre>
+            </div>
+            <div id="scene-start-beats-box">
+              <div class="field-head"><b>Beats</b> <span class="muted">(at the ending)</span></div>
+              <pre id="scene-start-beats"></pre>
+            </div>
+            <div class="row"><button id="scene-start-redo" title="Ask the model again for the previous scene's summary and Lore changes">Redo summary…</button></div>
+          </details>
+        </div>
+        <div id="story"></div>
+        <div id="pending" hidden></div>
+      </div>
+
+      <div id="bars">
+        <!-- A file of a newer format version (SPEC section 4.5): shown read-only. -->
+        <div id="read-only-bar" class="bar warn" hidden><span id="read-only-text"></span>
+          <button id="read-only-duplicate" title="Save a copy in this version's format and open it (the original file stays as it is)">Duplicate…</button></div>
+        <div id="partial-bar" class="bar" hidden>
+          <span id="partial-text"></span>
+          <span id="partial-busy" class="muted" hidden></span>
+          <button id="continue-partial" class="primary" title="Keep it and let the model continue from where it stopped">Keep &amp; continue</button>
+          <button id="keep-partial">Keep partial</button>
+          <button id="discard-partial">Discard</button>
+        </div>
+        <div id="runaway-bar" class="bar warn" hidden>
+          The model started a second thinking section after its reply (usually a stop/EOS problem).
+          <button id="trim-runaway">Trim there</button>
+          <button id="dismiss-runaway">Dismiss</button>
+        </div>
+        <div id="status" class="bar" hidden></div>
+        <div id="ended-bar" class="bar" hidden>
+          <span id="ended-text"></span>
+          <button id="ended-next" title="Start another next scene from this ending (no model call)">New next scene</button>
+          <button id="ended-branch" title="A new branch from this turn, where the story can go on; this path and its next scenes stay as they are">New branch here</button>
+        </div>
+        <div id="preview-bar" class="bar warn" hidden>
+          <span>Viewing another version</span>
+          <button id="preview-branch" title="A new branch ending at the last turn shown, where the story can go on from this version">New branch here</button>
+          <button id="preview-back" class="primary" title="Back to the story as it is">Back</button>
+        </div>
+        <div id="upkeep-hint" class="bar warn" hidden>
+          <span id="upkeep-hint-text"></span>
+          <button id="upkeep-propose" class="primary" title="Ask the model for this scene's Plot Essentials and Author's Note, based on the outline and the planning; you review them as a diff">Propose updates…</button>
+          <button id="upkeep-dismiss">Dismiss</button>
+        </div>
+        <div id="creator-bar" class="bar" hidden>
+          <span><b>Creator</b> <span class="muted">· the field guide is in this chat's prompt · <span id="creator-about"></span></span></span>
+          <button id="creator-review" title="Put the review request into the input box: send it as it is, or edit it first">Review setup</button>
+          <button id="creator-propose" class="primary" title="Ask the model to turn what you agreed on into the fields, the point of view, the outline and cards; you review each change before anything is written">Propose changes…</button>
+          <div id="creator-warn" class="warn-text" hidden></div>
+        </div>
+        <div id="summarize-bar" class="bar warn" hidden>
+          <span id="summarize-bar-text">The context is nearly full.</span>
+          <button id="summarize-offer" class="primary" title="Ask the model to summarize the older turns (about half of those not summarized yet); you review the summary and any Plot Essentials or Lore changes. Summarized turns are still sent while there is room and are left out first when it runs out.">Summarize older turns…</button>
+          <button id="summarize-dismiss" title="Hide this until the next summary, or until turns that are not summarized start being left out">Dismiss</button>
+        </div>
+        <div id="guided-panel" class="bar" hidden>
+          <label for="guided-critique"><b>Guided Retry</b> · what is wrong with the last reply? <span class="muted">(Ctrl+Enter to rewrite)</span></label>
+          <textarea id="guided-critique" rows="3" placeholder="e.g. Tessa greets Sam by name, but she has never met him."></textarea>
+          <label for="guided-notes">Knowledge notes <span class="muted">(optional: what each character does and does not know)</span></label>
+          <textarea id="guided-notes" rows="2" placeholder="e.g. Tessa does not know Sam's name. Sam knows the deli from his childhood."></textarea>
+          <details id="guided-template-box">
+            <summary>Revision template <span id="guided-template-state" class="muted"></span></summary>
+            <textarea id="guided-template" rows="12" spellcheck="false"></textarea>
+            <div class="row">
+              <button id="guided-save-default" title="Use this template in future sessions too">Save as default</button>
+              <button id="guided-reset" title="Load the built-in template">Reset to built-in</button>
+              <span class="muted">Slots: {draft} {critique} {knowledge_notes_block}. Sent once, never stored in the story.</span>
+            </div>
+          </details>
+          <div class="row">
+            <button id="guided-go" class="primary">Rewrite</button>
+            <button id="guided-cancel">Close</button>
+            <span class="muted">The rewrite becomes a new version of the reply (‹ › switches between versions).</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="composer">
+       <div class="composer-card">
+        <div id="direction-box" hidden>
+          <label for="direction-input">Direction for the next reply</label> <span class="help-i" data-help="direction" tabindex="0" role="button" aria-label="What goes here">ⓘ</span> <span class="muted">· not story text · kept with the reply it guides, never sent again</span>
+          <textarea id="direction-input" rows="2" placeholder="What the next reply should do (beats, steering). Sent with your turn; with an empty story box, Send continues the story following it."></textarea>
+        </div>
+        <textarea id="input" rows="3" placeholder="Your turn. Enter to send, Shift+Enter for a new line. Empty = let the model continue."></textarea>
+        <div id="actions">
+          <button id="send" class="primary">Send</button>
+          <button id="retry">Retry</button>
+          <button id="guided" title="Rewrite the last reply according to your critique">Guided Retry</button>
+          <button id="direction-toggle" title="Show or hide the direction box: guidance for the next reply only, sent with your turn or on its own; never story text.">Direction</button>
+          <span class="sep"></span>
+          <button id="undo" title="Ctrl+Z">Undo</button>
+          <button id="redo" title="Ctrl+Y">Redo</button>
+          <button id="summarize-btn" hidden>Summarize…</button>
+          <span class="sep" id="scene-sep" hidden></span>
+          <button id="propose-updates" hidden title="Ask the model for this scene's Plot Essentials and Author's Note, based on the outline and the planning; you review them as a diff (nothing is added to the planning conversation)">Propose updates…</button>
+          <button id="end-scene" hidden title="End the scene at the last turn: the model writes a summary for the next scene's opening summary and Lore suggestions">End scene</button>
+          <span class="spacer"></span>
+          <button id="inspector-btn" title="The last request and response, for troubleshooting (Esc closes)">Inspector</button>
+        </div>
+       </div>
+      </div>
+    </main>
+
+    <aside id="side">
+      <nav id="tabs">
+        <button data-tab="chat" data-views="chat" hidden>Chat</button>
+        <button data-tab="context" data-views="story">Context</button>
+        <button data-tab="chronicle" data-views="chronicle" hidden>Chronicle</button>
+        <button data-tab="scene" data-views="chronicle" hidden>Scene</button>
+        <button data-tab="wi" data-views="story chronicle">Lore</button>
+        <button data-tab="scripts" data-views="story chronicle">Scripts</button>
+      </nav>
+      <div id="ctx-status" class="muted"></div>
+
+      <section id="tab-chat" class="tab" hidden>
+        <div class="section">
+          <div class="section-head"><b>System prompt</b> <span class="muted">who the assistant is and how it answers</span><span class="tok" data-for="chat-system"></span></div>
+          <textarea id="chat-system" rows="7"></textarea>
+          <div class="row"><button id="chat-system-reset">Reset to default</button> <span id="chat-system-state" class="muted"></span></div>
+          <div id="chat-prompt-note" class="row warning" hidden><span></span> <button id="chat-prompt-use-default">Use the default</button></div>
+        </div>
+        <div class="section">
+          <div class="section-head"><b>Story reference</b> <span class="muted">given to the assistant as the facts of the story</span></div>
+          <div class="row"><label>About <select id="chat-attached"></select></label></div>
+          <div class="row" id="chat-scene-row" hidden><label>Scene <select id="chat-scene"></select></label></div>
+          <div id="chat-attached-note" class="muted"></div>
+          <div id="chat-ref" class="checks">
+            <label><input type="checkbox" data-part="plot_essentials"> Plot Essentials</label>
+            <label><input type="checkbox" data-part="summary"> Story summary <span class="muted">(the opening summary and the summaries on the current path)</span></label>
+            <label><input type="checkbox" data-part="world_info"> Lore <span class="muted">(all enabled entries)</span></label>
+            <label><input type="checkbox" data-part="pov"> Point of view <span class="muted">(one line: the mode and the protagonist; none when From the fields)</span></label>
+            <label data-chronicle><input type="checkbox" data-part="outline"> Outline <span class="muted">(the scene's beats, with their progress)</span></label>
+            <label data-chronicle><input type="checkbox" data-part="authors_note"> Author's Note <span class="muted">(the scene's; usually off)</span></label>
+            <label><input type="checkbox" data-part="transcript"> The story so far <span class="muted">(oldest turns dropped first when the context is full)</span></label>
+            <label data-chronicle class="indent">Transcript of <select id="chat-scope">
+              <option value="scene">this scene</option>
+              <option value="chain">every scene up to this one</option>
+            </select> <span class="muted">(earlier scenes are dropped first)</span></label>
+            <label data-chronicle><input type="checkbox" data-part="planning"> Planning conversation <span class="muted">(the scene's Plan tab)</span></label>
+            <label><input type="checkbox" data-part="instructions"> AI Instructions <span class="muted">(rules for the storyteller; usually off)</span></label>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-scene" class="tab" hidden>
+        <div class="section" data-sec="outline">
+          <div class="section-head"><b>Outline</b> <span class="help-i" data-help="outline" tabindex="0" role="button" aria-label="What goes here">ⓘ</span> <span class="role-tag">system</span><span class="tok" id="sc-beats-tok"></span></div>
+          <div class="muted hint" id="sc-beats-hint"></div>
+          <div id="sc-beats"></div>
+          <div class="row">
+            <button id="sc-beat-add" title="Add a beat at the end">+ Beat</button>
+          </div>
+        </div>
+        <div class="section" data-sec="instructions" data-collapsed>
+          <div class="section-head"><b>AI Instructions</b> <span class="help-i" data-help="instructions" tabindex="0" role="button" aria-label="What goes here">ⓘ</span> <span class="role-tag">system</span> <span class="role-tag">whole chronicle</span><span class="tok" data-for="ch-instructions"></span></div>
+          <textarea id="ch-instructions" rows="6"></textarea>
+        </div>
+        <div class="section" data-sec="plot_essentials">
+          <div class="section-head"><b>Plot Essentials</b> <span class="help-i" data-help="plot_essentials" tabindex="0" role="button" aria-label="What goes here">ⓘ</span> <span class="role-tag">system</span><span class="tok" data-for="sc-plot_essentials"></span></div>
+          <textarea id="sc-plot_essentials" rows="4"></textarea>
+          <div id="sc-pe-layer" class="layer-note" hidden></div>
+        </div>
+        <div class="section" data-sec="authors_note">
+          <div class="section-head"><b>Author's Note</b> <span class="help-i" data-help="authors_note" tabindex="0" role="button" aria-label="What goes here">ⓘ</span> <span class="role-tag">before the reply</span><span class="tok" data-for="sc-an-text"></span></div>
+          <textarea id="sc-an-text" rows="3"></textarea>
+          <div class="row">
+            <label>Depth <input id="sc-an-depth" type="number" min="0" step="1"></label>
+            <span class="help-i" data-help="an_depth" tabindex="0" role="button" aria-label="What Depth means">ⓘ</span>
+            <label><input id="sc-an-enabled" type="checkbox"> enabled</label>
+          </div>
+        </div>
+        <div class="section" data-sec="summary" id="sc-summary-sec">
+          <div class="section-head"><b>Opening summary</b> <span class="help-i" data-help="summary" tabindex="0" role="button" aria-label="What goes here">ⓘ</span> <span class="role-tag">system</span> <span class="role-tag">all branches</span><span class="tok" data-for="sc-summary"></span></div>
+          <textarea id="sc-summary" rows="10"></textarea>
+          <div id="sc-summaries" class="muted"></div>
+        </div>
+        <div class="section" data-sec="setup">
+          <div class="section-head"><b>Setup</b> <span class="help-i" data-help="pov" tabindex="0" role="button" aria-label="What goes here">ⓘ</span></div>
+          <div class="setup-grid">
+            <span class="lbl">Mode <span class="help-i" data-help="scene_mode" tabindex="0" role="button" aria-label="What the mode does">ⓘ</span></span>
+            <div><span class="segmented" id="scene-mode">
+              <button data-mode="coauthor" title="Your turns are passages of the manuscript">Co-author</button><button data-mode="player" title="Your turns are the protagonist's actions">Player</button>
+            </span></div>
+            <div id="sc-pov" class="pov-field contents"></div>
+            <span class="lbl">Creator</span>
+            <div class="field-row">
+              <button id="sc-creator" title="Set up this scene with the Creator: a chat with the field guide in its prompt that proposes changes to the fields, the outline and cards; you review them before anything is written">Creator…</button>
+              <span class="help-i" data-help="creator" tabindex="0" role="button" aria-label="What the Creator does">ⓘ</span>
+            </div>
+            <div id="sc-start-row" class="contents" hidden>
+              <span class="lbl">Scene start</span>
+              <div class="field-row">
+                <button id="sc-start" title="Compare this scene with its start (just before its first Play turn) and restore what you choose">Scene start…</button>
+                <span class="muted" id="sc-start-hint"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-chronicle" class="tab" hidden>
+        <div class="section">
+          <div class="section-head"><b>AI Instructions for planning</b> <span class="muted">system message of Plan · used by every chronicle (an app setting)</span><span class="tok" data-for="ch-planning"></span></div>
+          <textarea id="ch-planning" rows="6"></textarea>
+          <div class="row"><button id="ch-planning-reset">Reset to built-in</button> <span id="ch-planning-state" class="muted"></span></div>
+        </div>
+        <div class="section">
+          <div class="section-head"><label title="How many of the previous scene's last turns are sent at the start of a scene's story (dropped first when the context is full)">Continuity turns <input id="ch-continuity" type="number" min="0" step="1" class="num"></label></div>
+        </div>
+        <div class="section" data-sec="notes" data-collapsed>
+          <div class="section-head"><b>Notes</b> <span class="muted">for you only · never sent to the model</span><span class="tok" id="ch-notes-size"></span></div>
+          <textarea id="ch-notes" rows="5"></textarea>
+        </div>
+      </section>
+
+      <section id="tab-wi" class="tab" hidden>
+        <div id="wi-second-person" class="warning" hidden></div>
+        <div class="lore-index">
+          <div class="section-head"><b>Entries</b> <span class="help-i" data-help="world_info" tabindex="0" role="button" aria-label="What goes here">ⓘ</span> <span class="role-tag" title="The number before each entry is its place in the prompt">order = prompt order</span></div>
+          <div class="lore-filters">
+            <input id="wi-search" type="search" placeholder="search titles, keys, types, text" spellcheck="false">
+            <select id="wi-type" title="Show only the cards of one type" hidden></select>
+          </div>
+          <div id="wi-items"></div>
+          <div class="row"><button id="wi-add">+ Add entry</button></div>
+        </div>
+        <div id="wi-editor"></div>
+      </section>
+
+      <section id="tab-scripts" class="tab" hidden>
+        <div class="section">
+          <div class="section-head">
+            <label title="Run the scripts around each Send, Continue, Retry and Guided Retry (not Resume)"><input id="scr-enabled" type="checkbox"> <b>Scripts on</b></label>
+            <span class="help-i" data-help="scripts" tabindex="0" role="button" aria-label="What scripts do">ⓘ</span>
+          </div>
+          <div class="row">
+            <button id="scr-from-code" title="Paste a script's four hooks (Library, Input, Context, Output), as from an AI Dungeon scenario: they become a package of their own, run by a new script here">Add script manually…</button>
+            <button id="scr-packages" title="The installed script packages: add a script that runs one, install from a repository, see which tales and chronicles use each one, remove unused ones">Manage scripts…</button>
+            <span class="help-i" data-help="packages" tabindex="0" role="button" aria-label="Where a script's code comes from">ⓘ</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-head"><b>Active scripts</b> <span class="role-tag" title="The scripts run top to bottom, each on the previous one's result">run in this order</span></div>
+          <div id="scr-list"></div>
+        </div>
+        <div class="section" id="scr-editor" hidden>
+          <div class="section-head"><b>Details</b> <span id="scr-editing" class="muted"></span></div>
+          <div id="scr-package"></div>
+          <span class="segmented" id="scr-hooks">
+            <button data-hook="library">Library</button><button data-hook="input">Input</button><button data-hook="context">Context</button><button data-hook="output">Output</button>
+          </span>
+          <div class="field-head"><span id="scr-hook-hint" class="muted"></span><span id="scr-size" class="tok"></span></div>
+          <textarea id="scr-code" class="code" rows="18" spellcheck="false" wrap="off" readonly title="Read-only: the code comes from the script's package"></textarea>
+        </div>
+        <div id="scr-status" class="muted"></div>
+        <div class="section-label">Troubleshooting</div>
+        <div class="section" data-sec="last_run">
+          <div class="section-head"><b>Last run</b> <span class="help-i" data-help="scripts_last_run" tabindex="0" role="button" aria-label="What Last run shows">ⓘ</span></div>
+          <div id="scr-last"></div>
+        </div>
+        <div class="section" data-sec="state" data-collapsed>
+          <div class="section-head"><b>State of <span id="scr-state-of">the script</span> here</b> <span class="help-i" data-help="scripts_state" tabindex="0" role="button" aria-label="What the state is">ⓘ</span></div>
+          <div id="scr-cards"></div>
+          <pre id="scr-state"></pre>
+        </div>
+      </section>
+
+      <section id="tab-context" class="tab" hidden>
+        <div class="section" data-sec="instructions">
+          <div class="section-head"><b>AI Instructions</b> <span class="help-i" data-help="instructions" tabindex="0" role="button" aria-label="What goes here">ⓘ</span> <span class="role-tag">system</span><span class="tok" data-for="ctx-instructions"></span></div>
+          <textarea id="ctx-instructions" rows="6" data-key="instructions"></textarea>
+        </div>
+        <div class="section" data-sec="plot_essentials">
+          <div class="section-head"><b>Plot Essentials</b> <span class="help-i" data-help="plot_essentials" tabindex="0" role="button" aria-label="What goes here">ⓘ</span> <span class="role-tag">system</span><span class="tok" data-for="ctx-plot_essentials"></span></div>
+          <textarea id="ctx-plot_essentials" rows="4" data-key="plot_essentials"></textarea>
+          <div id="ctx-pe-layer" class="layer-note" hidden></div>
+        </div>
+        <div class="section" data-sec="authors_note">
+          <div class="section-head"><b>Author's Note</b> <span class="help-i" data-help="authors_note" tabindex="0" role="button" aria-label="What goes here">ⓘ</span> <span class="role-tag">before the reply</span><span class="tok" data-for="ctx-an-text"></span></div>
+          <textarea id="ctx-an-text" rows="3"></textarea>
+          <div class="row">
+            <label>Depth <input id="ctx-an-depth" type="number" min="0" step="1"></label>
+            <span class="help-i" data-help="an_depth" tabindex="0" role="button" aria-label="What Depth means">ⓘ</span>
+            <label><input id="ctx-an-enabled" type="checkbox"> enabled</label>
+          </div>
+        </div>
+        <div class="section" data-sec="summary" id="ctx-summary-sec">
+          <div class="section-head"><b>Opening summary</b> <span class="help-i" data-help="summary" tabindex="0" role="button" aria-label="What goes here">ⓘ</span> <span class="role-tag">system</span> <span class="role-tag">all branches</span><span class="tok" data-for="ctx-summary"></span></div>
+          <textarea id="ctx-summary" rows="10" data-key="summary"></textarea>
+          <div id="ctx-summaries" class="muted"></div>
+        </div>
+        <div class="section" data-sec="setup">
+          <div class="section-head"><b>Setup</b> <span class="help-i" data-help="pov" tabindex="0" role="button" aria-label="What goes here">ⓘ</span></div>
+          <div class="setup-grid">
+            <div id="ctx-pov" class="pov-field contents"></div>
+            <span class="lbl">Creator</span>
+            <div class="field-row">
+              <button id="ctx-creator" title="Set up this tale with the Creator: a chat with the field guide in its prompt that proposes changes to the fields and cards; you review them before anything is written">Creator…</button>
+              <span class="help-i" data-help="creator" tabindex="0" role="button" aria-label="What the Creator does">ⓘ</span>
+            </div>
+          </div>
+        </div>
+        <div class="section" data-sec="notes" data-collapsed>
+          <div class="section-head"><b>Notes</b> <span class="role-tag">never sent</span><span class="tok" id="ctx-notes-size"></span></div>
+          <textarea id="ctx-notes" rows="5" placeholder="e.g. the scenario description, ideas, credits"></textarea>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <dialog id="inspector-dialog" class="wide">
+    <div class="dialog-head insp-head"><h3>Inspector <span class="muted">last request</span></h3><span class="spacer"></span><button class="dialog-close" aria-label="Close" title="Close (Esc)">✕</button></div>
+      <div id="inspector-empty" class="muted">No request yet.</div>
+      <div id="inspector" hidden>
+        <div id="insp-summary"></div>
+        <div class="row">
+          <button id="copy-curl">Copy as curl</button>
+          <label><input type="checkbox" id="show-template"> show placeholders</label>
+        </div>
+        <div id="insp-warnings"></div>
+        <details id="insp-scripts-box" hidden>
+          <summary>Scripts</summary>
+          <div id="insp-scripts"></div>
+        </details>
+        <!-- The prompt sent: one collapsible section, remembered app-wide (2026-12-18). -->
+        <div class="section insp-prompt" id="insp-prompt">
+          <div class="section-head"><b>Prompt</b> <span class="muted">messages, colored by source (hover for the name)</span></div>
+          <div id="insp-messages"></div>
+          <div id="insp-legend"></div>
+          <details>
+            <summary>Lore fired / turns dropped</summary>
+            <pre id="insp-wi"></pre>
+          </details>
+          <details>
+            <summary>Source map</summary>
+            <table id="insp-sourcemap"><thead><tr><th>source</th><th>msg</th><th>start</th><th>end</th><th>~tok</th></tr></thead><tbody></tbody></table>
+          </details>
+        </div>
+        <details>
+          <summary>Request body</summary>
+          <pre id="insp-request"></pre>
+        </details>
+        <details>
+          <summary>Parsed response</summary>
+          <pre id="insp-parsed"></pre>
+        </details>
+        <details>
+          <summary>Raw response (<span id="insp-chunk-count">0</span> chunks)</summary>
+          <pre id="insp-raw"></pre>
+        </details>
+      </div>
+  </dialog>
+
+  <dialog id="export-dialog" class="wide">
+    <div class="dialog-head"><h3>Export for discussion <span class="muted">Markdown to attach to a chat; nothing in the tale changes</span></h3><span class="spacer"></span><button class="dialog-close">Close</button></div>
+    <div class="row">
+      <label id="exp-branch-box">Branch <select id="exp-branch"></select></label>
+      <label id="exp-scope-box" hidden>Scenes <select id="exp-scope">
+        <option value="chain">every scene up to this one</option><option value="scene">this scene only</option>
+      </select></label>
+      <label>Turns <select id="exp-mode">
+        <option value="all">all</option><option value="range">from … to …</option><option value="last">the last …</option>
+      </select></label>
+      <span id="exp-range"><label>T<input id="exp-start" type="number" min="1" class="num"></label> <label>to T<input id="exp-end" type="number" min="1" class="num"></label></span>
+      <span id="exp-last-box"><input id="exp-last" type="number" min="1" class="num" value="20"> turns</span>
+    </div>
+    <div class="row exp-options">
+      <label title="AI Instructions, Plot Essentials, the Opening summary and the Author's Note"><input type="checkbox" data-opt="context"> Context fields</label>
+      <label>Lore <select id="exp-wi"><option value="all">all enabled entries</option><option value="triggered">only those triggered in these turns</option><option value="none">none</option></select></label>
+      <label title="The scripts' cards in effect at the last exported turn, marked (script)"><input type="checkbox" data-opt="script_cards"> Script cards</label>
+      <label id="exp-planning-box" hidden title="Each scene's planning conversation, before its story"><input type="checkbox" data-opt="planning"> Planning conversations</label>
+      <label><input type="checkbox" data-opt="reasoning"> Reasoning</label>
+      <label title="Turns covered by a summary: shown (marked) before the summary; off: only the summary"><input type="checkbox" data-opt="summarized"> Summarized turns</label>
+      <label title="Per turn: model, retry / guided retry, which version of the reply, finish reason, edited"><input type="checkbox" data-opt="metadata"> Turn details</label>
+      <label title="The critique and knowledge notes of a guided retry, and which reply it revised"><input type="checkbox" data-opt="guided"> Guided Retry details</label>
+      <label title="Each script's state at the last exported turn, as JSON"><input type="checkbox" data-opt="script_state"> Script state</label>
+      <label title="Your tale notes and Lore notes (never sent to the model; labelled as such)"><input type="checkbox" data-opt="notes"> Notes</label>
+    </div>
+    <textarea id="exp-preview" rows="18" readonly spellcheck="false" wrap="soft"></textarea>
+    <div class="row">
+      <span id="exp-info" class="muted"></span>
+      <span class="spacer"></span>
+      <button id="exp-copy">Copy</button>
+      <button id="exp-download" class="primary">Download</button>
+    </div>
+  </dialog>
+
+  <dialog id="platform-dialog">
+    <div class="dialog-head"><h3 id="pf-title"></h3><span class="spacer"></span><button class="dialog-close">Close</button></div>
+    <p id="pf-about" class="muted"></p>
+    <div class="row">
+      <label id="pf-instr-box" title="AI Instructions and the point of view line go to Lite's system prompt (savedsettings), where Lite keeps them"><input type="checkbox" id="pf-instr"> Include AI Instructions (as Lite's system prompt)</label>
+      <label id="pf-script-box" title="The cards the scripts made, as they are at the current turn"><input type="checkbox" id="pf-script"> Include script cards</label>
+    </div>
+    <h4 id="pf-warn-head">Not carried over, and things to check</h4>
+    <ul id="pf-warnings"></ul>
+    <div class="row">
+      <span id="pf-info" class="muted"></span>
+      <span class="spacer"></span>
+      <button id="pf-save" class="primary">Save</button>
+    </div>
+  </dialog>
+
+  <dialog id="packages-dialog" class="wide">
+    <div class="dialog-head"><h3>Manage scripts <span class="muted" id="pkg-for"></span></h3><span class="spacer"></span><button class="dialog-close">Close</button></div>
+    <p id="pkg-link-note" class="muted hint" hidden></p>
+    <div class="section">
+      <div class="section-head"><b>Installed packages</b> <span class="help-i" data-help="packages" tabindex="0" role="button" aria-label="Where a script's code comes from">ⓘ</span></div>
+      <div id="pkg-list"></div>
+      <div class="row" id="pkg-remove-row"><span class="spacer"></span><button id="pkg-remove-unused" title="Remove every installed commit that no saved tale uses">Remove unused</button></div>
+    </div>
+    <div class="section">
+      <div class="section-head"><b>Install from a repository</b></div>
+      <div class="row">
+        <input id="pkg-location" class="grow" spellcheck="false" placeholder="https://github.com/owner/repo, or the folder of a git clone on this PC">
+        <input id="pkg-ref" spellcheck="false" placeholder="branch, tag or commit (default branch)" title="Leave empty for the repository's default branch. The package stays on the commit this is now; Update offers newer commits of the same branch.">
+        <button id="pkg-lookup" class="primary">Look up</button>
+      </div>
+      <p class="muted hint">Public GitHub repositories need no git. A local clone is read at a commit, so uncommitted changes are never used: commit them first. No code runs when a package is installed.</p>
+      <div id="pkg-preview"></div>
+    </div>
+    <div class="section" id="pkg-builtin-box">
+      <div class="section-head"><b>Built in</b> <span class="muted">shipped with the app: installing one needs no network. Tales name its GitHub repository, so other PCs can install it too.</span></div>
+      <div id="pkg-builtin"></div>
+    </div>
+    <div id="pkg-status" class="muted"></div>
+  </dialog>
+
+
+
+  <dialog id="code-pkg-dialog" class="wide">
+    <div class="dialog-head"><h3 id="cpk-title">Add script manually</h3><span class="spacer"></span><button class="dialog-close">Close</button></div>
+    <p class="muted hint">Paste each hook's code into its box, as in AI Dungeon's script editor. Any box may stay empty, but not all four. The code becomes a package of its own, kept read-only on this PC (“not from a repository”): other PCs cannot install it. A new script at the end of the list runs it. The same name with other code adds a new version beside the old one; tales keep the one they use.</p>
+    <div class="pkg-hooks">
+      <label for="cpk-name">Name</label><input id="cpk-name" spellcheck="false" placeholder="required, e.g. the scenario's name">
+      <label for="cpk-library">Library</label><textarea id="cpk-library" class="code" rows="6" spellcheck="false" wrap="off"></textarea>
+      <label for="cpk-input">Input</label><textarea id="cpk-input" class="code" rows="5" spellcheck="false" wrap="off"></textarea>
+      <label for="cpk-context">Context</label><textarea id="cpk-context" class="code" rows="5" spellcheck="false" wrap="off"></textarea>
+      <label for="cpk-output">Output</label><textarea id="cpk-output" class="code" rows="5" spellcheck="false" wrap="off"></textarea>
+      <label for="cpk-based-on">Based on</label><input id="cpk-based-on" spellcheck="false" placeholder="optional: where the code is from (a URL or a few words)">
+      <label for="cpk-notes">Notes</label><textarea id="cpk-notes" rows="2" placeholder="optional"></textarea>
+    </div>
+    <div class="row"><span id="cpk-status" class="muted grow"></span><button id="cpk-save" class="primary">Save and add the script</button></div>
+  </dialog>
+
+  <dialog id="settings-dialog" class="settings-panel">
+    <div class="dialog-head"><h3>Settings <span class="help-i" data-tip="Changes are saved as you make them and apply from the next request." tabindex="0" role="button" aria-label="When changes apply">ⓘ</span></h3><span class="spacer"></span><button class="dialog-close" title="Close (Esc)">✕</button></div>
+    <div id="settings-notes"></div>
+    <div id="settings-newer" hidden><div id="settings-newer-notes"></div>
+      <button id="settings-reset-formats" title="Keep each of these files beside itself as .newer, then write it again in this version's format, with what this version understands">Reset to this version's format</button></div>
+    <div class="settings-body">
+      <nav id="settings-tabs" class="settings-tabs">
+        <button data-stab="general">General</button>
+        <button data-stab="requests">Requests</button>
+        <button data-stab="prompt">Prompt texts</button>
+        <button data-stab="connections">Connections</button>
+        <button data-stab="presets">Model presets</button>
+        <button data-stab="data">Data</button>
+      </nav>
+      <div class="settings-pages">
+        <section id="stab-general" class="stab">
+          <p class="muted">Used when a new tale, chronicle or chat is made. What a document has saved always wins.</p>
+          <div id="settings-general"></div>
+        </section>
+        <section id="stab-requests" class="stab" hidden>
+          <p class="muted">Each one-off request can run on its own model, thinking and effort. “Top bar” uses what the top bar has. The request's dialog always shows what will run, and can change it for that request.</p>
+          <div id="settings-requests"></div>
+        </section>
+        <section id="stab-prompt" class="stab" hidden>
+          <div class="settings-filter-row">
+            <span class="search-box">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <input id="settings-filter" type="text" placeholder="Filter prompt texts" spellcheck="false" aria-label="Filter prompt texts by name, help or text" title="Matches the name, the help and the text">
+              <button id="settings-filter-clear" type="button" class="icon-btn" aria-label="Clear the filter" title="Clear the filter (Esc)" hidden>✕</button>
+            </span>
+            <label class="inline" title="Only the texts that are not the built-in value"><input type="checkbox" id="settings-changed-only"> Changed only</label>
+          </div>
+          <div id="settings-prompt"></div>
+        </section>
+        <section id="stab-connections" class="stab" hidden>
+          <p class="muted">Where requests go, and the API keys.</p>
+    <div id="conn-list"></div>
+    <div class="row"><span class="menu-anchor"><button id="conn-add" title="Start a new connection from a template; every value stays editable" aria-haspopup="menu">+ Add connection ▾</button>
+      <div id="conn-add-menu" class="menu dropdown" role="menu" hidden></div></span></div>
+    <form id="conn-editor" hidden autocomplete="off">
+      <h4 id="conn-editor-title"></h4>
+      <div class="conn-grid">
+        <label for="conn-name">Name</label><input id="conn-name" placeholder="LM Studio">
+        <label for="conn-id">Id</label><input id="conn-id" placeholder="lmstudio" spellcheck="false" title="Lowercase letters, digits, - or _. Tales remember their connection by this id.">
+        <label for="conn-url">Base URL</label><input id="conn-url" placeholder="http://localhost:1234/v1" spellcheck="false" title="The OpenAI-compatible API root, usually ending in /v1">
+        <div class="conn-sep"></div>
+        <label for="conn-key">API key</label>
+        <div><input id="conn-key" type="password" placeholder="paste the key here" spellcheck="false">
+          <label class="inline"><input type="checkbox" id="conn-key-remove"> remove the key</label>
+          <div id="conn-key-note" class="muted"></div></div>
+        <label for="conn-key-env">Key variable</label>
+        <div><input id="conn-key-env" placeholder="automatic: ID_API_KEY" spellcheck="false"
+            title="The environment variable (in .env) that holds the key">
+          <div class="muted">Upper-case letters, digits and _, starting with a letter and ending in _API_KEY, _KEY or _TOKEN
+            (e.g. MY_SERVER_API_KEY). Leave empty for the automatic name.</div></div>
+        <div class="conn-sep"></div>
+        <label for="conn-mode">Template</label>
+        <select id="conn-mode" title="Default for this connection; the top bar can switch it per session">
+          <option value="chat">Server (Chat API)</option><option value="text">App (Text API)</option></select>
+        <label for="conn-text-allowed">Allow text mode</label>
+        <div><label class="inline"><input type="checkbox" id="conn-text-allowed"> offer Text Completions (the app's template)</label>
+          <div class="muted">Off for gateways (OpenRouter, NanoGPT): raw completions depend on the upstream model there. Resume and Generate More then use Chat Completions.</div></div>
+        <label for="conn-thinking-style">Thinking style</label>
+        <div><select id="conn-thinking-style" title="How this provider is told to think or not, and how hard">
+            <option value="template_kwargs">Template switches (chat_template_kwargs)</option>
+            <option value="openrouter">OpenRouter (reasoning: {enabled, effort})</option>
+            <option value="openai_effort">Reasoning effort (reasoning_effort)</option></select>
+          <div id="conn-thinking-help" class="muted"></div></div>
+        <label for="conn-prefill">Chat prefill</label>
+        <select id="conn-prefill" title="Whether the server continues a final assistant message in Chat mode (used by Resume without a text template)">
+          <option value="unknown">unknown</option><option value="true">supported</option><option value="false">not supported</option></select>
+      </div>
+      <div id="conn-error" class="warning" hidden></div>
+      <div class="row">
+        <button id="conn-save" class="primary" type="submit">Save</button>
+        <button id="conn-cancel" type="button">Cancel</button>
+        <span class="muted">Keys are stored in the .env file in the data folder (never in config.json, tales or logs).</span>
+      </div>
+    </form>
+        </section>
+        <section id="stab-data" class="stab" hidden>
+          <div class="settings-group section" data-sec="Data folder">
+            <div class="section-head"><b>Data folder</b></div>
+            <div class="muted">Your tales, chronicles, chats, presets, settings, keys and logs.</div>
+            <div id="conn-data-folder" class="row" hidden><code id="conn-data-path"></code><span id="conn-data-how" class="muted"></span>
+              <button id="conn-data-copy" type="button" title="Copy the path">Copy</button></div>
+          </div>
+          <div class="settings-group section" data-sec="Library">
+            <div class="section-head"><b>Library</b></div>
+            <div class="muted">Every tale, chronicle and chat in one file: a backup, or to move them to another computer.</div>
+            <div class="row">
+              <button id="library-export" title="Download every tale, chronicle and chat as one file (backup, or to move them to another computer)">Export</button>
+              <button id="library-import" title="Add the tales, chronicles and chats of a library file. Nothing is overwritten: identical ones are skipped, different ones with the same name are added as “name (2)”.">Import…</button>
+              <input id="library-file" type="file" accept=".json,application/json" hidden>
+            </div>
+          </div>
+          <div class="settings-group section" id="logging-row" data-sec="Request logs">
+            <div class="section-head"><b>Request logs</b></div>
+            <div class="row">
+              <label class="inline" title="For troubleshooting: every request and response is written to logs/ (one file per tale and day). Off: only the last request is kept, in the Inspector."><input type="checkbox" id="write-logs"> Write request logs</label>
+              <span class="muted" id="logging-note"></span>
+            </div>
+            <div id="settings-data"></div>
+          </div>
+          <div id="app-version" class="muted"></div>
+        </section>
+        <section id="stab-presets" class="stab" hidden>
+          <p class="muted">Matched in this order; the first match wins.</p>
+        <div id="preset-active"></div>
+        <div id="preset-errors"></div>
+        <div id="preset-list"></div>
+        <div class="row">
+          <button id="preset-new">+ New preset</button>
+          <button id="preset-reload" title="Re-read the built-in presets and yours from disk">Reload from disk</button>
+        </div>
+        <div id="preset-editor" hidden>
+          <div class="row">
+            <h3 id="preset-editor-title"></h3>
+            <span id="preset-editor-source" class="muted"></span>
+            <span class="spacer"></span>
+            <span class="segmented" id="preset-editor-mode" title="Form: labelled fields. JSON: the preset file as text.">
+              <button data-mode="form">Form</button><button data-mode="json">JSON</button>
+            </span>
+          </div>
+          <div id="preset-builtin-note" class="warning" hidden></div>
+          <div id="preset-compare" class="preset-compare" hidden>
+            <label>Built-in<textarea id="preset-compare-builtin" rows="20" readonly spellcheck="false"></textarea></label>
+            <label>Your copy<textarea id="preset-compare-mine" rows="20" readonly spellcheck="false"></textarea></label>
+          </div>
+          <div id="preset-form"></div>
+          <textarea id="preset-json" rows="28" spellcheck="false" hidden></textarea>
+          <div id="preset-editor-error" class="warning" hidden></div>
+          <div class="row">
+            <button id="preset-save" class="primary">Save preset</button>
+            <button id="preset-cancel">Cancel</button>
+            <span class="muted">In tag fields, \n is a line break. Empty sampling fields are not sent (the server's default applies).</span>
+          </div>
+        </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="guide-dialog" class="settings-panel">
+    <div class="dialog-head"><h3>Field guide <span class="muted">what goes into each field</span></h3><span class="spacer"></span><button class="dialog-close" title="Close (Esc)">✕</button></div>
+    <div id="guide-note" class="warning" hidden></div>
+    <div class="settings-body">
+      <nav id="guide-toc" class="settings-tabs guide-toc"></nav>
+      <div id="guide-body" class="settings-pages content md guide-body"></div>
+    </div>
+  </dialog>
+
+  <dialog id="end-scene-dialog" class="wide">
+    <div class="dialog-head"><h3>End scene <span class="muted" id="es-where"></span></h3></div>
+    <div id="es-run" class="run-on"></div>
+    <div id="es-progress">
+      <div class="muted" id="es-progress-text">Asking the model for a summary…</div>
+      <div class="muted" id="es-limit"></div>
+      <pre id="es-stream" class="task-stream"></pre>
+      <details id="es-reasoning-box" hidden><summary>Reasoning</summary><pre id="es-reasoning" class="task-reasoning"></pre></details>
+    </div>
+    <div id="es-form" hidden>
+      <div id="es-note" class="warning" hidden></div>
+      <div class="field">
+        <div class="field-head"><b>Summary</b> <span class="muted">added to the next scene's opening summary</span></div>
+        <textarea id="es-summary" rows="8"></textarea>
+      </div>
+      <div class="field">
+        <div class="field-head"><b>Lore changes</b> <span class="muted" id="es-edits-hint"></span></div>
+        <div id="es-edits"></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><b>Lore notes</b> <span class="muted">the model's text that is not a card edit; kept with the ending and shown in the next scene's Plan</span></div>
+        <textarea id="es-wi" rows="3"></textarea>
+      </div>
+      <div class="field" id="es-beats-box">
+        <div class="field-head"><b>Beats</b> <span class="muted">at this turn (mark them in the Scene tab)</span></div>
+        <pre id="es-beats"></pre>
+      </div>
+      <div class="field" id="es-next-box">
+        <div class="field-head"><b>Next scenes already started</b> <span class="muted">they keep the summary they started from: Accept starts a new next scene from this one</span></div>
+        <div id="es-next"></div>
+      </div>
+      <label id="es-title-row">Next scene title <input id="es-title" spellcheck="false"></label>
+    </div>
+    <div class="row">
+      <button id="es-start" class="primary">End scene</button>
+      <button id="es-accept" class="primary" hidden>Accept &amp; plan next scene</button>
+      <button id="es-retry" hidden>Retry</button>
+      <button id="es-cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="summarize-dialog" class="wide">
+    <div class="dialog-head"><h3>Summarize older turns <span class="muted" id="sm-where"></span></h3></div>
+    <div class="field">
+      <div class="field-head"><b>Turns to summarize</b> <span class="muted" id="sm-range-text"></span></div>
+      <label>From <span id="sm-from"></span> to <select id="sm-end"></select></label>
+      <p class="muted hint">The summary is kept on the range's last turn (each branch keeps its own) and sent with the opening summary under STORY SUMMARY. These turns are still sent while there is room, so the model keeps the prose to work with; when the context runs out they are the first to be left out.</p>
+    </div>
+    <div id="sm-run" class="run-on"></div>
+    <div id="sm-progress" hidden>
+      <div class="muted" id="sm-progress-text">Asking the model for a summary…</div>
+      <div class="muted" id="sm-limit"></div>
+      <pre id="sm-stream" class="task-stream"></pre>
+      <details id="sm-reasoning-box" hidden><summary>Reasoning</summary><pre id="sm-reasoning" class="task-reasoning"></pre></details>
+    </div>
+    <div id="sm-form" hidden>
+      <div id="sm-note" class="warning" hidden></div>
+      <div class="field">
+        <div class="field-head"><b>Summary</b> <span class="muted">kept on the range's last turn; sent with the opening summary</span></div>
+        <textarea id="sm-summary" rows="8"></textarea>
+      </div>
+      <div class="field" id="sm-pe-box" hidden>
+        <div class="field-head"><label><input type="checkbox" id="sm-pe-on" checked> <b>Plot Essentials</b></label> <span class="muted">the model's revised text (editable); replaces the current one when checked</span></div>
+        <textarea id="sm-pe" rows="6"></textarea>
+        <details open><summary>Changes against the current Plot Essentials</summary><div id="sm-pe-diff" class="diff"></div></details>
+      </div>
+      <div class="field">
+        <div class="field-head"><b>Lore changes</b> <span class="muted" id="sm-edits-hint">only for lasting changes and new cards; the checked ones are applied to the Lore now</span></div>
+        <div id="sm-edits"></div>
+      </div>
+      <div class="field" id="sm-notes-box" hidden>
+        <div class="field-head"><b>Other notes from the model</b> <span class="muted">not card edits: choose where each one goes</span></div>
+        <div id="sm-notes"></div>
+      </div>
+    </div>
+    <div class="row">
+      <button id="sm-start" class="primary">Summarize</button>
+      <button id="sm-accept" class="primary" hidden>Accept</button>
+      <button id="sm-retry" hidden>Retry</button>
+      <button id="sm-cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="scene-update-dialog" class="wide">
+    <div class="dialog-head"><h3>Propose updates <span class="muted" id="su-where"></span></h3></div>
+    <div id="su-run" class="run-on"></div>
+    <div id="su-progress">
+      <div class="muted" id="su-progress-text">Asking the model for Plot Essentials and Author's Note…</div>
+      <div class="muted" id="su-limit"></div>
+      <pre id="su-stream" class="task-stream"></pre>
+      <details id="su-reasoning-box" hidden><summary>Reasoning</summary><pre id="su-reasoning" class="task-reasoning"></pre></details>
+    </div>
+    <div id="su-form" hidden>
+      <div id="su-note" class="warning" hidden></div>
+      <p class="muted">Left: the scene's text now, with the lines the proposal removes (−) and adds (+). Right: the proposal, editable. Nothing changes until you accept.</p>
+      <div id="su-fields"></div>
+    </div>
+    <div class="row">
+      <button id="su-start" class="primary">Propose updates</button>
+      <button id="su-accept-both" class="primary" hidden>Accept both</button>
+      <button id="su-retry" hidden>Retry</button>
+      <button id="su-cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="pov-dialog" class="wide">
+    <div class="dialog-head"><h3>Point of view for this tale</h3></div>
+    <div id="pv-run" class="run-on"></div>
+    <div id="pv-setup">
+      <p class="muted">The fields (AI Instructions, Plot Essentials, Author's Note, Lore) are best written in the third person about the protagonist by name; the Point of view setting then tells the narrator how to tell the story. Imported setups often say “you” instead.</p>
+      <div class="row">
+        <label>Point of view <select id="pv-mode"></select></label>
+        <label>Protagonist <input id="pv-name" list="pv-cards" spellcheck="false" placeholder="a name, or a Lore card"></label>
+        <datalist id="pv-cards"></datalist>
+      </div>
+      <label><input type="checkbox" id="pv-convert-on" checked> Convert the fields with the model</label>
+      <div id="pv-parts" class="pv-parts">
+        <label title="The first turn of the story, rewritten as prose in the chosen point of view (an Edit: the turn keeps its place and role)"><input type="checkbox" id="pv-opening"> Opening turn</label>
+        <label title="The Opening summary, rewritten in the third person about the protagonist"><input type="checkbox" id="pv-summary"> Opening summary <span class="muted" id="pv-summary-empty"></span></label>
+        <div id="pv-lacks" class="warning" hidden>The saved conversion request predates the opening turn and the Opening summary: the model is not asked for them. <button id="pv-lacks-reset">Reset to built-in</button></div>
+        <div id="pv-cards-box" hidden>
+          <label title="One request per entry, after the conversion above, one after another; reviewed together"><input type="checkbox" id="pv-cards-on"> <span id="pv-cards-label">Lore entries in the second person</span></label>
+          <details><summary class="muted">Entries</summary><div id="pv-cards-list" class="pc-list"></div></details>
+        </div>
+      </div>
+      <details id="pv-template-box">
+        <summary>Conversion request</summary>
+        <textarea id="pv-template" rows="12" spellcheck="false"></textarea>
+        <div class="row">
+          <button id="pv-template-save" title="Use this request in future sessions too">Save as default</button>
+          <button id="pv-template-reset" title="Put back the built-in request">Reset to built-in</button>
+          <span class="muted" id="pv-template-state"></span>
+        </div>
+      </details>
+      <p class="muted" id="pv-turns" hidden>The imported story turns stay as written.</p>
+      <div class="warning" id="pv-error" hidden></div>
+    </div>
+    <div id="pv-progress" hidden>
+      <div class="muted" id="pv-progress-text">Asking the model to convert the fields…</div>
+      <div class="muted" id="pv-limit"></div>
+      <pre id="pv-stream" class="task-stream"></pre>
+      <details id="pv-reasoning-box" hidden><summary>Reasoning</summary><pre id="pv-reasoning" class="task-reasoning"></pre></details>
+    </div>
+    <div id="pv-form" hidden>
+      <div id="pv-note" class="warning" hidden></div>
+      <p class="muted">Left: the text now, with the lines the conversion removes (−) and adds (+). Right: the conversion, editable. Checked fields are replaced on Accept; the card is pinned (always on).</p>
+      <div id="pv-fields"></div>
+    </div>
+    <div class="row">
+      <button id="pv-go" class="primary">Convert</button>
+      <button id="pv-set">Set without converting</button>
+      <button id="pv-accept" class="primary" hidden>Accept</button>
+      <button id="pv-retry" hidden>Retry</button>
+      <button id="pv-cancel">Skip</button>
+    </div>
+  </dialog>
+
+  <dialog id="pov-cards-dialog" class="wide">
+    <div class="dialog-head"><h3>Lore entries in the second person</h3></div>
+    <div id="pc-run" class="run-on"></div>
+    <div id="pc-setup">
+      <p class="muted" id="pc-intro"></p>
+      <div id="pc-list" class="pc-list"></div>
+    </div>
+    <div id="pc-progress" hidden>
+      <div class="muted" id="pc-progress-text"></div>
+      <pre id="pc-stream" class="task-stream"></pre>
+    </div>
+    <div id="pc-form" hidden>
+      <p class="muted">Left: the entry now, with the lines the conversion removes (−) and adds (+). Right: the conversion, editable. Checked entries get the new text on Accept (title, keys and settings stay).</p>
+      <div id="pc-fields"></div>
+    </div>
+    <div class="row">
+      <button id="pc-go" class="primary">Convert</button>
+      <button id="pc-accept" class="primary" hidden>Accept</button>
+      <button id="pc-cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="creator-dialog" class="wide">
+    <div class="dialog-head"><h3>Propose changes <span class="muted" id="cr-where"></span></h3></div>
+    <div id="cr-run" class="run-on"></div>
+    <div id="cr-progress">
+      <div class="muted" id="cr-progress-text">Asking the model for the fields and cards…</div>
+      <div class="muted" id="cr-limit"></div>
+      <pre id="cr-stream" class="task-stream"></pre>
+      <details id="cr-reasoning-box" hidden><summary>Reasoning</summary><pre id="cr-reasoning" class="task-reasoning"></pre></details>
+    </div>
+    <div id="cr-form" hidden>
+      <div id="cr-note" class="warning" hidden></div>
+      <p class="muted">Each checked row is written on Accept, as your own edit (as in the Context, Scene and Lore tabs). Left: the text now, with the lines the proposal removes (−) and adds (+). Right: the proposal, editable. Nothing changes until you accept.</p>
+      <div id="cr-fields"></div>
+      <div class="field" id="cr-edits-box">
+        <div class="field-head"><b>Lore changes</b> <span class="muted">the checked ones are applied</span></div>
+        <div id="cr-edits"></div>
+      </div>
+      <div class="field" id="cr-notes-box" hidden>
+        <div class="field-head"><b>Other notes from the model</b> <span class="muted">not applied</span></div>
+        <div id="cr-notes"></div>
+      </div>
+    </div>
+    <div class="row">
+      <button id="cr-start" class="primary">Propose changes</button>
+      <button id="cr-accept" class="primary" hidden>Accept checked</button>
+      <button id="cr-retry" hidden>Retry</button>
+      <button id="cr-cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="next-scene-dialog" class="wide">
+    <div class="dialog-head"><h3>New next scene <span class="muted" id="nn-where"></span></h3></div>
+    <p class="muted">It starts from this ending, with its summary as its opening summary.</p>
+    <label>Title <input id="nn-title" spellcheck="false"></label>
+    <div class="field">
+      <div class="field-head"><b>Lore changes</b> <span class="muted">stored with the ending; the checked ones are applied to the new scene</span></div>
+      <div id="nn-edits"></div>
+    </div>
+    <div class="row">
+      <button id="nn-create" class="primary">Create</button>
+      <button id="nn-cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="scene-start-dialog" class="wide">
+    <div class="dialog-head"><h3>Scene start <span class="muted" id="ss-where"></span></h3></div>
+    <p class="muted">What changed since this scene's story began. The checked items go back to how they were then; nothing else changes, and a restore cannot be undone.</p>
+    <div id="ss-body"></div>
+    <div class="row">
+      <button id="ss-restore" class="primary">Restore checked</button>
+      <button id="ss-cancel">Cancel</button>
+    </div>
+  </dialog>
+
+  <dialog id="copy-target-dialog">
+    <h3 id="ct-title">Send to…</h3>
+    <p id="ct-note" class="muted" hidden>The opening summary is shared by all branches.</p>
+    <input id="ct-filter" placeholder="Filter by title" spellcheck="false" hidden>
+    <div id="ct-list"></div>
+    <div class="row"><span class="muted">The chat stays unattached.</span><span class="spacer"></span><button id="ct-cancel">Cancel</button></div>
+  </dialog>
+  <dialog id="ask-dialog">
+    <p id="ask-text"></p>
+    <input id="ask-input" spellcheck="false" hidden>
+    <div class="row"><span class="spacer"></span><button id="ask-cancel">Cancel</button><button id="ask-alt" hidden></button><button id="ask-ok" class="primary">OK</button></div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

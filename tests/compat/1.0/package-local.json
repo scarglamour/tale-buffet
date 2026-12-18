@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "compat-local",
+  "name": "Compat local package",
+  "source": {
+    "type": "local",
+    "path": "C:/scripts/compat-script",
+    "ref": "HEAD",
+    "commit": "89abcdef0123456789abcdef0123456789abcdef"
+  },
+  "hooks": {
+    "output": {
+      "file": "output.js"
+    }
+  },
+  "sha256": "009e28cf18f6cd9b42dd4bec466e6ed2f5f1753c6fa6b2e3c262b8825508c391",
+  "installed": "2026-12-05T02:43:03+00:00"
+}

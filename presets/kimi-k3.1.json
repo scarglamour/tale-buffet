@@ -1,0 +1,40 @@
+{
+  "id": "kimi-k3.1",
+  "match": [
+    "(?i)kimi-k3(\\.1)?"
+  ],
+  "status": "model_card",
+  "notes": "Kimi K3.1 Pro (moonshotai). Card evals: temperature 1.0, top_p 0.95. Thinking is always on per the card (no off switch documented; the K3 family is thinking-only on other providers); effort is the top-level reasoning_effort field, low / high / max, default max. default_effort high, as for GLM: max can spend the whole output on reasoning in one-off requests. Reasoning comes back in reasoning_content, not as tags in the text. No Jinja template (the prompt format is in encoding_k3.py), so text mode is off. Multi-turn: the card asks to pass back the full assistant message including reasoning_content; Tale Buffet sends only the text (check whether replies degrade).",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95
+  },
+  "max_output": 8192,
+  "max_output_no_thinking": 8192,
+  "reasoning": {
+    "supported": true,
+    "can_disable": false,
+    "default_thinking": true,
+    "effort_param": "reasoning_effort",
+    "effort_values": [
+      "low",
+      "high",
+      "max"
+    ],
+    "default_effort": "high",
+    "think_open": null,
+    "think_close": null,
+    "thinking_trigger_in_system": null,
+    "implicit_open": "auto",
+    "strip_prefixes": []
+  },
+  "text_mode": null,
+  "chat_mode": {
+    "extra_body": {},
+    "thinking_on": {},
+    "thinking_off": {},
+    "can_disable_thinking": false,
+    "prefill_thinking": null,
+    "prefill_no_thinking": null
+  }
+}

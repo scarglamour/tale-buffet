@@ -1,0 +1,55 @@
+{
+  "id": "deepseek-v3.2",
+  "match": [
+    "(?i)deepseek-v3\\.2(?!-Speciale)"
+  ],
+  "status": "model_card",
+  "notes": "DeepSeek V3.2 (not -Speciale, which is reasoning-only without tool calling). Card: temperature 1.0, top_p 0.95. Thinking is switched per request via chat_template_kwargs.thinking (true / false; vLLM recipes), sent explicitly both ways as for V4. There is no Jinja template: the text-mode tags are taken from the encoder example (encoding_dsv32.py) and are the same as V4's (full-width bar U+FF5C; earlier assistant turns as <｜Assistant｜></think>reply<｜end▁of▁sentence｜>). To be checked on Featherless (debug/chat-format): the rendering, and the default thinking state.",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95
+  },
+  "max_output": 4096,
+  "reasoning": {
+    "supported": true,
+    "can_disable": true,
+    "default_thinking": false,
+    "effort_param": null,
+    "effort_values": [],
+    "think_open": "<think>",
+    "think_close": "</think>",
+    "thinking_trigger_in_system": null,
+    "implicit_open": "auto",
+    "strip_prefixes": []
+  },
+  "text_mode": {
+    "bos": "<｜begin▁of▁sentence｜>",
+    "system_open": "",
+    "system_close": "",
+    "user_open": "<｜User｜>",
+    "user_close": "",
+    "assistant_open": "<｜Assistant｜></think>",
+    "assistant_close": "<｜end▁of▁sentence｜>",
+    "generation_prefix_thinking": "<｜Assistant｜><think>",
+    "generation_prefix_no_thinking": "<｜Assistant｜></think>",
+    "stop": [
+      "<｜end▁of▁sentence｜>",
+      "<｜User｜>"
+    ]
+  },
+  "chat_mode": {
+    "extra_body": {},
+    "thinking_on": {
+      "chat_template_kwargs": {
+        "thinking": true
+      }
+    },
+    "thinking_off": {
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "prefill_thinking": null,
+    "prefill_no_thinking": null
+  }
+}

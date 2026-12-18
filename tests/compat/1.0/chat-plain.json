@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "kind": "chat",
+  "title": "Who should my protagonist be?",
+  "system_prompt": "You are a helpful creative-writing assistant. Answer questions, brainstorm, and draft story material on request. Be concrete and specific. When reference material from a story is provided, it is established fact: stay consistent with it. When asked to invent or suggest something (a backstory, a secret, a name, a scene), invent freely within those facts. Only when asked what the story itself establishes, say plainly if something is not established there.",
+  "attached": null,
+  "reference": {
+    "instructions": false,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": true,
+    "outline": true,
+    "authors_note": false,
+    "transcript_scope": "scene",
+    "planning": false
+  },
+  "tree": {
+    "nodes": {
+      "e8c4e81b-6c11-4b2e-8015-f5c1ed057def": {
+        "id": "e8c4e81b-6c11-4b2e-8015-f5c1ed057def",
+        "parent": null,
+        "children": [
+          "a122b058-b3f7-48d5-a54e-38011c188cf1"
+        ],
+        "role": "root",
+        "content": "",
+        "reasoning": null,
+        "active_child": "a122b058-b3f7-48d5-a54e-38011c188cf1",
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": null,
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+        }
+      },
+      "a122b058-b3f7-48d5-a54e-38011c188cf1": {
+        "id": "a122b058-b3f7-48d5-a54e-38011c188cf1",
+        "parent": "e8c4e81b-6c11-4b2e-8015-f5c1ed057def",
+        "children": [
+          "d19a4931-a95f-40b4-8fe4-1c54990f8c97"
+        ],
+        "role": "user",
+        "content": "Who should my protagonist be?",
+        "reasoning": null,
+        "active_child": "d19a4931-a95f-40b4-8fe4-1c54990f8c97",
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": "input",
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+        }
+      },
+      "d19a4931-a95f-40b4-8fe4-1c54990f8c97": {
+        "id": "d19a4931-a95f-40b4-8fe4-1c54990f8c97",
+        "parent": "a122b058-b3f7-48d5-a54e-38011c188cf1",
+        "children": [],
+        "role": "assistant",
+        "content": "A ferry keeper is a good start.",
+        "reasoning": null,
+        "active_child": null,
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": "alpha-7b",
+          "preset": null,
+          "origin": "generation",
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": "stop"
+        }
+      }
+    },
+    "root": "e8c4e81b-6c11-4b2e-8015-f5c1ed057def"
+  },
+  "cursor": "d19a4931-a95f-40b4-8fe4-1c54990f8c97",
+  "settings_override": {
+    "connection": "local",
+    "model": "alpha-7b",
+    "context_size": 32768,
+    "max_output": 512
+  }
+}

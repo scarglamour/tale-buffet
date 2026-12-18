@@ -1,0 +1,29 @@
+__pycache__/
+data/
+.pytest_cache/
+.venv/
+.vscode/
+/chats/
+/chronicles/
+/logs/
+/scripts/
+/tales/
+*.egg-info/
+glm_check_out/
+*.old/
+.env
+app_state.json
+*.aid.json
+*.log
+*.old.md
+*.pyc
+*.tmp
+
+# page_smoke.py screenshots
+tests/screens/
+/build/
+/dist/
+
+# Real AI Dungeon exports for tests/test_importers.py (never published)
+/tests/fixtures/local/*
+!/tests/fixtures/local/.gitkeep

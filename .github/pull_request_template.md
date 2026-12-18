@@ -1,0 +1,1 @@
+Thanks! Development happens in a separate repository, so pull requests here aren't merged directly: they're read as proposals and ported by hand (credited in the CHANGELOG). For anything larger than a fix, please open an issue first.

@@ -1,0 +1,389 @@
+{
+ "artemis-v1.2|off|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "min_p": 0.045,
+  "repetition_penalty": 1.02,
+  "temperature": 1.1,
+  "top_k": 0,
+  "top_p": 1
+ },
+ "artemis-v1.2|on|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  },
+  "min_p": 0.045,
+  "repetition_penalty": 1.02,
+  "temperature": 1.1,
+  "top_k": 0,
+  "top_p": 1
+ },
+ "deepseek-v3.2|off|None": {
+  "chat_template_kwargs": {
+   "thinking": false
+  },
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "deepseek-v3.2|on|None": {
+  "chat_template_kwargs": {
+   "thinking": true
+  },
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "deepseek-v4|off|None": {
+  "chat_template_kwargs": {
+   "thinking": false
+  },
+  "temperature": 1.0,
+  "top_p": 1.0
+ },
+ "deepseek-v4|on|None": {
+  "chat_template_kwargs": {
+   "thinking": true
+  },
+  "temperature": 1.0,
+  "top_p": 1.0
+ },
+ "equinox|off|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "min_p": 0.025,
+  "repetition_penalty": 1.05,
+  "temperature": 0.8,
+  "top_k": 0,
+  "top_p": 1
+ },
+ "equinox|on|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  },
+  "min_p": 0.025,
+  "repetition_penalty": 1.05,
+  "temperature": 0.8,
+  "top_k": 0,
+  "top_p": 1
+ },
+ "erebus-rp-engine|off|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "repetition_penalty": 1.12,
+  "temperature": 0.8,
+  "top_k": 100,
+  "top_p": 0.95
+ },
+ "erebus-rp-engine|on|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  },
+  "repetition_penalty": 1.12,
+  "temperature": 0.8,
+  "top_k": 100,
+  "top_p": 0.95
+ },
+ "gemma-4-styletune-31b|off|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "min_p": 0.1,
+  "temperature": 1.0,
+  "top_k": 0,
+  "top_p": 1
+ },
+ "gemma-4-styletune-31b|on|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  },
+  "min_p": 0.1,
+  "temperature": 1.0,
+  "top_k": 0,
+  "top_p": 1
+ },
+ "gemma-4-styletune|off|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "min_p": 0.1,
+  "temperature": 1.0,
+  "top_k": 0,
+  "top_p": 1
+ },
+ "gemma-4-styletune|on|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  },
+  "min_p": 0.1,
+  "temperature": 1.0,
+  "top_k": 0,
+  "top_p": 1
+ },
+ "gemma-4|off|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "gemma-4|on|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  },
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "glm-5.3|off|None": {
+  "chat_template_kwargs": {
+   "clear_thinking": true
+  },
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "glm-5.3|off|high": {
+  "chat_template_kwargs": {
+   "clear_thinking": true
+  },
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "glm-5.3|off|low": {
+  "chat_template_kwargs": {
+   "clear_thinking": true
+  },
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "glm-5.3|off|max": {
+  "chat_template_kwargs": {
+   "clear_thinking": true
+  },
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "glm-5.3|on|None": {
+  "chat_template_kwargs": {
+   "clear_thinking": true,
+   "reasoning_effort": "high"
+  },
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "glm-5.3|on|high": {
+  "chat_template_kwargs": {
+   "clear_thinking": true,
+   "reasoning_effort": "high"
+  },
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "glm-5.3|on|low": {
+  "chat_template_kwargs": {
+   "clear_thinking": true,
+   "reasoning_effort": "low"
+  },
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "glm-5.3|on|max": {
+  "chat_template_kwargs": {
+   "clear_thinking": true,
+   "reasoning_effort": "max"
+  },
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "kimi-k3.1|off|None": {
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "kimi-k3.1|off|high": {
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "kimi-k3.1|off|low": {
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "kimi-k3.1|off|max": {
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "kimi-k3.1|on|None": {
+  "reasoning_effort": "high",
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "kimi-k3.1|on|high": {
+  "reasoning_effort": "high",
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "kimi-k3.1|on|low": {
+  "reasoning_effort": "low",
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "kimi-k3.1|on|max": {
+  "reasoning_effort": "max",
+  "temperature": 1.0,
+  "top_p": 0.95
+ },
+ "muse-glimmer|off|None": {
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "muse-glimmer|off|high": {
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "muse-glimmer|off|low": {
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "muse-glimmer|off|medium": {
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "muse-glimmer|off|xhigh": {
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "muse-glimmer|on|None": {
+  "chat_template_kwargs": {
+   "reasoning_strength": "high"
+  },
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "muse-glimmer|on|high": {
+  "chat_template_kwargs": {
+   "reasoning_strength": "high"
+  },
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "muse-glimmer|on|low": {
+  "chat_template_kwargs": {
+   "reasoning_strength": "low"
+  },
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "muse-glimmer|on|medium": {
+  "chat_template_kwargs": {
+   "reasoning_strength": "medium"
+  },
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "muse-glimmer|on|xhigh": {
+  "chat_template_kwargs": {
+   "reasoning_strength": "xhigh"
+  },
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+ },
+ "pantheon-reasoning|off|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "min_p": 0.05,
+  "repetition_penalty": 1.0,
+  "temperature": 1.0,
+  "top_k": 0,
+  "top_p": 1
+ },
+ "pantheon-reasoning|on|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  },
+  "min_p": 0.05,
+  "repetition_penalty": 1.0,
+  "temperature": 1.0,
+  "top_k": 0,
+  "top_p": 1
+ },
+ "split-untied|off|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "min_p": 0.03,
+  "repetition_penalty": 1,
+  "temperature": 1,
+  "top_k": 0,
+  "top_p": 1
+ },
+ "split-untied|on|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  },
+  "min_p": 0.03,
+  "repetition_penalty": 1,
+  "temperature": 1,
+  "top_k": 0,
+  "top_p": 1
+ },
+ "wicked-stuff|off|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "temperature": 1,
+  "top_k": 64,
+  "top_p": 0.92
+ },
+ "wicked-stuff|on|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  },
+  "temperature": 1,
+  "top_k": 64,
+  "top_p": 0.92
+ },
+ "wicked-tutu-final|off|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "temperature": 1,
+  "top_k": 64,
+  "top_p": 0.92
+ },
+ "wicked-tutu-final|on|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  },
+  "temperature": 1,
+  "top_k": 64,
+  "top_p": 0.92
+ },
+ "wicked-tutu|off|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "temperature": 1,
+  "top_k": 64,
+  "top_p": 0.92
+ },
+ "wicked-tutu|on|None": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "temperature": 1,
+  "top_k": 64,
+  "top_p": 0.92
+ }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "deepseek-v4",
+  "match": [
+    "(?i)deepseek-v4"
+  ],
+  "notes": "DeepSeek V4 (Pro/Flash). Model card: temperature 1.0, top_p 1.0. Thinking is chosen per request via chat_template_kwargs.thinking. Verified on Featherless (debug/chat-format, 2026-11-09): with no kwarg the prompt ends in <think> (thinking ON, although the docs say off), so 'off' is always sent explicitly. chat_template_kwargs.reasoning_effort is ignored there (no Think Max prompt appears), so there is no effort control. The text-mode tags match Featherless's rendering exactly (full-width bar U+FF5C; earlier assistant turns are rendered as <｜Assistant｜></think>reply<｜end▁of▁sentence｜>). Featherless /completions (2026-11-10): in the morning raw prompts were honored (continuing a reply or a cut-off reasoning worked); by the afternoon the same prompt was billed at 125 instead of 42 prompt tokens and the model answered as if the whole prompt were a new user message, so Generate More fails there (error, or a fresh reasoning appended). If that persists, use a copy of this preset with text_mode null for Featherless. V4-Pro-0813 (the official release) supports reasoning_effort low / high / max per its card; Featherless ignored chat_template_kwargs.reasoning_effort on 2026-11-09 with the Preview. Re-check with 0813 before adding effort_values. top_p 1.0 matches the card for non-agentic use.",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0
+  },
+  "max_output": 4096,
+  "reasoning": {
+    "supported": true,
+    "can_disable": true,
+    "default_thinking": false,
+    "effort_param": null,
+    "effort_values": [],
+    "think_open": "<think>",
+    "think_close": "</think>",
+    "thinking_trigger_in_system": null,
+    "implicit_open": "auto",
+    "strip_prefixes": []
+  },
+  "text_mode": {
+    "bos": "<｜begin▁of▁sentence｜>",
+    "system_open": "",
+    "system_close": "",
+    "user_open": "<｜User｜>",
+    "user_close": "",
+    "assistant_open": "<｜Assistant｜></think>",
+    "assistant_close": "<｜end▁of▁sentence｜>",
+    "generation_prefix_thinking": "<｜Assistant｜><think>",
+    "generation_prefix_no_thinking": "<｜Assistant｜></think>",
+    "stop": [
+      "<｜end▁of▁sentence｜>",
+      "<｜User｜>"
+    ]
+  },
+  "chat_mode": {
+    "extra_body": {},
+    "thinking_on": {
+      "chat_template_kwargs": {
+        "thinking": true
+      }
+    },
+    "thinking_off": {
+      "chat_template_kwargs": {
+        "thinking": false
+      }
+    },
+    "prefill_thinking": null,
+    "prefill_no_thinking": null
+  }
+}

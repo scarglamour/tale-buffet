@@ -1,0 +1,62 @@
+# Build the Windows zip when a version tag is pushed, and make a draft release
+# with the zip, SHA256SUMS.txt and a build-provenance attestation
+# (docs/plans/2026-12-18-packaged-build.md, docs/RELEASE.md §1).
+# Runs on the public repo only: the dev repo is private (no attestations,
+# paid minutes). Publishing the draft is done by hand, after adding the
+# VirusTotal link to its notes.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    if: github.repository == 'scarglamour/tale-buffet'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: python -m pip install -e .[dev,build]
+
+      - name: Tests
+        run: python -m pytest
+
+      - name: The tag matches the version
+        shell: bash
+        run: |
+          version=$(python -c "import tale_buffet; print(tale_buffet.__version__)")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match tale_buffet.__version__ ($version)"; exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build (PyInstaller, --self-test, zip, checksums, notes)
+        run: python tools/build.py --notes dist/release-notes.md
+
+      - name: Build-provenance attestation
+        uses: actions/attest@v4
+        with:
+          subject-path: dist/Tale-Buffet-${{ env.VERSION }}-windows-x64.zip
+
+      - name: Draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pre=""
+          case "$GITHUB_REF_NAME" in *-*) pre="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" --draft $pre \
+            --title "Tale Buffet $VERSION" --notes-file dist/release-notes.md \
+            "dist/Tale-Buffet-$VERSION-windows-x64.zip" dist/SHA256SUMS.txt

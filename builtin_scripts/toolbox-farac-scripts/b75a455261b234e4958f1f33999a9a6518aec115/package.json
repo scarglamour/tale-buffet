@@ -1,0 +1,27 @@
+{
+  "id": "toolbox-farac-scripts",
+  "name": "Toolbox",
+  "source": {
+    "type": "git",
+    "url": "https://github.com/FaraC-scripts/Toolbox",
+    "ref": "main",
+    "commit": "b75a455261b234e4958f1f33999a9a6518aec115"
+  },
+  "hooks": {
+    "library": {
+      "file": "Scripts/Library.js"
+    },
+    "input": {
+      "file": "Scripts/Input.js"
+    },
+    "context": {
+      "file": "Scripts/Context.js"
+    },
+    "output": {
+      "file": "Scripts/Output.js"
+    }
+  },
+  "sha256": "77042c4f89eca813177bb61ef7c5998a68d1a7294a5b6aa721cbd03bf3843eff",
+  "installed": "2026-12-05T01:33:27+00:00",
+  "author": "FaraC-scripts"
+}

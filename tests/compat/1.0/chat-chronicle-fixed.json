@@ -1,0 +1,93 @@
+{
+  "version": 2,
+  "kind": "chat",
+  "title": "What does the first scene set up?",
+  "system_prompt": "You are a helpful creative-writing assistant. Answer questions, brainstorm, and draft story material on request. Be concrete and specific. When reference material from a story is provided, it is established fact: stay consistent with it. When asked to invent or suggest something (a backstory, a secret, a name, a scene), invent freely within those facts. Only when asked what the story itself establishes, say plainly if something is not established there.",
+  "attached": {
+    "kind": "chronicle",
+    "name": "Compat chronicle",
+    "scene": "3d1a21ef-9ae7-4498-9812-5ca289572a32"
+  },
+  "reference": {
+    "instructions": false,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": true,
+    "outline": true,
+    "authors_note": false,
+    "transcript_scope": "scene",
+    "planning": false
+  },
+  "tree": {
+    "nodes": {
+      "17b3d993-09b4-4424-8cf9-4a06a2699939": {
+        "id": "17b3d993-09b4-4424-8cf9-4a06a2699939",
+        "parent": null,
+        "children": [
+          "70e43f2e-a773-45b7-af21-ee7af37b3a44"
+        ],
+        "role": "root",
+        "content": "",
+        "reasoning": null,
+        "active_child": "70e43f2e-a773-45b7-af21-ee7af37b3a44",
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": null,
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+        }
+      },
+      "70e43f2e-a773-45b7-af21-ee7af37b3a44": {
+        "id": "70e43f2e-a773-45b7-af21-ee7af37b3a44",
+        "parent": "17b3d993-09b4-4424-8cf9-4a06a2699939",
+        "children": [
+          "1ba40e8e-76a2-4fb2-8183-8da406b2f472"
+        ],
+        "role": "user",
+        "content": "What does the first scene set up?",
+        "reasoning": null,
+        "active_child": "1ba40e8e-76a2-4fb2-8183-8da406b2f472",
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": "input",
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+        }
+      },
+      "1ba40e8e-76a2-4fb2-8183-8da406b2f472": {
+        "id": "1ba40e8e-76a2-4fb2-8183-8da406b2f472",
+        "parent": "70e43f2e-a773-45b7-af21-ee7af37b3a44",
+        "children": [],
+        "role": "assistant",
+        "content": "The first scene sets up the debt.",
+        "reasoning": null,
+        "active_child": null,
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": "alpha-7b",
+          "preset": null,
+          "origin": "generation",
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": "stop"
+        }
+      }
+    },
+    "root": "17b3d993-09b4-4424-8cf9-4a06a2699939"
+  },
+  "cursor": "1ba40e8e-76a2-4fb2-8183-8da406b2f472",
+  "settings_override": {
+    "connection": "local",
+    "model": "alpha-7b",
+    "context_size": 32768,
+    "max_output": 512
+  }
+}

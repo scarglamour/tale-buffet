@@ -1,0 +1,93 @@
+{
+  "version": 2,
+  "kind": "chat",
+  "title": "Where are we now?",
+  "system_prompt": "You are a helpful creative-writing assistant. Answer questions, brainstorm, and draft story material on request. Be concrete and specific. When reference material from a story is provided, it is established fact: stay consistent with it. When asked to invent or suggest something (a backstory, a secret, a name, a scene), invent freely within those facts. Only when asked what the story itself establishes, say plainly if something is not established there.",
+  "attached": {
+    "kind": "chronicle",
+    "name": "Compat chronicle",
+    "scene": null
+  },
+  "reference": {
+    "instructions": false,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": true,
+    "outline": true,
+    "authors_note": false,
+    "transcript_scope": "chain",
+    "planning": false
+  },
+  "tree": {
+    "nodes": {
+      "2e7a1fec-0da2-463b-8149-87f9d7740aad": {
+        "id": "2e7a1fec-0da2-463b-8149-87f9d7740aad",
+        "parent": null,
+        "children": [
+          "30a7cce8-f52c-4b9c-96d9-9f5e46ad1982"
+        ],
+        "role": "root",
+        "content": "",
+        "reasoning": null,
+        "active_child": "30a7cce8-f52c-4b9c-96d9-9f5e46ad1982",
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": null,
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+        }
+      },
+      "30a7cce8-f52c-4b9c-96d9-9f5e46ad1982": {
+        "id": "30a7cce8-f52c-4b9c-96d9-9f5e46ad1982",
+        "parent": "2e7a1fec-0da2-463b-8149-87f9d7740aad",
+        "children": [
+          "74bc8911-2593-417d-9cda-ed2baa321bc5"
+        ],
+        "role": "user",
+        "content": "Where are we now?",
+        "reasoning": null,
+        "active_child": "74bc8911-2593-417d-9cda-ed2baa321bc5",
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": "input",
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+        }
+      },
+      "74bc8911-2593-417d-9cda-ed2baa321bc5": {
+        "id": "74bc8911-2593-417d-9cda-ed2baa321bc5",
+        "parent": "30a7cce8-f52c-4b9c-96d9-9f5e46ad1982",
+        "children": [],
+        "role": "assistant",
+        "content": "Far shore follows the crossing.",
+        "reasoning": null,
+        "active_child": null,
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": "alpha-7b",
+          "preset": null,
+          "origin": "generation",
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": "stop"
+        }
+      }
+    },
+    "root": "2e7a1fec-0da2-463b-8149-87f9d7740aad"
+  },
+  "cursor": "74bc8911-2593-417d-9cda-ed2baa321bc5",
+  "settings_override": {
+    "connection": "local",
+    "model": "alpha-7b",
+    "context_size": 32768,
+    "max_output": 512
+  }
+}

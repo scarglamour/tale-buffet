@@ -1,0 +1,82 @@
+{
+  "id": "gemma-4",
+  "match": [
+    "(?i)gemma-?4",
+    "(?i)Artemis-31B",
+    "(?i)Split-Untied-31B",
+    "(?i)Split-31B",
+    "(?i)Glittering-Inferno-31B",
+    "(?i)Luminescent-Void-31B",
+    "(?i)Lunar-Trace-31B",
+    "(?i)Starless-Seraph-31B",
+    "(?i)Twilight-Embrace-31B",
+    "(?i)Aura-Prototype-26B-A4B",
+    "(?i)Pantheon-Reasoning-(31B|26B-A4B)",
+    "(?i)Equinox-31B",
+    "(?i)Erebus-RP-Engine-(31B|26B-A4B)",
+    "(?i)Schattenblume-31B",
+    "(?i)Versipellis-31B",
+    "(?i)Dark-Scarlett-v2\\.0-31B",
+    "(?i)Serenity-31B",
+    "(?i)Vesper-31B",
+    "(?i)Wicked-(Stuff|Tutu)",
+    "(?i)Glistening-Gem-31B",
+    "(?i)Boulesis-v2\\.1-26B-A4B",
+    "(?i)Scarlet-Shadow-31B",
+    "(?i)G4-31B-Musica"
+  ],
+  "notes": "Edited for the compatibility corpus.",
+  "sampling": {
+    "temperature": 0.9,
+    "top_p": 0.95,
+    "top_k": 64
+  },
+  "max_output": 4096,
+  "reasoning": {
+    "supported": true,
+    "can_disable": true,
+    "default_thinking": false,
+    "effort_param": null,
+    "effort_values": [],
+    "think_open": "<|channel>thought",
+    "think_close": "<channel|>",
+    "thinking_trigger_in_system": "<|think|>\n",
+    "implicit_open": "auto",
+    "strip_prefixes": [
+      "thought\n"
+    ]
+  },
+  "text_mode": {
+    "bos": "<bos>",
+    "system_open": "<|turn>system\n",
+    "system_close": "<turn|>\n",
+    "user_open": "<|turn>user\n",
+    "user_close": "<turn|>\n",
+    "assistant_open": "<|turn>model\n",
+    "assistant_close": "<turn|>\n",
+    "generation_prefix_thinking": "<|turn>model\n",
+    "generation_prefix_no_thinking": "<|turn>model\n<|channel>thought\n<channel|>",
+    "stop": [
+      "<turn|>",
+      "<|turn>user"
+    ]
+  },
+  "chat_mode": {
+    "extra_body": {},
+    "thinking_on": {
+      "chat_template_kwargs": {
+        "enable_thinking": true
+      }
+    },
+    "thinking_off": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "prefill_thinking": null,
+    "prefill_no_thinking": null,
+    "system_think_trigger": false
+  },
+  "based_on_builtin": "7551aca6829c91b6f291a3fa76ef568048c82e677c7dc70da200c5fb3b1b0eb6",
+  "version": 1
+}

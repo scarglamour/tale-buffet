@@ -1,0 +1,94 @@
+{
+  "version": 2,
+  "kind": "chat",
+  "title": "Creator: Compat tale",
+  "system_prompt": "You help the user set up an interactive story in Tale Buffet. The field guide below is the authority on what goes where: follow it, and point to it when you explain a choice. Ask a few questions at a time; draft concrete text when the user is ready. Write every field POV-neutral, in the third person, about the protagonist by name. When a story has a mystery or a secret, make sure the truth is decided and written down (principle 6). You never change the story yourself: when the user wants the drafts applied, they press Propose changes.",
+  "attached": {
+    "kind": "tale",
+    "name": "Compat tale",
+    "scene": null
+  },
+  "reference": {
+    "instructions": true,
+    "plot_essentials": true,
+    "summary": true,
+    "world_info": true,
+    "pov": true,
+    "transcript": false,
+    "outline": true,
+    "authors_note": true,
+    "transcript_scope": "scene",
+    "planning": false
+  },
+  "tree": {
+    "nodes": {
+      "2a578dd5-bd3f-454c-99f5-f97e5f8d0b2d": {
+        "id": "2a578dd5-bd3f-454c-99f5-f97e5f8d0b2d",
+        "parent": null,
+        "children": [
+          "9e47796d-c0f8-4a19-9e77-f2bbbaf5ecdf"
+        ],
+        "role": "root",
+        "content": "",
+        "reasoning": null,
+        "active_child": "9e47796d-c0f8-4a19-9e77-f2bbbaf5ecdf",
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": null,
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+        }
+      },
+      "9e47796d-c0f8-4a19-9e77-f2bbbaf5ecdf": {
+        "id": "9e47796d-c0f8-4a19-9e77-f2bbbaf5ecdf",
+        "parent": "2a578dd5-bd3f-454c-99f5-f97e5f8d0b2d",
+        "children": [
+          "08a4dde9-bb21-404f-9e89-d1582bd14b1e"
+        ],
+        "role": "user",
+        "content": "What would make this tale better?",
+        "reasoning": null,
+        "active_child": "08a4dde9-bb21-404f-9e89-d1582bd14b1e",
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": null,
+          "preset": null,
+          "origin": "input",
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": null
+        }
+      },
+      "08a4dde9-bb21-404f-9e89-d1582bd14b1e": {
+        "id": "08a4dde9-bb21-404f-9e89-d1582bd14b1e",
+        "parent": "9e47796d-c0f8-4a19-9e77-f2bbbaf5ecdf",
+        "children": [],
+        "role": "assistant",
+        "content": "Add a rival ferry keeper.",
+        "reasoning": null,
+        "active_child": null,
+        "meta": {
+          "created": "2026-12-05T02:43:04+00:00",
+          "model": "alpha-7b",
+          "preset": null,
+          "origin": "generation",
+          "guided_retry_critique": null,
+          "edited": false,
+          "finish_reason": "stop"
+        }
+      }
+    },
+    "root": "2a578dd5-bd3f-454c-99f5-f97e5f8d0b2d"
+  },
+  "cursor": "08a4dde9-bb21-404f-9e89-d1582bd14b1e",
+  "settings_override": {
+    "connection": "local",
+    "model": "alpha-7b",
+    "context_size": 32768,
+    "max_output": 512
+  },
+  "role": "creator"
+}

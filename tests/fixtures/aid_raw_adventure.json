@@ -1,0 +1,32 @@
+{
+  "id": "1000001",
+  "shortId": "testShortId",
+  "title": "The Lantern Keeper",
+  "description": "An invented adventure for the export script tests.",
+  "actionCount": 3,
+  "memory": "Ivo Marsh keeps the lighthouse on Gull Rock. The supply boat comes on Fridays.",
+  "authorsNote": "Tone: quiet, salt-worn.",
+  "instructions": null,
+  "state": {
+    "__typename": "AdventureState",
+    "instructions": {"type": "scenario", "scenario": "Narrate in the past tense. Keep replies short."},
+    "storySummary": "Ivo arrived on Gull Rock in the autumn.",
+    "imageStyle": "Ink wash",
+    "storyCardInstructions": "",
+    "storyCardStoryInformation": "",
+    "memories": [{"text": "Ivo found a gull with a broken wing.", "actionIds": ["2"]}]
+  },
+  "storyCardSnapshot": {
+    "storyCards": [
+      {"__typename": "StoryCard", "id": "c1", "title": "Ivo Marsh", "type": "character", "keys": "Ivo, keeper",
+       "value": "Ivo Marsh: the lighthouse keeper, sixty, patient.", "description": "The protagonist.",
+       "isPinned": true, "deletedAt": null}
+    ]
+  },
+  "actionWindow": [
+    {"id": "1", "type": "start", "text": "The lamp turned all night.\n\nAt dawn a boat came round the point.", "undoneAt": null, "deletedAt": null},
+    {"id": "2", "type": "do", "text": "\n> You wave from the gallery.\n", "undoneAt": null, "deletedAt": null},
+    {"id": "3", "type": "continue", "text": "The boat drifted past without a sign.", "undoneAt": "2026-12-01T10:00:00Z", "deletedAt": null},
+    {"id": "4", "type": "continue", "text": "Someone in the boat waved back.", "undoneAt": null, "deletedAt": null}
+  ]
+}
